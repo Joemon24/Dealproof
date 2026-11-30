@@ -661,10 +661,14 @@ export async function detail(db, actor, oid) {
   };
 }
 export async function list(db, actor) {
-  return db.all(
-    `SELECT o.*,s.version,s.accepted_version,s.updated_at FROM orders o LEFT JOIN commercial_order_state s ON s.order_id=o.id WHERE o.${actor.role === "retailer" ? "retailer_id" : "wholesaler_id"}=? ORDER BY o.created_at DESC,o.id`,
+  const rows = await db.all(
+    `SELECT o.*,s.version,s.accepted_version,s.updated_at,r.name AS retailer_name,w.name AS wholesaler_name,v.snapshot AS accepted_snapshot FROM orders o LEFT JOIN commercial_order_state s ON s.order_id=o.id JOIN organizations r ON r.id=o.retailer_id JOIN organizations w ON w.id=o.wholesaler_id LEFT JOIN commercial_versions v ON v.order_id=o.id AND v.version=s.accepted_version WHERE o.${actor.role === "retailer" ? "retailer_id" : "wholesaler_id"}=? ORDER BY o.created_at DESC,o.id`,
     [actor.org_id],
   );
+  return rows.map(({ accepted_snapshot, ...row }) => ({
+    ...row,
+    total_paise: accepted_snapshot ? JSON.parse(accepted_snapshot).total_paise : null,
+  }));
 }
 export async function shortages(db, actor) {
   role(actor, "retailer");

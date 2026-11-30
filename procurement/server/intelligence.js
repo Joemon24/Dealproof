@@ -489,7 +489,7 @@ export async function whatsappSummary(db, actor, orderId) {
   });
 
   const englishLines = [
-    `DealProof Commercial Slip | Ref: ${order.id}`,
+    `Oushad Commercial Slip | Ref: ${order.id}`,
     `Parties: ${retailerParty} ↔ ${distributorParty}`,
     `Status: ${order.status}${order.version ? ` (v${order.version})` : ""}`,
     ...itemLines,

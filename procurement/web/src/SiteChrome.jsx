@@ -2,9 +2,9 @@ import React, { useState } from "react";
 
 export function Brand({ onHome }) {
   return (
-    <a className="brand" href="/" onClick={onHome} aria-label="DealProof home">
-      <img src="/dealproof.svg" alt="" width="36" height="36" />
-      <span>DealProof</span>
+    <a className="brand" href="/" onClick={onHome} aria-label="Oushad home">
+      <img src="/oushad.svg" alt="" width="36" height="36" />
+      <span>Oushad</span>
     </a>
   );
 }
@@ -42,7 +42,7 @@ export function ThemeToggle() {
 export function SiteFooter({ contact, onHome }) {
   return (
     <footer className="site-footer" id="contact">
-      <span>© {new Date().getFullYear()} DealProof</span>
+      <span>© {new Date().getFullYear()} Oushad</span>
       <div className="footer-links">
         <a href="/" onClick={onHome}>
           Home
@@ -58,7 +58,7 @@ export function SiteFooter({ contact, onHome }) {
 }
 
 export function NotFound() {
-  document.title = "Page not found | DealProof";
+  document.title = "Page not found | Oushad";
   return (
     <div className="public-shell">
       <header className="public-header">
@@ -68,9 +68,9 @@ export function NotFound() {
       <main className="not-found">
         <p className="eyebrow">404 · PAGE NOT FOUND</p>
         <h1>This page is unavailable.</h1>
-        <p>Check the address or return to your DealProof workspace.</p>
+        <p>Check the address or return to your Oushad workspace.</p>
         <a href="/" className="button-link">
-          Return to DealProof
+          Return to Oushad
         </a>
       </main>
       <SiteFooter />

@@ -1,74 +1,104 @@
-# 🏆 India Runs on Voice — Hackathon Submission
+# Oushad
 
-**Track:** Small Business  
-**Team:** DealProof  
-**Demo Video:** *(YouTube link — to be added)*  
-**Live Link:** *(optional — to be added)*
+**Speak. Order. Fulfil.**
 
-> **DealProof — Speak. Verify. Fulfil.** A Kannada-speaking pharmacy retailer orders medicines from a Hindi-speaking distributor. Each sees their own language. One authoritative English ledger records exact SKUs, quantities and amounts. No API keys required.
+Oushad is a multilingual, voice-first B2B pharmacy procurement prototype for Indian medical retailers and distributors. It was built for the Scaler × Wispr Flow Build for Bharat Hackathon under Livelihoods and Small Business.
 
-### Quick start
-```sh
-docker compose up --build -d
-# Open http://localhost:3000
+## The real-world problem
+
+Medicine orders often move through calls, messages and spoken conversations. Similar names, strengths, pack sizes and quantities can be misunderstood. A retailer may learn about unavailable stock only after sending an order, then contact another distributor. Language differences and unclear commercial terms add work for both parties.
+
+### Problem discovery
+
+Our team encountered this procurement problem in a real-life context. We spoke with 2–3 pharmacy retailers and a medical representative about medicine ordering and availability. These were preliminary conversations, not a formal market research study. We have no documented interview quotations or measured outcomes to report.
+
+## Our solution
+
+Oushad lets a retailer dictate or type an order, inspect every exact catalog item, and submit it for distributor review. Wispr Flow can insert desktop dictation into the editable order field. The browser microphone is offered for English where the browser supports it. Regional and mixed-language text can be entered through Wispr Flow or typing and passes through deterministic language packs. The distributor confirms available quantities, and the retailer accepts changed terms. The system tracks notifications, stock reservations, alternative supplier orders, dispatch, delivery, and an English commercial ledger. Both parties may use different interface languages while the transaction data remains consistent.
+
+### How an order works
+
+1. The retailer dictates or types an order.
+2. Oushad extracts medicine names, strengths, quantities and units.
+3. The retailer reviews exact catalog SKUs and submits.
+4. The distributor receives an order notification and checks stock.
+5. The distributor confirms available quantities. Oushad reserves stock and calculates the payable amount.
+6. The retailer accepts any changed commercial terms.
+7. Pending medicines can be ordered from another distributor.
+8. Confirmed orders move through dispatch and delivery. Both parties can review the English commercial record.
+
+## Key features
+
+Implemented features include retailer and distributor authentication, preferred interface languages, editable transcripts, deterministic extraction, exact SKU review, inventory checks, transactional reservations, partial-order acceptance, supplier search for pending medicines, notifications with read state, and downloadable order summaries. The demo also includes illustrative stock and order data.
+
+Experimental capabilities include regional and mixed-language extraction patterns, medicine-name suggestions from unverified reference data, optional public RxNav name lookup, and optional local Whisper.cpp transcription. The 40 + 176 authored text fixtures measure extraction behavior on written inputs. They do not measure live speech accuracy. [Medicine reference details](docs/MEDICINE_REFERENCE.md) describe source limitations.
+
+## Keyless architecture and technology
+
+The app uses React, Vite, Node.js, Express, MySQL, Docker Compose, deterministic multilingual NLP, catalog-grounded matching, rule-based validation, structured transaction events, localized message templates, and integer-paise calculations. It requires no external application API key. Wispr Flow is a user-side desktop dictation tool. Browser speech recognition may use the browser provider's online service. Local Whisper.cpp is an optional offline speech path. Oushad does not use an LLM.
+
+```mermaid
+flowchart LR
+  A[Voice or typed input] --> B[Editable transcript]
+  B --> C[Deterministic extraction]
+  C --> D[Catalog validation]
+  D --> E[Retailer order review]
+  E --> F[Distributor stock confirmation]
+  F --> G[Inventory reservation]
+  G --> H[Retailer accepts changed terms]
+  H --> I[Dispatch and delivery]
+  I --> J[English ledger]
 ```
 
-> **Note for judges:** The active app is in `procurement/`. The root `backend/`, `frontend/` and root `Dockerfile` are archived from an earlier Python prototype and are NOT launched by `docker-compose.yml`.
+## Getting started
 
----
-
-# DealProof — Speak. Verify. Fulfil.
-
-B2B pharmacy procurement using React, Node/Express, MySQL and deterministic language packs. Speak or type a supported procurement request, review exact medicines, and trade across language barriers through structured localized messages. One authoritative English commercial ledger records agreed quantities and integer-paise amounts.
-
-## Run the local demo
+Clone the repository, then start the procurement app and MySQL from the repository root. Docker Compose uses port 3000 by default and does not require a `.env` file.
 
 ```sh
-docker compose up --build -d
-docker compose ps
-docker compose logs procurement
+git clone https://github.com/Gagan563/Dealproof.git
+cd Dealproof
+docker compose --env-file /dev/null up --build -d
+docker compose --env-file /dev/null ps
 ```
 
-Open **http://localhost:3000**. No `.env`, external application API keys, inference services or model downloads are required. The default Compose services are procurement and MySQL. Initial catalog, prices, stock and accounts are illustrative. Migrations are additive; seeding skips populated databases. Never delete an existing volume to upgrade.
+Open http://localhost:3000. Demo access appears on the sign-in page.
 
-For foreground startup, use `docker compose up --build`. If port 3000 is already occupied, preserve that instance and use `PROCUREMENT_PORT=3020 docker compose -p dealproof-review up --build -d` for a separate review environment.
-
-Demo access is collapsible on the sign-in screen and shown only when `DEMO_MODE=true`:
-
-| Role | Email | Default demo password |
+| Role | Email | Password |
 | --- | --- | --- |
-| Retailer | retailer@dealproof.demo | DealProof-demo-2026! |
-| Distributor | admin@dealproof.demo | DealProof-demo-2026! |
+| Retailer | retailer@oushad.demo | DealProof-demo-2026! |
+| Distributor | distributor@oushad.demo | DealProof-demo-2026! |
 
-The distributor email retains its historical spelling; its current user-facing role is Distributor, with organization-scoped permissions and no administrator/reset endpoint. Existing packer/admin accounts map to Distributor; receiver accounts map to Retailer without rewriting historical actor records. `admin2@dealproof.demo` is the second illustrative distributor.
+The demo password retains its historical value so existing installations can keep their password hashes. The two email addresses migrate in place. Existing account IDs, orders and reservations remain associated with the same users. Configure a different password with `DEMO_PASSWORD` for a fresh demo installation.
 
-First sign-in asks for English, हिन्दी, Hinglish, ಕನ್ನಡ or Kanglish. The header changes the saved interface preference; each transcript has a separate language selector. Experimental templates require fluent-speaker review. Other packs remain in the authored fixture harness, outside the current five-mode product UI.
+The active app is in `procurement/`. Root `backend/`, `frontend/` and the root `Dockerfile` are archived prototype code. Docker Compose starts the procurement app and MySQL.
 
-## Workflow
+## Testing and evaluation
 
-Retailer review/submission → Awaiting Distributor Confirmation → distributor proposal and reservation → Awaiting Retailer Acceptance when terms change → Confirmed → Dispatched → Delivered.
-
-An exact initial confirmation can complete the retailer's reviewed original agreement. Every subsequent proposal requires acceptance of its exact version. Dispatch consumes reserved stock once. Rejection/cancellation releases reservations. Requested quantities remain unchanged; unavailable quantities are excluded from payable amounts. Payable does not mean paid.
-
-Unavailable Items links exact-SKU shortages to separately reviewed alternative orders and distinguishes pending from accepted coverage. Notifications have persistent per-user read state. Both roles can open the English ledger and download an English confirmed order summary. This is not a GST tax invoice or proof of payment.
-
-Browser SpeechRecognition is the default live dictation option where supported. It may use the browser provider’s speech service and require internet access. Local whisper.cpp processes audio on the configured installation after Stop. The voice flow needs no speech API credentials. Wispr Flow desktop remains an optional keyboard shortcut for users who already have it. Typed input and authored samples work without speech services. Browser SpeechSynthesis provides read-back when an appropriate voice is available. See [Voice medicine lookup](procurement/docs/PHARMA_VOICE.md) for setup and measurement details.
-
-## Local Node development
-
-Node 24+ is required. From `procurement/`, run `npm ci`, copy `.env.example` to `.env`, supply a local JWT signing secret and configure `DATABASE_URL`, then run `npm run build` and `npm run dev`. SQLite is an optional local testing adapter; MySQL is the intended Compose database. Use `DEMO_MODE=false` and `SEED_DEMO=false` outside demonstrations. Production account provisioning, TLS and independently retained audits remain deployment responsibilities.
-
-## Checks and handoff
+Run from the repository root.
 
 ```sh
+npm --prefix procurement ci
 npm --prefix procurement test
 npm --prefix procurement run voice:eval
 npm --prefix procurement run build
-COMPOSE_PROJECT_NAME=dealproof-review PROCUREMENT_PORT=3020 PREFLIGHT_URL=http://localhost:3020 scripts/preflight
 ```
 
-Use a disposable empty MySQL schema for `TEST_MYSQL_URL` (historical reconciliation test) and a different empty schema for `TEST_COMMERCIAL_MYSQL_URL` (current commercial workflow). Never point these tests at application records.
+The latest local verification reported 76 procurement tests, with 74 passing and two optional MySQL tests skipped when test database URLs were unset. The authored multilingual evaluation includes 40 core fixtures and 176 additional extraction fixtures. Browser and Docker checks must be repeated on the installation where the demo runs. The optional MySQL integration suite requires a disposable test database.
 
-See [implementation status](procurement/docs/IMPLEMENTATION_STATUS.md), [verified facts](procurement/docs/SUBMISSION_FACTS.md), [architecture](procurement/docs/ARCHITECTURE.md) and [three-minute demo](procurement/docs/DEMO.md). Historical packing/receipt tests are retained as regression coverage, with their HTTP fixture under `tests/historical/`; those routes and developer transcription code are excluded from the runtime image. The earlier Python prototype is archived source and is not launched by Compose.
+## Current limitations
 
-No deployment, submission, push or repository-visibility change is performed by these checks.
+Deterministic extraction recognizes defined procurement expressions and requires review for ambiguity. Regional voice input primarily relies on Wispr Flow and the user's dictation environment. English browser recognition depends on browser support and may require internet. Reference medicine names do not establish supplier stock or an orderable SKU. Demo stock and prices are illustrative. Oushad is a hackathon prototype and has not been certified for production pharmacy operations.
+
+## Future scope
+
+These are plans, not current features.
+
+- **LLM-powered understanding.** Handle complex conversational orders, unfamiliar phrases, code-switching and spoken corrections with structured output checked by deterministic rules.
+- **AI reliability.** Cross-check independent extractors, retain evidence, calibrate confidence, expand multilingual evaluations and monitor failures. Ambiguous medicine identity remains subject to human confirmation.
+- **Speech recognition.** Improve regional-language medicine transcription, noise handling and practical local model performance.
+- **Multilingual communication.** Expand Indian language support and localized spoken summaries while preserving authoritative medicine and financial fields.
+- **Integrations.** Connect real distributor catalogs, live inventory, ERP and pharmacy management systems, with supplier onboarding and purchase-order synchronization.
+- **Procurement intelligence.** Use actual business data for reorder reminders, demand forecasts, supplier comparisons and stock replenishment suggestions.
+- **Production readiness.** Strengthen identity verification, role controls, audit trails, scalable infrastructure, security and privacy reviews, applicable compliance assessments, and real pilot programs.
+
+A future LLM could assist understanding. Exact medicine identity, stock and commercial terms would still require deterministic validation and human confirmation. It must never invent a medicine substitute, price or stock quantity.

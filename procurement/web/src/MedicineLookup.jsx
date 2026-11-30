@@ -1,32 +1,18 @@
 import React, { useEffect, useState } from "react";
 
-export default function MedicineLookup({
-  api,
-  text,
-  language,
-  wholesalerId,
-  recording,
-  onSaveUnavailable,
-  busy,
-}) {
+export default function MedicineLookup({ api, text, language, wholesalerId, recording, onSaveUnavailable, busy, onFindSupplier }) {
   const [response, setResponse] = useState(null);
   const [error, setError] = useState("");
   const [choices, setChoices] = useState({});
   const [webName, setWebName] = useState("");
   const [webResult, setWebResult] = useState(null);
   const [searching, setSearching] = useState(false);
-  const canSearch = webName.trim().length >= 3;
-  async function searchWeb(event) {
-    event.preventDefault();
-    if (!canSearch || searching) return;
-    setSearching(true);
-    setWebResult(null);
+  const [suppliers, setSuppliers] = useState(null);
+  async function findSupplier(candidate) {
     try {
-      setWebResult(await api("/pharma/reference-search", { name: webName.trim() }));
-    } catch (error) {
-      setWebResult({ error: error.message });
-    } finally {
-      setSearching(false);
+      setSuppliers(await onFindSupplier(candidate.name));
+    } catch (cause) {
+      setError(cause.message);
     }
   }
   useEffect(() => {
@@ -37,133 +23,82 @@ export default function MedicineLookup({
     const abort = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const result = await api(
-          "/pharma/voice/match",
-          { transcript: text, language, wholesaler_id: wholesalerId },
-          "POST",
-          abort.signal,
-        );
-        if (!abort.signal.aborted)
-          setResponse({ ...result, language, wholesalerId });
-      } catch (e) {
-        if (!abort.signal.aborted) setError(e.message);
+        const result = await api("/pharma/voice/match", { transcript: text, language, wholesaler_id: wholesalerId }, "POST", abort.signal);
+        if (!abort.signal.aborted) setResponse({ ...result, language, wholesalerId });
+      } catch (cause) {
+        if (!abort.signal.aborted) setError(cause.message);
       }
     }, 450);
-    return () => {
-      clearTimeout(timer);
-      abort.abort();
-    };
+    return () => { clearTimeout(timer); abort.abort(); };
   }, [api, text, language, wholesalerId, recording]);
 
-  if (!recording && text.length > 2000)
-    return (
-      <p>For medicine name lookup, use up to 2,000 characters at a time.</p>
-    );
   if (recording || !text.trim()) return null;
-  const current =
-    response?.original_transcript === text &&
-    response?.language === language &&
-    response?.wholesalerId === wholesalerId;
+  const current = response?.original_transcript === text && response?.language === language && response?.wholesalerId === wholesalerId;
   const mentions = current ? response.mentions : [];
+  async function searchWeb(event) {
+    event.preventDefault();
+    setSearching(true);
+    try {
+      setWebResult(await api("/pharma/reference-search", { name: webName.trim() }));
+    } catch (cause) {
+      setWebResult({ error: cause.message });
+    } finally {
+      setSearching(false);
+    }
+  }
+  const referenceAction = (candidate) => (
+    <div className="actions" key={candidate.medicine_id}>
+      <button type="button" className="secondary" onClick={() => findSupplier(candidate)}>Find Supplier</button>
+      {wholesalerId && <button type="button" className="secondary" disabled={busy}
+        onClick={() => onSaveUnavailable(candidate.medicine_id)}>Save for Later</button>}
+    </div>
+  );
   return (
-    <section aria-label="Medicine name lookup">
-      <strong>Medicine names</strong>
+    <section aria-label="Medicine name lookup" className="medicine-lookup">
+      {suppliers && (suppliers.length
+        ? <p>{suppliers.map((item) => `${item.supplier}: ${item.product} · ${item.pack}`).join("; ")}</p>
+        : <p>No matching supplier found.</p>)}
       {error && <p role="alert">Medicine lookup unavailable. {error}</p>}
-      {current && mentions.length === 0 && (
-        <p>No matching medicine name found. Check the spelling on the pack.</p>
-      )}
-      {mentions.map((m) => (
-        <div key={m.start}>
-          {m.candidates.length > 0 && !m.selected_medicine_id && (
-            <p>
-              Possible match: <strong>{m.candidates[0].name}</strong>. Confirm
-              the name and strength on the pack. Name-match score: {Math.round(m.candidates[0].score * 100)}%.
-            </p>
-          )}
-          <label>
-            Heard “{m.spoken_text}”
-            {m.candidates.length > 0 && (
-              <select
-                value={choices[m.start] ??
-                  m.candidates.find((candidate) =>
-                    candidate.source === "DealProof" &&
-                    candidate.medicine_id === m.selected_medicine_id)?.medicine_id ?? ""}
-                onChange={(e) =>
-                  setChoices({ ...choices, [m.start]: e.target.value })
-                }
-              >
-                <option value="">Choose the exact medicine</option>
-                {m.candidates.map((c) => (
-                  <option key={c.medicine_id} value={c.medicine_id}>
-                    {c.name}{c.strength_label ? ` · ${c.strength_label}` : ""} · {c.source}
-                  </option>
-                ))}
-              </select>
-            )}
-          </label>
-          {wholesalerId && m.candidates.some((candidate) =>
-            candidate.source !== "DealProof" &&
-            !candidate.listed_by_supplier &&
-            candidate.medicine_id === choices[m.start],
-          ) && (
-            <>
-              <p>Recognized but not in this distributor’s catalog.</p>
-              <button type="button" className="secondary" disabled={busy}
-                onClick={() => onSaveUnavailable(choices[m.start])}>
-                Confirm and save to Unavailable Items
-              </button>
-            </>
-          )}
-          {m.clarification && <p>{m.clarification}</p>}
-          {m.strength_warning && (
-            <p>
-              {m.strength_warning} Recognized name: {m.recognized[0].name}.
-              {m.recognized[0].strength_label && " Reference strengths: " + m.recognized[0].strength_label + "."}
-            </p>
-          )}
-        </div>
-      ))}
-      {mentions.length > 0 && (
-        <p>
-          Check the full name against the pack before extracting the order.
-          RxNorm entries are reference names from a saved US catalog and may be
-          out of date. Order availability comes from the distributor.
-        </p>
-      )}
-      <details>
-        <summary>Look up a medicine name online</summary>
+      {current && mentions.length === 0 && <p>Check the medicine name on the pack.</p>}
+      {mentions.map((mention) => {
+        const selected = mention.candidates.find((candidate) => candidate.medicine_id === choices[mention.start]);
+        const unavailable = selected?.source !== "DealProof" && selected?.listed_by_supplier === false;
+        return <div key={mention.start}>
+          {unavailable ? <strong>Medicine not available</strong> : <strong>Medicine name</strong>}
+          <p>Medicine: {selected?.name ?? mention.candidates[0]?.name ?? mention.spoken_text}</p>
+          <p>{mention.strength_warning ?? "Check the medicine name and strength before continuing."}</p>
+          {mention.candidates.length > 0 && <label>Choose the correct strength and pack
+            <select value={choices[mention.start] ?? ""} onChange={(event) => setChoices({ ...choices, [mention.start]: event.target.value })}>
+              <option value="">Select medicine</option>
+              {mention.candidates.map((candidate) => <option key={candidate.medicine_id} value={candidate.medicine_id}>
+                {candidate.name}{candidate.strength_label ? ` · ${candidate.strength_label}` : ""}
+              </option>)}
+            </select>
+          </label>}
+          {unavailable && referenceAction(selected)}
+          <details><summary>Medicine details</summary>
+            <p>Heard: {mention.spoken_text}</p>
+            {mention.clarification && <p>{mention.clarification}</p>}
+            {mention.recognized?.map((candidate) => <p key={candidate.medicine_id}>{candidate.name} · {candidate.source}</p>)}
+          </details>
+        </div>;
+      })}
+      <details><summary>Search medicine references</summary>
         <form onSubmit={searchWeb}>
-          <label>
-            Medicine name from the label
-            <input value={webName} maxLength={65} placeholder="Enter only the medicine name"
-              disabled={searching}
-              onChange={(event) => {
-                setWebName(event.target.value);
-                setWebResult(null);
-              }} />
+          <label>Medicine name from the pack
+            <input value={webName} maxLength={65} onChange={(event) => { setWebName(event.target.value); setWebResult(null); }} />
           </label>
-          <p>Only this name is sent to the National Library of Medicine. Results are unverified references.</p>
-          <button type="submit" disabled={searching || !canSearch}>
-            {searching ? "Looking up…" : "Search medicine references"}
-          </button>
-          {!canSearch && <small>Enter at least three characters.</small>}
+          <button type="submit" disabled={searching || webName.trim().length < 3}>{searching ? "Searching…" : "Search"}</button>
         </form>
         {webResult?.error && <p role="alert">{webResult.error}</p>}
-        {webResult?.offline && <p role="alert">Online lookup is unavailable. Check the pack or try again later.</p>}
-        {webResult && !webResult.error && !webResult.offline && !webResult.candidates.length && (
-          <p>No reference found. Check the medicine spelling on the pack.</p>
-        )}
-        {webResult?.candidates?.map((candidate) => (
-          <div key={candidate.medicine_id}>
-            <p>{candidate.name}</p>
-            {wholesalerId && (
-              <button type="button" className="secondary" disabled={busy}
-                onClick={() => onSaveUnavailable(candidate.medicine_id)}>
-                Confirm and save to Unavailable Items
-              </button>
-            )}
-          </div>
-        ))}
+        {webResult?.offline && <p>Search unavailable. Try again later.</p>}
+        {webResult?.candidates?.length === 0 && !webResult.offline && <p>No matching supplier found. Correct the medicine name or save it for later.</p>}
+        {webResult?.candidates?.map((candidate) => <div key={candidate.medicine_id}>
+          <strong>Medicine not available</strong><p>Medicine: {candidate.name}</p>
+          <p>Select the correct strength and pack.</p>
+          {referenceAction(candidate)}
+        </div>)}
+        <details><summary>Medicine details</summary><p>Online references are unverified and may be sent to a public speech-independent medicine lookup service.</p></details>
       </details>
     </section>
   );

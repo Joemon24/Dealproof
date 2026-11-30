@@ -132,11 +132,7 @@ export function createApp(
     email: z.email().safeParse(supportEmail).success ? supportEmail : undefined,
     phone: /^\+[1-9]\d{6,14}$/.test(supportPhone ?? "") ? supportPhone : undefined,
   };
-  const publicContact = contact.email || contact.phone
-    ? contact
-    : demoMode
-      ? { email: "support@example.com", phone: "+12025550142", demo: true }
-      : undefined;
+  const publicContact = contact.email || contact.phone ? contact : undefined;
   app.get(
     "/api/demo-config",
     route(() =>
@@ -147,12 +143,12 @@ export function createApp(
             accounts: [
               {
                 role: "retailer",
-                email: "retailer@dealproof.demo",
+                email: "retailer@oushad.demo",
                 password: demoPassword,
               },
               {
                 role: "distributor",
-                email: "admin@dealproof.demo",
+                email: "distributor@oushad.demo",
                 password: demoPassword,
               },
             ],
@@ -717,7 +713,7 @@ export function createApp(
       );
       res.flushHeaders();
       doc.pipe(res);
-      doc.fontSize(22).text("DealProof | Confirmed order summary");
+      doc.fontSize(22).text("Oushad | Confirmed order summary");
       doc
         .fontSize(10)
         .text(

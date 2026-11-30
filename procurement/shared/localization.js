@@ -10,7 +10,7 @@ const english = {
   new_order: "New Voice Order",
   orders: "My Orders",
   incoming: "Incoming Orders",
-  unavailable: "Out of Stock",
+  unavailable: "Pending Medicines",
   notifications: "Notifications",
   ledger: "Ledger",
   inventory: "Inventory",
@@ -636,7 +636,7 @@ export function notificationMessage(language, event) {
       order_cancelled: "The order was cancelled.",
       order_dispatched: "Your order was dispatched.",
       order_delivered: "The retailer confirmed delivery.",
-      medicine_unavailable: "A medicine was saved to Unavailable Items.",
+      medicine_unavailable: "A medicine was saved for later.",
     updated: "Order updated.",
     },
     hi: {

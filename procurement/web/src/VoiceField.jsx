@@ -28,6 +28,8 @@ export default function VoiceField({
   validationError,
   speechApi,
   prominent = false,
+  examples = [],
+  onUseExample,
 }) {
   const localRun = useRef(null);
   const [localAvailable, setLocalAvailable] = useState(false),
@@ -72,6 +74,7 @@ export default function VoiceField({
   const Recognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
   const supported = Boolean(Recognition && window.isSecureContext);
+  const browserEnabled = languageMode === "en";
   const [phase, setPhase] = useState(supported ? "ready" : "unsupported"),
     [interim, setInterim] = useState(""),
     [error, setError] = useState(null),
@@ -126,7 +129,7 @@ export default function VoiceField({
     "stop-failed": "mic_error",
   };
   function start() {
-    if (capturing || !supported) return;
+    if (capturing || !supported || !browserEnabled) return;
     run.current?.dispose();
     localRun.current?.dispose();
     setLocalActive(false);
@@ -234,10 +237,10 @@ export default function VoiceField({
         >
           Dictate with Wispr Flow
         </button>
-        <button
+        {browserEnabled && <button
           type="button"
           className={browserServiceUnavailable ? "secondary" : "voice-start"}
-          disabled={disabled || !supported || (localActive && capturing)}
+          disabled={disabled || !supported || !browserEnabled || (localActive && capturing)}
           onClick={
             capturing
               ? () =>
@@ -264,7 +267,19 @@ export default function VoiceField({
             : speechApi
               ? "Start speaking"
               : t("start_listening")}
-        </button>
+        </button>}
+        {onUseExample && (
+          <details className="voice-examples">
+            <summary>Try an Example</summary>
+            <p>Sample data</p>
+            {examples.map((example, index) => (
+              <button type="button" className="secondary" key={index}
+                onClick={() => onUseExample(example.transcript)}>
+                {example.label}
+              </button>
+            ))}
+          </details>
+        )}
         {localActive && capturing && phase !== "processing" && (
           <button type="button" onClick={() => localRun.current?.stop()}>
             Stop recording
@@ -276,8 +291,9 @@ export default function VoiceField({
           </button>
         )}
       </div>
+      {!browserEnabled && <p>Use Wispr Flow for regional and mixed-language dictation.</p>}
       {localError && <p role="alert">{localError}</p>}
-      <p className={`microphone-status microphone-${phase}`} role="status">
+      {browserEnabled && <p className={`microphone-status microphone-${phase}`} role="status">
         {browserServiceUnavailable
           ? "Browser speech unavailable"
           : prominent
@@ -293,7 +309,7 @@ export default function VoiceField({
               }[phase] ?? t(`mic_state_${phase}`))
             : t(`mic_state_${phase}`)}
         {interim && <span> · Draft words are still being recognized</span>}
-      </p>
+      </p>}
       {!supported && (
         <p role="note">
           {t(window.isSecureContext ? "mic_unsupported" : "mic_secure_context")}

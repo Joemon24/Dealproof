@@ -69,8 +69,8 @@ test("current auth: two roles, login, expired sessions, org isolation and keyles
   const c = await fixture();
   try {
     for (const [email, role] of [
-      ["retailer@dealproof.demo", "retailer"],
-      ["admin@dealproof.demo", "distributor"],
+      ["retailer@oushad.demo", "retailer"],
+      ["distributor@oushad.demo", "distributor"],
     ]) {
       const response = await request(c.app)
         .post("/api/login")

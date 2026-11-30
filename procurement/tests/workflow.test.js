@@ -466,7 +466,7 @@ test("HTTP auth, Zod validation, explicit confirmation and invoice/QR authentica
     const client = request(c.app);
     assert.equal((await client.get("/api/orders")).status, 401);
     const auth = await client.post("/api/login").send({
-      email: "retailer@dealproof.demo",
+      email: "retailer@oushad.demo",
       password: "DealProof-demo-2026!",
     });
     assert.equal(auth.status, 200);
@@ -638,7 +638,7 @@ test(
       const url = `http://127.0.0.1:${port}`;
       const client = request(runtime.app);
       const login = await client.post("/api/login").send({
-        email: "retailer@dealproof.demo",
+        email: "retailer@oushad.demo",
         password: "DealProof-demo-2026!",
       });
       bad = socketClient(url, {
@@ -753,7 +753,7 @@ test("Wispr microphone route requires authentication and returns a transcript wi
     }),
   );
   const login = await client.post("/api/login").send({
-    email: "retailer@dealproof.demo",
+    email: "retailer@oushad.demo",
     password: "DealProof-demo-2026!",
   });
   const token = login.body.token;
@@ -930,14 +930,14 @@ test("spoken reorder asks for a source, scopes selection to retailer and supplie
     const login = await client
       .post("/api/login")
       .send({
-        email: "retailer@dealproof.demo",
+        email: "retailer@oushad.demo",
         password: "DealProof-demo-2026!",
       })
       .expect(200);
     const adminLogin = await client
       .post("/api/login")
       .send({
-        email: "admin@dealproof.demo",
+        email: "distributor@oushad.demo",
         password: "DealProof-demo-2026!",
       })
       .expect(200);
@@ -1174,7 +1174,7 @@ test("retailer can remember a delivery address without rewriting previous orders
     const login = await client
       .post("/api/login")
       .send({
-        email: "retailer@dealproof.demo",
+        email: "retailer@oushad.demo",
         password: "DealProof-demo-2026!",
       })
       .expect(200);
@@ -1281,7 +1281,8 @@ test("read-only ledger enforces organization boundaries and admin summary permis
       ["receiver", 200, 403], ["packer", 200, 403],
     ]) {
       const login = await client.post("/api/login").send({
-        email: email + "@dealproof.demo", password: "DealProof-demo-2026!",
+        email: ({ retailer: "retailer@oushad.demo", admin: "distributor@oushad.demo" }[email] ?? email + "@dealproof.demo"),
+        password: "DealProof-demo-2026!",
       });
       await client.get(`/api/orders/${oid}/ledger`).auth(login.body.token, {type:"bearer"}).expect(orderStatus);
       await client.get("/api/ledger").auth(login.body.token, {type:"bearer"}).expect(summaryStatus);
@@ -1302,7 +1303,8 @@ for (const demoMode of [true, false]) {
       const oid = await S.confirm(c.db, c.retailer, input());
       for (const role of ["retailer", "receiver", "packer", "admin"]) {
         const login = await client.post("/api/login").send({
-          email: role + "@dealproof.demo", password: "DealProof-demo-2026!",
+          email: ({ retailer: "retailer@oushad.demo", admin: "distributor@oushad.demo" }[role] ?? role + "@dealproof.demo"),
+          password: "DealProof-demo-2026!",
         }).expect(200);
         const token = login.body.token;
         if (demoMode && role === "admin") {
@@ -1328,7 +1330,7 @@ test("sample phrase source is preserved without automatic confirmation", async (
   try {
     const client = request(c.app);
     const login = await client.post("/api/login").send({
-      email: "retailer@dealproof.demo", password: "DealProof-demo-2026!",
+      email: "retailer@oushad.demo", password: "DealProof-demo-2026!",
     });
     const body = input(undefined, { voice: { source: "sample-phrase", language_mode: "hinglish" } });
     await client.post("/api/orders").auth(login.body.token, {type:"bearer"})
@@ -1345,19 +1347,19 @@ test("login rate limit skips successful logins and still blocks repeated failure
     const client = request(c.app);
     for (let i = 0; i < 40; i++) {
       const res = await client.post("/api/login").send({
-        email: "retailer@dealproof.demo",
+        email: "retailer@oushad.demo",
         password: "DealProof-demo-2026!",
       }).expect(200);
       assert.ok(res.body.token);
     }
     for (let i = 0; i < 30; i++) {
       await client.post("/api/login").send({
-        email: "retailer@dealproof.demo",
+        email: "retailer@oushad.demo",
         password: "wrong-password",
       }).expect(401);
     }
     await client.post("/api/login").send({
-      email: "retailer@dealproof.demo",
+      email: "retailer@oushad.demo",
       password: "wrong-password",
     }).expect(429);
   } finally { await c.db.close(); }

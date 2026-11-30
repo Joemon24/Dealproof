@@ -1,6 +1,6 @@
 # Medicine recognition and review
 
-DealProof loads the bundled reference JSON at startup. The file contains 172 PDF
+Oushad loads the bundled reference JSON at startup. The file contains 172 PDF
 records and 66 records from the supplied supplement. These records provide name,
 brand and strength hints. The distributor’s catalog remains the source for
 orderable SKU, strength, pack and sale unit. The PDF’s indication column is

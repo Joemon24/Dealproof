@@ -409,9 +409,9 @@ function App() {
                 orders.map((item) => item.id),
               )
             : "Order detail"
-          : t(view);
+          : view === "confirmed_orders" ? "Confirmed Orders" : t(view);
   useEffect(() => {
-    document.title = `${pageTitle} | DealProof`;
+    document.title = `${pageTitle} | Oushad`;
     document.documentElement.lang =
       { hinglish: "en", kanglish: "en" }[language] ?? language;
   }, [pageTitle, language]);
@@ -436,9 +436,9 @@ function App() {
           <section className="login-story">
             <p className="eyebrow">PHARMACY PROCUREMENT</p>
             <h1>
-              Speak your order.
+              Speak. Order.
               <br />
-              <em>Verify every line.</em>
+              <em>Fulfil.</em>
             </h1>
             <p>
               Dictate in your language, review the exact medicines, and share
@@ -535,6 +535,7 @@ function App() {
     "overview",
     ...(retailer ? ["new_order"] : ["inventory"]),
     retailer ? "orders" : "incoming",
+    ...(!retailer ? ["confirmed_orders"] : []),
     ...(retailer ? ["unavailable"] : []),
     "notifications",
     "ledger",
@@ -548,7 +549,7 @@ function App() {
           aria-current={view === item ? "page" : undefined}
           className={view === item ? "active" : ""}
         >
-          {t(item)}
+          {item === "confirmed_orders" ? "Confirmed Orders" : item === "ledger" ? "Ledger" : t(item)}
           {item === "notifications" && notifications.some((n) => n.unread) && (
             <span>{notifications.filter((n) => n.unread).length}</span>
           )}
@@ -702,7 +703,7 @@ function App() {
                             orders.filter(isAccepted).length,
                             "orders",
                           ],
-                          ["Out of stock", null, "unavailable"],
+                          ["Pending medicines", null, "unavailable"],
                         ]
                       : [
                           [
@@ -844,11 +845,11 @@ function App() {
                   )}
                 </section>
               )}
-              {["orders", "incoming"].includes(view) && (
+              {["orders", "incoming", "confirmed_orders"].includes(view) && (
                 <>
-                  <h1>{t(view)}</h1>
+                  <h1>{view === "confirmed_orders" ? "Confirmed Orders" : t(view)}</h1>
                   <OrderList
-                    orders={orders}
+                    orders={view === "confirmed_orders" ? orders.filter((order) => ["confirmed", "dispatched", "delivered"].includes(order.status)) : orders}
                     {...{ t, suppliers, retailer }}
                     detailById={homeDetails}
                     filters
@@ -921,26 +922,27 @@ function App() {
               )}
               {view === "unavailable" && (
                 <>
-                  <h1>{t("unavailable")}</h1>
-                  <p>
-                    Find another supplier for medicines that were out of stock.
-                  </p>
+                  <h1>Pending Medicines</h1>
+                  <p>Medicines still needed from your orders.</p>
                   {!shortages.length && !savedMedicines.length && <p>{t("empty")}</p>}
-                  {savedMedicines.map((item) => (
+                  {savedMedicines.length > 0 && <details className="workspace-details"><summary>Saved Medicines</summary>{savedMedicines.map((item) => (
                     <section className="panel" key={item.id}>
                       <h2>{item.name}</h2>
-                      <p>Recognized but not in this distributor’s catalog. Reference only.</p>
+                      <button className="secondary" type="button" onClick={() => {
+                        setPrefill({ transcript: item.name, supplierId: item.wholesaler_id });
+                        setView("new_order");
+                      }}>Find Supplier</button>
                       <button className="secondary" disabled={busy} type="button"
                         onClick={() => task(async () => {
                           await api("/unavailable/references/" + item.id, undefined, "DELETE");
                           setSavedMedicines((current) => current.filter((row) => row.id !== item.id));
                           await refresh();
-                        }, "Saved medicine dismissed.")}>
-                        Dismiss saved medicine
+                        }, "Saved medicine removed.")}>
+                        Remove
                       </button>
                     </section>
-                  ))}
-                  {shortages.map((item) => (
+                  ))}</details>}
+                  {shortages.filter((item) => item.unresolved > 0 || item.pending > 0).map((item) => (
                     <section
                       className="panel"
                       key={`${item.source_order_id}-${item.product_id}`}
@@ -948,14 +950,7 @@ function App() {
                       <h2>
                         {item.name} {item.strength}
                       </h2>
-                      <p>
-                        {item.pack_size} · {item.unit}
-                      </p>
-                      <p>
-                        {t("requested")}: {item.requested} ·{" "}
-                        {t("confirmed_quantity")}: {item.proposed} ·{" "}
-                        {t("shortage")}: {item.shortage}
-                      </p>
+                      <p>Needed: {item.shortage - item.accepted} {item.unit}{item.shortage - item.accepted === 1 ? "" : "s"}</p>
                       <p>
                         Original distributor:{" "}
                         {
@@ -963,18 +958,12 @@ function App() {
                             (s) => s.id === item.original_distributor,
                           )?.name
                         }{" "}
-                        · {orderReference(item.source_order_id)}
                       </p>
-                      <p>
-                        Pending alternative orders: {item.pending} · Accepted
-                        coverage: {item.accepted} · Unresolved:{" "}
-                        {item.unresolved}
-                      </p>
+                      {item.pending > 0 && <p>Order pending</p>}
                       {item.alternatives.map((s) => (
                         <div key={s.id} className="alternative">
                           <p>
-                            {s.name} · {t("available")}: {s.available} ·{" "}
-                            {money(s.price_paise)} / {item.unit}
+                            {s.name} · {money(s.price_paise)} per {item.unit} · {s.available} available
                           </p>
                           <button
                             className="secondary"
@@ -985,7 +974,7 @@ function App() {
                             }}
                           >
                             {item.unresolved
-                              ? `Review separate order for ${Math.min(item.unresolved, s.available)} ${item.unit}`
+                              ? `Order ${Math.min(item.unresolved, s.available)} ${item.unit}s`
                               : "Already covered"}
                           </button>
                         </div>
@@ -1272,7 +1261,17 @@ function NewOrder({
             (textError === "text" ? "Enter a medicine name, quantity and unit." : "")
           }
           label={t("transcript")}
-          placeholder="For example: Dolo 650, two strips"
+          placeholder="Example: Dolo 650, 10 strips"
+          examples={[
+            ...demoOrders.filter((example) => example.language === mode).map((example) => ({ label: "Complete sample order", transcript: example.transcript })),
+            { label: "Dolo 650, 10 strips", transcript: "Dolo 650, 10 strips" },
+          ]}
+          onUseExample={(sample) => {
+            resetDraft();
+            setText(sample);
+            setSource("sample-phrase");
+            setTextError("");
+          }}
           speechApi={api}
           phraseHints={listings.map((p) => `${p.name} ${p.strength}`)}
           value={text}
@@ -1301,17 +1300,22 @@ function NewOrder({
           wholesalerId={supplier || undefined}
           recording={recording}
           busy={busy}
+          onFindSupplier={async (candidate) => {
+            const results = await Promise.all(suppliers.map(async (supplier) => ({
+              supplier,
+              listings: await api(`/inventory?wholesaler_id=${encodeURIComponent(supplier.id)}`),
+            })));
+            return results.flatMap(({ supplier, listings }) => listings
+              .filter((listing) => candidate.toLowerCase().includes(`${listing.name} ${listing.strength}`.toLowerCase()))
+              .map((listing) => ({ supplier: supplier.name, product: `${listing.name} ${listing.strength}`, pack: listing.pack_size })));
+          }}
           onSaveUnavailable={(referenceId) => task(
             () => api("/unavailable/references", {
               wholesaler_id: supplier, reference_id: referenceId,
             }),
-            "Medicine saved to Unavailable Items.",
+            "Medicine saved for later.",
           )}
         />
-        <p className="voice-example">
-          Try saying “Send me 10 strips of Dolo 650 and 5 strips of Allegra
-          120.”
-        </p>
         {recording && <p role="status">Stop recording to review your order.</p>}
         {!hasOrderText(text) && (
           <p>Enter a medicine name, quantity and unit to extract your order.</p>
@@ -1373,25 +1377,6 @@ function NewOrder({
         >
           {t("extract")}
         </button>
-        <details>
-          <summary>Try an example</summary>
-          <button
-            className="secondary"
-            onClick={() => {
-              setText(
-                demoOrders.find((example) => example.language === mode)
-                  ?.transcript ??
-                  packs.find((p) => p.id === mode)?.exampleTranscript ??
-                  "Dolo 650, twenty strips",
-              );
-              setSource("sample-phrase");
-              setTextError("");
-              resetDraft();
-            }}
-          >
-            Use example
-          </button>
-        </details>
         <details>
           <summary>Reorder from history</summary>
           <label>

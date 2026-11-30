@@ -419,74 +419,34 @@ test("controlled-input isolation: programmatic insertion is lost by the former o
   }
 });
 
-test("Kannada Start Listening uses kn-IN and reports native permission/language failures without backend calls or English fallback", async () => {
-  const { voiceLocale } = await import("../web/src/voiceLocale.js");
-  assert.equal(voiceLocale("kn").browserTag, "kn-IN");
-  assert.equal(voiceLocale("kanglish").browserTag, "kn-IN");
+test("regional mode keeps Wispr input and hides browser microphone", async () => {
   const dom = new JSDOM('<div id="root"></div>', { url: "http://localhost" });
-  const previous = {
-    window: globalThis.window,
-    document: globalThis.document,
-    fetch: globalThis.fetch,
-    act: globalThis.IS_REACT_ACT_ENVIRONMENT,
-  };
+  const previous = { window: globalThis.window, document: globalThis.document, act: globalThis.IS_REACT_ACT_ENVIRONMENT };
   globalThis.window = dom.window;
   globalThis.document = dom.window.document;
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   Object.defineProperty(window, "isSecureContext", { value: true });
-  let calls = 0;
-  globalThis.fetch = () => {
-    calls++;
-    throw Error("Speech start must not call backend");
-  };
+  window.SpeechRecognition = class { start() { throw Error("Browser speech must stay hidden"); } };
   const { createRoot } = await import("react-dom/client");
   const root = createRoot(document.getElementById("root"));
   try {
-    for (const [name, code] of [
-      ["NotAllowedError", "not-allowed"],
-      ["NotSupportedError", "language-not-supported"],
-    ]) {
-      let instance;
-      window.SpeechRecognition = class {
-        constructor() {
-          instance = this;
-        }
-        start() {
-          throw Object.assign(new Error("Access denied"), { name });
-        }
-        abort() {}
-      };
-      await act(async () =>
-        root.render(
-          React.createElement(VoiceField, {
-            key: name,
-            label: "Transcript",
-            value: "",
-            onChange: () => {},
-            languageMode: "kn",
-            interfaceLanguage: "kn",
-          }),
-        ),
-      );
-      await act(async () => document.querySelectorAll("button")[1].click());
-      assert.equal(instance.lang, "kn-IN");
-      assert.ok(
-        document.querySelector('[role="alert"]').textContent.includes(code),
-      );
-      assert.ok(
-        document.querySelector('[role="alert"]').textContent.includes("kn-IN"),
-      );
-      assert.equal(calls, 0);
+    for (const mode of ["kn", "hi", "ta", "ml", "te", "hinglish", "kanglish"]) {
+      await act(async () => root.render(React.createElement(VoiceField, {
+        label: "Transcript", value: "", onChange: () => {}, languageMode: mode,
+      })));
+      assert.ok(document.body.textContent.includes("Dictate with Wispr Flow"));
+      assert.ok(document.body.textContent.includes("Use Wispr Flow for regional and mixed-language dictation."));
+      assert.ok(!document.body.textContent.includes("Start speaking"));
+      assert.ok(document.querySelector("textarea"));
     }
+    await act(async () => root.render(React.createElement(VoiceField, {
+      label: "Transcript", value: "", onChange: () => {}, languageMode: "en",
+    })));
+    assert.ok(document.body.textContent.includes("Start Listening"));
   } finally {
     await act(async () => root.unmount());
     dom.window.close();
-    Object.assign(globalThis, {
-      window: previous.window,
-      document: previous.document,
-      fetch: previous.fetch,
-      IS_REACT_ACT_ENVIRONMENT: previous.act,
-    });
+    Object.assign(globalThis, { window: previous.window, document: previous.document, IS_REACT_ACT_ENVIRONMENT: previous.act });
   }
 });
 test("catalog phrase hints and ASR alternatives are optional and never silently replace the raw first hypothesis", () => {

@@ -83,14 +83,14 @@ export function OrderList({
     .map((order) => {
       const detail = detailById[order.id] ?? order;
       const partyId = retailer ? order.wholesaler_id : order.retailer_id;
-      const party =
-        detail.parties?.find((p) => p.id === partyId)?.name ??
+      const party = retailer ? order.wholesaler_name : order.retailer_name;
+      const name = party ?? detail.parties?.find((p) => p.id === partyId)?.name ??
         suppliers.find((s) => s.id === partyId)?.name;
       const amount =
-        isAccepted(detail) && Number.isSafeInteger(detail.total_paise)
-          ? detail.total_paise
+        isAccepted(order) && Number.isSafeInteger(order.total_paise)
+          ? order.total_paise
           : null;
-      return { order, party, amount, reference: orderReference(order.id, ids) };
+      return { order, party: name, amount, reference: orderReference(order.id, ids) };
     })
     .filter(
       ({ order, party, reference }) =>
@@ -166,11 +166,9 @@ export function OrderList({
               <th>Order</th>
               <th>{who}</th>
               <th>Status</th>
-              <th>Date (IST)</th>
+              <th>Date</th>
               <th>Amount</th>
-              <th>
-                <span className="sr-only">Action</span>
-              </th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody>
@@ -187,14 +185,14 @@ export function OrderList({
                       {t(order.status)}
                     </span>
                   </td>
-                  <td data-label="Date (IST)">{istDate(order.created_at)}</td>
-                  <td data-label="Amount">
+                  <td data-label="Date">{istDate(order.created_at)}</td>
+                  <td data-label="Amount" className="order-amount">
                     {amount == null ? "—" : formatMoney(amount)}
                   </td>
                   <td>
                     <button
                       type="button"
-                      className="secondary"
+                      className="secondary order-view"
                       aria-label={`View ${reference}`}
                       onClick={() => open(order.id)}
                     >

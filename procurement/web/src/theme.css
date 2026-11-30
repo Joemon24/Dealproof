@@ -1057,3 +1057,63 @@ button {
 .review-unit {
   margin-bottom: 8px;
 }
+.voice-examples {
+  display: inline-block;
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.voice-examples summary {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.voice-examples[open] {
+  position: relative;
+}
+.voice-examples button {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+}
+.voice-controls {
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+}
+.voice-controls > button,
+.voice-controls > .voice-examples > summary {
+  min-height: 56px;
+  padding-block: 0.75rem;
+  border-radius: 10px;
+  font: inherit;
+}
+.work-table {
+  table-layout: auto;
+  width: 100%;
+}
+.work-table th:nth-child(2),
+.work-table td:nth-child(2) {
+  min-width: 130px;
+}
+.work-table .order-amount {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.work-table .order-view {
+  min-width: 74px;
+  white-space: nowrap;
+  padding-inline: 14px;
+}
+.medicine-lookup > div {
+  border-top: 1px solid var(--border);
+  padding: 0.7rem 0;
+}
