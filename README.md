@@ -55,10 +55,9 @@ flowchart LR
 Clone the repository, then start the procurement app and MySQL from the repository root. Docker Compose uses port 3000 by default and does not require a `.env` file.
 
 ```sh
-git clone https://github.com/Gagan563/Dealproof.git
-cd Dealproof
-docker compose --env-file /dev/null up --build -d
-docker compose --env-file /dev/null ps
+git clone https://github.com/Joemon24/Oushad.git
+cd Oushad
+docker compose up --build -d
 ```
 
 Open http://localhost:3000. Demo access appears on the sign-in page.
