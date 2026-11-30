@@ -71,15 +71,17 @@ export function proposalTotals(order, proposal) {
     return null;
   }
 }
-export function RupeeInput({ value, onChange, label, disabled }) {
+export function RupeeInput({ value, onChange, label, disabled, id, error }) {
   const [text, setText] = useState(rupeesText(value));
   return (
     <input
+      id={id}
+      aria-describedby={error && id ? id + "-error" : undefined}
       aria-label={label}
       inputMode="decimal"
       value={text}
       disabled={disabled}
-      aria-invalid={parseRupees(text) === null}
+      aria-invalid={Boolean(error) || parseRupees(text) === null}
       onChange={(event) => {
         setText(event.target.value);
         onChange(parseRupees(event.target.value));
@@ -100,6 +102,7 @@ export default function PurchaseOrderLedger({
   editable = false,
   disabled = false,
   simplified = false,
+  validationErrors = {},
 }) {
   const totals = proposalTotals(order, proposal);
   const headings = [
@@ -136,7 +139,7 @@ export default function PurchaseOrderLedger({
             </div>
           ))}
         </div>
-        {order.items.map((item) => {
+        {order.items.map((item, rowIndex) => {
           const line = proposal.find((p) => p.product_id === item.product_id),
             available =
               availability === null
@@ -155,6 +158,8 @@ export default function PurchaseOrderLedger({
             line &&
             (line.quantity > item.requested ||
               (available !== null && line.quantity > available));
+          const quantityId = `offer-quantity-${rowIndex}`;
+          const priceId = `offer-price-${rowIndex}`;
           const cells = [
             simplified ? (
               <>
@@ -188,26 +193,41 @@ export default function PurchaseOrderLedger({
                 : "—"
               : `${available} ${item.unit}`,
             editable ? (
-              <input
-                aria-label={`${t("confirm_quantity")} · ${item.name} ${item.strength}`}
-                type="number"
-                min="0"
-                max={Math.min(item.requested, available ?? item.requested)}
-                step="1"
-                disabled={disabled || available === null}
-                value={line?.quantity ?? ""}
-                aria-invalid={
-                  quantityWarning || !Number.isInteger(line?.quantity)
-                }
-                onChange={(event) =>
-                  onChange(item.product_id, {
-                    quantity:
-                      event.target.value === ""
-                        ? null
-                        : Number(event.target.value),
-                  })
-                }
-              />
+              <>
+                <input
+                  id={quantityId}
+                  aria-describedby={
+                    validationErrors[quantityId]
+                      ? quantityId + "-error"
+                      : undefined
+                  }
+                  aria-label={`${t("confirm_quantity")} · ${item.name} ${item.strength}`}
+                  type="number"
+                  min="0"
+                  max={Math.min(item.requested, available ?? item.requested)}
+                  step="1"
+                  disabled={disabled || available === null}
+                  value={line?.quantity ?? ""}
+                  aria-invalid={
+                    Boolean(validationErrors[quantityId]) ||
+                    quantityWarning ||
+                    !Number.isInteger(line?.quantity)
+                  }
+                  onChange={(event) =>
+                    onChange(item.product_id, {
+                      quantity:
+                        event.target.value === ""
+                          ? null
+                          : Number(event.target.value),
+                    })
+                  }
+                />
+                {validationErrors[quantityId] && (
+                  <small id={quantityId + "-error"} className="field-error">
+                    {validationErrors[quantityId]}
+                  </small>
+                )}
+              </>
             ) : simplified && order.status === "awaiting_distributor" ? (
               "—"
             ) : (
@@ -215,17 +235,26 @@ export default function PurchaseOrderLedger({
             ),
             shortage === null ? "—" : `${shortage} ${item.unit}`,
             editable ? (
-              <div className="rupee-input">
-                <span aria-hidden="true">₹</span>
-                <RupeeInput
-                  value={line.price_paise}
-                  label={`${t("unit_price_rupees")} · ${item.name} ${item.strength}`}
-                  disabled={disabled}
-                  onChange={(value) =>
-                    onChange(item.product_id, { price_paise: value })
-                  }
-                />
-              </div>
+              <>
+                <div className="rupee-input">
+                  <span aria-hidden="true">₹</span>
+                  <RupeeInput
+                    id={priceId}
+                    error={validationErrors[priceId]}
+                    value={line.price_paise}
+                    label={`${t("unit_price_rupees")} · ${item.name} ${item.strength}`}
+                    disabled={disabled}
+                    onChange={(value) =>
+                      onChange(item.product_id, { price_paise: value })
+                    }
+                  />
+                </div>
+                {validationErrors[priceId] && (
+                  <small id={priceId + "-error"} className="field-error">
+                    {validationErrors[priceId]}
+                  </small>
+                )}
+              </>
             ) : (
               formatMoney(line?.price_paise ?? item.price_paise)
             ),
@@ -250,7 +279,7 @@ export default function PurchaseOrderLedger({
                   {cell}
                 </div>
               ))}
-              {quantityWarning && (
+              {quantityWarning && !validationErrors[quantityId] && (
                 <p className="ledger-warning" role="alert">
                   {t("quantity_stock_warning")}
                 </p>

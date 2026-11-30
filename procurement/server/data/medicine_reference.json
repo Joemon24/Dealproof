@@ -1,0 +1,5719 @@
+{
+  "indications_note": "Unverified PDF transcription. Some cells are clipped in the source. This field is excluded from medicine matching and the application UI.",
+  "medicines": [
+    {
+      "id": "pdf-1",
+      "generic_name": "Paracetamol (Acetaminophen)",
+      "therapeutic_class": "Analgesics & Antipyretics",
+      "brands": [
+        "Dolo 650",
+        "Calpol",
+        "Crocin",
+        "Tylenol",
+        "Panadol",
+        "P-650",
+        "Pacimol"
+      ],
+      "manufacturers": [
+        "GSK",
+        "Micro Labs",
+        "Haleon",
+        "Johnson & Johnson"
+      ],
+      "strengths": [
+        "500mg",
+        "650mg"
+      ],
+      "indications": "Fever, mild to moderate pain",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-2",
+      "generic_name": "Ibuprofen",
+      "therapeutic_class": "NSAIDs",
+      "brands": [
+        "Brufen",
+        "Advil",
+        "Motrin",
+        "Ibugesic",
+        "Nurofen"
+      ],
+      "manufacturers": [
+        "Abbott",
+        "Haleon",
+        "Cipla",
+        "Reckitt"
+      ],
+      "strengths": [
+        "200mg",
+        "400mg",
+        "600mg"
+      ],
+      "indications": "Pain, inflammation, fever",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-3",
+      "generic_name": "Diclofenac",
+      "therapeutic_class": "NSAIDs",
+      "brands": [
+        "Voveran",
+        "Voltaren",
+        "Dicloran",
+        "Reactin"
+      ],
+      "manufacturers": [
+        "Novartis",
+        "Cipla",
+        "Lekar"
+      ],
+      "strengths": [
+        "50mg",
+        "75mg",
+        "100mg"
+      ],
+      "indications": "Joint pain, arthritis, acute pain",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-4",
+      "generic_name": "Aceclofenac",
+      "therapeutic_class": "NSAIDs",
+      "brands": [
+        "Zerodol",
+        "Hifenac",
+        "Acenac",
+        "Dolokind"
+      ],
+      "manufacturers": [
+        "Ipca",
+        "Intas",
+        "Mankind"
+      ],
+      "strengths": [
+        "100mg"
+      ],
+      "indications": "Osteoarthritis, rheumatoid arthritis, pain",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-5",
+      "generic_name": "Naproxen",
+      "therapeutic_class": "NSAIDs",
+      "brands": [
+        "Naprosyn",
+        "Aleve",
+        "Xenobid",
+        "Artagen"
+      ],
+      "manufacturers": [
+        "RPG Life Sciences",
+        "Bayer",
+        "Abbott"
+      ],
+      "strengths": [
+        "250mg",
+        "500mg"
+      ],
+      "indications": "Migraine, arthritis, menstrual cramps",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-6",
+      "generic_name": "Ketorolac",
+      "therapeutic_class": "NSAIDs",
+      "brands": [
+        "Ketorol-DT",
+        "Toradol",
+        "Cadolac"
+      ],
+      "manufacturers": [
+        "Dr. Reddy's",
+        "Roche",
+        "Zydus"
+      ],
+      "strengths": [
+        "10mg"
+      ],
+      "indications": "Short-term severe pain, dental pain",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-7",
+      "generic_name": "Mefenamic Acid",
+      "therapeutic_class": "NSAIDs",
+      "brands": [
+        "Meftal",
+        "Ponstan",
+        "Mefkind"
+      ],
+      "manufacturers": [
+        "Blue Cross",
+        "Pfizer",
+        "Mankind"
+      ],
+      "strengths": [
+        "250mg",
+        "500mg"
+      ],
+      "indications": "Menstrual pain, fever, muscle pain",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-8",
+      "generic_name": "Etoricoxib",
+      "therapeutic_class": "COX-2 Inhibitors",
+      "brands": [
+        "Nucoxia",
+        "Etoshine",
+        "Arcoxia",
+        "Retoz"
+      ],
+      "manufacturers": [
+        "Zydus",
+        "Sun Pharma",
+        "Merck",
+        "Dr. Reddy's"
+      ],
+      "strengths": [
+        "60mg",
+        "90mg",
+        "120mg"
+      ],
+      "indications": "Arthritis, gout, chronic back pain",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-9",
+      "generic_name": "Celecoxib",
+      "therapeutic_class": "COX-2 Inhibitors",
+      "brands": [
+        "Celebrex",
+        "Celact",
+        "Cobix"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "Sun Pharma",
+        "Cipla"
+      ],
+      "strengths": [
+        "100mg",
+        "200mg"
+      ],
+      "indications": "Osteoarthritis, rheumatoid arthritis",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-10",
+      "generic_name": "Tramadol",
+      "therapeutic_class": "Opioid Analgesics",
+      "brands": [
+        "Tramazac",
+        "Contramal"
+      ],
+      "manufacturers": [
+        "Janssen",
+        "Zydus",
+        "Abbott"
+      ],
+      "strengths": [
+        "50mg",
+        "100mg"
+      ],
+      "indications": "Moderate to severe pain",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Combination brands excluded from single-ingredient matching: Ultracet (combo)"
+      ]
+    },
+    {
+      "id": "pdf-11",
+      "generic_name": "Aspirin (Acetylsalicylic Acid)",
+      "therapeutic_class": "Analgesics / Antiplatelet",
+      "brands": [
+        "Ecosprin",
+        "Disprin",
+        "Bayer Aspirin",
+        "Loprin"
+      ],
+      "manufacturers": [
+        "USV",
+        "Reckitt",
+        "Bayer",
+        "Unichem"
+      ],
+      "strengths": [
+        "75mg",
+        "150mg",
+        "325mg"
+      ],
+      "indications": "Heart attack prevention, pain, fever",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-12",
+      "generic_name": "Nimesulide",
+      "therapeutic_class": "NSAIDs",
+      "brands": [
+        "Nise",
+        "Nimulid",
+        "Nice"
+      ],
+      "manufacturers": [
+        "Dr. Reddy's",
+        "Panacea Biotec"
+      ],
+      "strengths": [
+        "100mg"
+      ],
+      "indications": "Acute pain, fever",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-13",
+      "generic_name": "Piroxicam",
+      "therapeutic_class": "NSAIDs",
+      "brands": [
+        "Dolonex",
+        "Feldene",
+        "Pirox"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "Cipla"
+      ],
+      "strengths": [
+        "20mg"
+      ],
+      "indications": "Arthritis, musculoskeletal pain",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-14",
+      "generic_name": "Indomethacin",
+      "therapeutic_class": "NSAIDs",
+      "brands": [
+        "Indocap",
+        "Indocin",
+        "Microcid"
+      ],
+      "manufacturers": [
+        "Jagsonpal",
+        "Merck",
+        "Micro Labs"
+      ],
+      "strengths": [
+        "25mg",
+        "50mg"
+      ],
+      "indications": "Gout, ankylosing spondylitis",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-15",
+      "generic_name": "Amoxicillin",
+      "therapeutic_class": "Penicillin Antibiotics",
+      "brands": [
+        "Mox",
+        "Novamox",
+        "Amoxil",
+        "Almox"
+      ],
+      "manufacturers": [
+        "Sun Pharma",
+        "Cipla",
+        "GSK",
+        "Alkem"
+      ],
+      "strengths": [
+        "250mg",
+        "500mg"
+      ],
+      "indications": "Bacterial infections (ENT, respiratory, UT",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-16",
+      "generic_name": "Amoxicillin + Clavulanic Acid",
+      "therapeutic_class": "Penicillin Combinations",
+      "brands": [
+        "Augmentin",
+        "Moxikind-CV",
+        "Clavam",
+        "Megamentin"
+      ],
+      "manufacturers": [
+        "GSK",
+        "Mankind",
+        "Alkem",
+        "Aristo"
+      ],
+      "strengths": [
+        "375mg",
+        "625mg",
+        "1g"
+      ],
+      "indications": "Sinusitis, pneumonia, skin & dental infections",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-17",
+      "generic_name": "Azithromycin",
+      "therapeutic_class": "Macrolide Antibiotics",
+      "brands": [
+        "Azithral",
+        "Zithromax",
+        "Azee",
+        "Aziwok"
+      ],
+      "manufacturers": [
+        "Alembic",
+        "Pfizer",
+        "Cipla",
+        "Dr. Reddy's"
+      ],
+      "strengths": [
+        "250mg",
+        "500mg"
+      ],
+      "indications": "Respiratory infections, throat infections, typhoid",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-18",
+      "generic_name": "Ciprofloxacin",
+      "therapeutic_class": "Fluoroquinolones",
+      "brands": [
+        "Ciplox",
+        "Cifran",
+        "Cipro",
+        "Alcipro"
+      ],
+      "manufacturers": [
+        "Cipla",
+        "Sun Pharma",
+        "Bayer",
+        "Alkem"
+      ],
+      "strengths": [
+        "250mg",
+        "500mg",
+        "750mg"
+      ],
+      "indications": "UTI, gastrointestinal infections, typhoid",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-19",
+      "generic_name": "Levofloxacin",
+      "therapeutic_class": "Fluoroquinolones",
+      "brands": [
+        "Levomac",
+        "Levaquin",
+        "Glevo",
+        "Loxof"
+      ],
+      "manufacturers": [
+        "Macleods",
+        "Janssen",
+        "Glenmark",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "250mg",
+        "500mg",
+        "750mg"
+      ],
+      "indications": "Pneumonia, sinusitis, complicated UTI",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-20",
+      "generic_name": "Ofloxacin",
+      "therapeutic_class": "Fluoroquinolones",
+      "brands": [
+        "Zanocin",
+        "Oflox",
+        "Tarivid",
+        "Zenflox"
+      ],
+      "manufacturers": [
+        "Sun Pharma",
+        "Cipla",
+        "Daiichi",
+        "Mankind"
+      ],
+      "strengths": [
+        "200mg",
+        "400mg"
+      ],
+      "indications": "Diarrhea, UTI, respiratory infections",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-21",
+      "generic_name": "Cefixime",
+      "therapeutic_class": "Cephalosporins (3rd Gen)",
+      "brands": [
+        "Taxim-O",
+        "Zifi",
+        "Mahacef",
+        "Suprax"
+      ],
+      "manufacturers": [
+        "Alkem",
+        "FDC",
+        "Mankind",
+        "Lupin"
+      ],
+      "strengths": [
+        "100mg",
+        "200mg"
+      ],
+      "indications": "Typhoid, respiratory & urinary infections",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-22",
+      "generic_name": "Cefuroxime",
+      "therapeutic_class": "Cephalosporins (2nd Gen)",
+      "brands": [
+        "Ceftum",
+        "Zinnat",
+        "Altacef",
+        "Pulmocef"
+      ],
+      "manufacturers": [
+        "GSK",
+        "Glenmark",
+        "Micro Labs"
+      ],
+      "strengths": [
+        "250mg",
+        "500mg"
+      ],
+      "indications": "Bronchitis, sinusitis, skin infections",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-23",
+      "generic_name": "Cefpodoxime",
+      "therapeutic_class": "Cephalosporins (3rd Gen)",
+      "brands": [
+        "Cepodem",
+        "Monocef-O",
+        "Vantin",
+        "Gudcef"
+      ],
+      "manufacturers": [
+        "Sun Pharma",
+        "Aristo",
+        "Pfizer",
+        "Mankind"
+      ],
+      "strengths": [
+        "100mg",
+        "200mg"
+      ],
+      "indications": "Pharyngitis, UTI, respiratory infections",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-24",
+      "generic_name": "Cephalexin",
+      "therapeutic_class": "Cephalosporins (1st Gen)",
+      "brands": [
+        "Sporidex",
+        "Phexin",
+        "Keflex"
+      ],
+      "manufacturers": [
+        "Sun Pharma",
+        "GSK",
+        "Eli Lilly"
+      ],
+      "strengths": [
+        "250mg",
+        "500mg"
+      ],
+      "indications": "Skin infections, bone infections, UTI",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-25",
+      "generic_name": "Doxycycline",
+      "therapeutic_class": "Tetracyclines",
+      "brands": [
+        "Doxt-SL",
+        "Vibramycin",
+        "Doxy-1",
+        "Minicycline"
+      ],
+      "manufacturers": [
+        "Dr. Reddy's",
+        "Pfizer",
+        "USV"
+      ],
+      "strengths": [
+        "100mg"
+      ],
+      "indications": "Acne, respiratory infections, malaria prophylaxis",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-26",
+      "generic_name": "Metronidazole",
+      "therapeutic_class": "Nitroimidazoles",
+      "brands": [
+        "Flagyl",
+        "Metrogyl",
+        "Aldezol"
+      ],
+      "manufacturers": [
+        "Abbott",
+        "JB Chemicals",
+        "Alembic"
+      ],
+      "strengths": [
+        "200mg",
+        "400mg"
+      ],
+      "indications": "Amoebiasis, dental infections, anaerobic infections",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-27",
+      "generic_name": "Tinidazole",
+      "therapeutic_class": "Nitroimidazoles",
+      "brands": [
+        "Tiniba",
+        "Fasigyn",
+        "Enidazol"
+      ],
+      "manufacturers": [
+        "Zydus",
+        "Pfizer"
+      ],
+      "strengths": [
+        "300mg",
+        "500mg"
+      ],
+      "indications": "Protozoal infections, bacterial vaginosis",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-28",
+      "generic_name": "Ornidazole",
+      "therapeutic_class": "Nitroimidazoles",
+      "brands": [
+        "Ornida",
+        "Dazolic",
+        "Giro"
+      ],
+      "manufacturers": [
+        "Aristo",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "500mg"
+      ],
+      "indications": "Amoebic dysentery, giardiasis",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-29",
+      "generic_name": "Clarithromycin",
+      "therapeutic_class": "Macrolide Antibiotics",
+      "brands": [
+        "Claribid",
+        "Biaxin",
+        "Crixan"
+      ],
+      "manufacturers": [
+        "Abbott",
+        "Ranbaxy"
+      ],
+      "strengths": [
+        "250mg",
+        "500mg"
+      ],
+      "indications": "H. pylori eradication, respiratory infection",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-30",
+      "generic_name": "Erythromycin",
+      "therapeutic_class": "Macrolide Antibiotics",
+      "brands": [
+        "Althrocin",
+        "Erythrocin",
+        "E-Mycin"
+      ],
+      "manufacturers": [
+        "Alembic",
+        "Abbott",
+        "Pfizer"
+      ],
+      "strengths": [
+        "250mg",
+        "500mg"
+      ],
+      "indications": "Skin infections, pertussis, penicillin alternative",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-31",
+      "generic_name": "Clindamycin",
+      "therapeutic_class": "Lincosamides",
+      "brands": [
+        "Dalacin C",
+        "Clindac",
+        "Cleocin"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "Galderma"
+      ],
+      "strengths": [
+        "150mg",
+        "300mg"
+      ],
+      "indications": "Severe skin, dental, and bone infections",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-32",
+      "generic_name": "Linezolid",
+      "therapeutic_class": "Oxazolidinones",
+      "brands": [
+        "Lizolid",
+        "Zyvox",
+        "Linospan"
+      ],
+      "manufacturers": [
+        "Glenmark",
+        "Pfizer",
+        "Cipla"
+      ],
+      "strengths": [
+        "600mg"
+      ],
+      "indications": "MRSA, drug-resistant pneumonia",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-33",
+      "generic_name": "Nitrofurantoin",
+      "therapeutic_class": "Urinary Anti-infectives",
+      "brands": [
+        "Niftas",
+        "Macrobid",
+        "Furadantin",
+        "Martifur"
+      ],
+      "manufacturers": [
+        "Intas",
+        "Alkem",
+        "Walter Bushnell"
+      ],
+      "strengths": [
+        "100mg"
+      ],
+      "indications": "Uncomplicated urinary tract infections (U",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-34",
+      "generic_name": "Rifaximin",
+      "therapeutic_class": "Rifamycins",
+      "brands": [
+        "Rifagut",
+        "Xifaxan",
+        "Rcifax"
+      ],
+      "manufacturers": [
+        "Sun Pharma",
+        "Salix",
+        "Lupin"
+      ],
+      "strengths": [
+        "200mg",
+        "400mg",
+        "550mg"
+      ],
+      "indications": "Traveler's diarrhea, hepatic encephalopa IBS",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-35",
+      "generic_name": "Sulfamethoxazole + Trimethoprim",
+      "therapeutic_class": "Sulfonamides",
+      "brands": [
+        "Septran",
+        "Bactrim",
+        "Ciplin"
+      ],
+      "manufacturers": [
+        "GSK",
+        "Roche",
+        "Cipla"
+      ],
+      "strengths": [
+        "400/80mg",
+        "800/160mg"
+      ],
+      "indications": "UTI, bronchitis, Pneumocystis pneumoni",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-36",
+      "generic_name": "Acyclovir",
+      "therapeutic_class": "Antivirals",
+      "brands": [
+        "Zovirax",
+        "Acivir",
+        "Herpex"
+      ],
+      "manufacturers": [
+        "GSK",
+        "Cipla",
+        "Torrent"
+      ],
+      "strengths": [
+        "200mg",
+        "400mg",
+        "800mg"
+      ],
+      "indications": "Herpes simplex, shingles, chickenpox",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-37",
+      "generic_name": "Valacyclovir",
+      "therapeutic_class": "Antivirals",
+      "brands": [
+        "Valcivir",
+        "Valtrex",
+        "Valamac"
+      ],
+      "manufacturers": [
+        "Cipla",
+        "GSK",
+        "Macleods"
+      ],
+      "strengths": [
+        "500mg",
+        "1000mg"
+      ],
+      "indications": "Herpes zoster (shingles), genital herpes",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-38",
+      "generic_name": "Oseltamivir",
+      "therapeutic_class": "Antivirals",
+      "brands": [
+        "Tamiflu",
+        "Fluvir",
+        "Antiflu"
+      ],
+      "manufacturers": [
+        "Roche",
+        "Hetero",
+        "Cipla"
+      ],
+      "strengths": [
+        "75mg"
+      ],
+      "indications": "Influenza A and B treatment/prevention",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-39",
+      "generic_name": "Fluconazole",
+      "therapeutic_class": "Antifungals",
+      "brands": [
+        "Forcan",
+        "Diflucan",
+        "Zocon",
+        "Fluka"
+      ],
+      "manufacturers": [
+        "Cipla",
+        "Pfizer",
+        "FDC"
+      ],
+      "strengths": [
+        "50mg",
+        "150mg",
+        "200mg"
+      ],
+      "indications": "Candidiasis, yeast infections, ringworm",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-40",
+      "generic_name": "Itraconazole",
+      "therapeutic_class": "Antifungals",
+      "brands": [
+        "Canditral",
+        "Sporanox",
+        "Itaspor"
+      ],
+      "manufacturers": [
+        "Glenmark",
+        "Janssen",
+        "Intas"
+      ],
+      "strengths": [
+        "100mg",
+        "200mg"
+      ],
+      "indications": "Fungal nail infections, systemic mycoses",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-41",
+      "generic_name": "Terbinafine",
+      "therapeutic_class": "Antifungals",
+      "brands": [
+        "Tyza",
+        "Lamisil",
+        "Sebifin"
+      ],
+      "manufacturers": [
+        "Abbott",
+        "Novartis",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "250mg"
+      ],
+      "indications": "Dermatophytosis (ringworm, athlete's foo",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-42",
+      "generic_name": "Ketoconazole",
+      "therapeutic_class": "Antifungals",
+      "brands": [
+        "Nizoral",
+        "Phytoral",
+        "Ketocip"
+      ],
+      "manufacturers": [
+        "Janssen",
+        "Micro Labs",
+        "Cipla"
+      ],
+      "strengths": [
+        "200mg"
+      ],
+      "indications": "Systemic fungal infections",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-43",
+      "generic_name": "Albendazole",
+      "therapeutic_class": "Anthelmintics",
+      "brands": [
+        "Zentel",
+        "Bandy",
+        "Noworm"
+      ],
+      "manufacturers": [
+        "GSK",
+        "Mankind",
+        "Alkem"
+      ],
+      "strengths": [
+        "400mg"
+      ],
+      "indications": "Intestinal worm infections",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-44",
+      "generic_name": "Ivermectin",
+      "therapeutic_class": "Antiparasitics",
+      "brands": [
+        "Ivecop",
+        "Stromectol",
+        "Vermact"
+      ],
+      "manufacturers": [
+        "Menarini",
+        "Merck",
+        "Mankind"
+      ],
+      "strengths": [
+        "3mg",
+        "6mg",
+        "12mg"
+      ],
+      "indications": "Scabies, strongyloidiasis, head lice",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-45",
+      "generic_name": "Hydroxychloroquine",
+      "therapeutic_class": "Antimalarials / DMARDs",
+      "brands": [
+        "HCQS",
+        "Plaquenil",
+        "Zy-Q"
+      ],
+      "manufacturers": [
+        "Ipca",
+        "Sanofi",
+        "Zydus"
+      ],
+      "strengths": [
+        "200mg",
+        "400mg"
+      ],
+      "indications": "Rheumatoid arthritis, lupus, malaria",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-46",
+      "generic_name": "Artemether + Lumefantrine",
+      "therapeutic_class": "Antimalarials",
+      "brands": [
+        "Coartem",
+        "Lumerax",
+        "Falcigo"
+      ],
+      "manufacturers": [
+        "Novartis",
+        "Ipca",
+        "Zydus"
+      ],
+      "strengths": [
+        "20/120mg",
+        "80/480mg"
+      ],
+      "indications": "Uncomplicated Plasmodium falciparum malaria",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-47",
+      "generic_name": "Pantoprazole",
+      "therapeutic_class": "Proton Pump Inhibitors",
+      "brands": [
+        "Pan 40",
+        "Pantocid",
+        "Protonix",
+        "Pantop"
+      ],
+      "manufacturers": [
+        "Alkem",
+        "Sun Pharma",
+        "Pfizer",
+        "Aristo"
+      ],
+      "strengths": [
+        "20mg",
+        "40mg"
+      ],
+      "indications": "GERD, acidity, peptic ulcers",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-48",
+      "generic_name": "Omeprazole",
+      "therapeutic_class": "Proton Pump Inhibitors",
+      "brands": [
+        "Omez",
+        "Prilosec",
+        "Losec",
+        "Ocid"
+      ],
+      "manufacturers": [
+        "Dr. Reddy's",
+        "AstraZeneca",
+        "Zydus"
+      ],
+      "strengths": [
+        "20mg",
+        "40mg"
+      ],
+      "indications": "Acid reflux, heartburn, gastric ulcers",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-49",
+      "generic_name": "Rabeprazole",
+      "therapeutic_class": "Proton Pump Inhibitors",
+      "brands": [
+        "Razo",
+        "Aciphex",
+        "Rabekind",
+        "Cyra"
+      ],
+      "manufacturers": [
+        "Dr. Reddy's",
+        "Eisai",
+        "Mankind",
+        "Systopic"
+      ],
+      "strengths": [
+        "10mg",
+        "20mg"
+      ],
+      "indications": "GERD, Zollinger-Ellison syndrome",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-50",
+      "generic_name": "Esomeprazole",
+      "therapeutic_class": "Proton Pump Inhibitors",
+      "brands": [
+        "Nexium",
+        "Sompraz",
+        "Nexpro"
+      ],
+      "manufacturers": [
+        "AstraZeneca",
+        "Sun Pharma",
+        "Torrent"
+      ],
+      "strengths": [
+        "20mg",
+        "40mg"
+      ],
+      "indications": "Erosive esophagitis, acid reflux",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-51",
+      "generic_name": "Lansoprazole",
+      "therapeutic_class": "Proton Pump Inhibitors",
+      "brands": [
+        "Lanzol",
+        "Prevacid",
+        "Junior Lanzol"
+      ],
+      "manufacturers": [
+        "Cipla",
+        "Takeda"
+      ],
+      "strengths": [
+        "15mg",
+        "30mg"
+      ],
+      "indications": "Duodenal and gastric ulcers",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-52",
+      "generic_name": "Famotidine",
+      "therapeutic_class": "H2 Receptor Blockers",
+      "brands": [
+        "Famocid",
+        "Pepcid",
+        "Topcid"
+      ],
+      "manufacturers": [
+        "Sun Pharma",
+        "Johnson & Johnson",
+        "Torrent"
+      ],
+      "strengths": [
+        "20mg",
+        "40mg"
+      ],
+      "indications": "Heartburn, acid indigestion, ulcers",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-53",
+      "generic_name": "Ranitidine",
+      "therapeutic_class": "H2 Receptor Blockers",
+      "brands": [
+        "Aciloc",
+        "Zinetac",
+        "Rantac"
+      ],
+      "manufacturers": [
+        "Cadila",
+        "GSK",
+        "JB Chemicals"
+      ],
+      "strengths": [
+        "150mg",
+        "300mg"
+      ],
+      "indications": "Gastric acidity",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete.",
+        "The PDF reports restrictions in some markets. Regulatory status was not verified."
+      ]
+    },
+    {
+      "id": "pdf-54",
+      "generic_name": "Domperidone",
+      "therapeutic_class": "Antiemetics / Prokinetics",
+      "brands": [
+        "Domstal",
+        "Motilium",
+        "Vomistop"
+      ],
+      "manufacturers": [
+        "Torrent",
+        "Janssen",
+        "Cipla"
+      ],
+      "strengths": [
+        "10mg"
+      ],
+      "indications": "Nausea, vomiting, bloating",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-55",
+      "generic_name": "Ondansetron",
+      "therapeutic_class": "Antiemetics (5-HT3)",
+      "brands": [
+        "Emeset",
+        "Zofran",
+        "Vomikind",
+        "Ondem"
+      ],
+      "manufacturers": [
+        "Cipla",
+        "Novartis",
+        "Mankind",
+        "Alkem"
+      ],
+      "strengths": [
+        "4mg",
+        "8mg"
+      ],
+      "indications": "Nausea and vomiting (chemotherapy, po op)",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-56",
+      "generic_name": "Metoclopramide",
+      "therapeutic_class": "Antiemetics / Prokinetics",
+      "brands": [
+        "Perinorm",
+        "Reglan",
+        "Maxolon"
+      ],
+      "manufacturers": [
+        "Ipca",
+        "ANI Pharma"
+      ],
+      "strengths": [
+        "10mg"
+      ],
+      "indications": "Nausea, gastroparesis, migraine nausea",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-57",
+      "generic_name": "Dicyclomine",
+      "therapeutic_class": "Antispasmodics",
+      "brands": [
+        "Bentyl"
+      ],
+      "manufacturers": [
+        "Indoco",
+        "Teva",
+        "Blue Cross"
+      ],
+      "strengths": [
+        "10mg",
+        "20mg"
+      ],
+      "indications": "Abdominal cramps, irritable bowel syndro",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete.",
+        "Combination brands excluded from single-ingredient matching: Cyclopam (combo), Meftal-Spas"
+      ]
+    },
+    {
+      "id": "pdf-58",
+      "generic_name": "Drotaverine",
+      "therapeutic_class": "Antispasmodics",
+      "brands": [
+        "Drotin",
+        "No-Spa",
+        "Doverin"
+      ],
+      "manufacturers": [
+        "Walter Bushnell",
+        "Sanofi",
+        "Intas"
+      ],
+      "strengths": [
+        "40mg",
+        "80mg"
+      ],
+      "indications": "Smooth muscle spasms, renal colic, peri pain",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-59",
+      "generic_name": "Hyoscine Butylbromide",
+      "therapeutic_class": "Antispasmodics",
+      "brands": [
+        "Buscopan",
+        "Hyocimax"
+      ],
+      "manufacturers": [
+        "Sanofi",
+        "Abbott"
+      ],
+      "strengths": [
+        "10mg"
+      ],
+      "indications": "Stomach cramps, bowel spasms",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-60",
+      "generic_name": "Loperamide",
+      "therapeutic_class": "Antidiarrheals",
+      "brands": [
+        "Eldoper",
+        "Imodium",
+        "Roko"
+      ],
+      "manufacturers": [
+        "Micro Labs",
+        "Johnson & Johnson",
+        "Cipla"
+      ],
+      "strengths": [
+        "2mg"
+      ],
+      "indications": "Acute and chronic diarrhea",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-61",
+      "generic_name": "Racecadotril",
+      "therapeutic_class": "Antidiarrheals",
+      "brands": [
+        "Redotil",
+        "Hidrasec",
+        "Zedott"
+      ],
+      "manufacturers": [
+        "Dr. Reddy's",
+        "Abbott",
+        "Torrent"
+      ],
+      "strengths": [
+        "100mg"
+      ],
+      "indications": "Acute watery diarrhea",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-62",
+      "generic_name": "Bisacodyl",
+      "therapeutic_class": "Laxatives",
+      "brands": [
+        "Dulcolax",
+        "Conlax",
+        "Julax"
+      ],
+      "manufacturers": [
+        "Sanofi",
+        "Lupin"
+      ],
+      "strengths": [
+        "5mg"
+      ],
+      "indications": "Constipation relief",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-63",
+      "generic_name": "Ursodeoxycholic Acid",
+      "therapeutic_class": "Hepatoprotectives",
+      "brands": [
+        "Udiliv",
+        "Ursocol",
+        "Actigall"
+      ],
+      "manufacturers": [
+        "Abbott",
+        "Sun Pharma",
+        "Allergan"
+      ],
+      "strengths": [
+        "150mg",
+        "300mg"
+      ],
+      "indications": "Gallstones, primary biliary cholangitis, fa liver",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-64",
+      "generic_name": "Sucralfate",
+      "therapeutic_class": "Mucosal Protectants",
+      "brands": [
+        "Sucrafil",
+        "Carafate",
+        "Sparacid"
+      ],
+      "manufacturers": [
+        "Fourrts",
+        "Allergan",
+        "Dr. Reddy's"
+      ],
+      "strengths": [
+        "1g"
+      ],
+      "indications": "Duodenal ulcers, gastritis",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-65",
+      "generic_name": "Atorvastatin",
+      "therapeutic_class": "Statins (Lipid-Lowering)",
+      "brands": [
+        "Lipitor",
+        "Atorva",
+        "Tonact",
+        "Storvas"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "Zydus",
+        "Lupin",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "10mg",
+        "20mg",
+        "40mg",
+        "80mg"
+      ],
+      "indications": "High cholesterol, cardiovascular risk reduction",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-66",
+      "generic_name": "Rosuvastatin",
+      "therapeutic_class": "Statins (Lipid-Lowering)",
+      "brands": [
+        "Crestor",
+        "Rosuvas",
+        "Rozavel",
+        "Novastat"
+      ],
+      "manufacturers": [
+        "AstraZeneca",
+        "Sun Pharma",
+        "Lupin"
+      ],
+      "strengths": [
+        "5mg",
+        "10mg",
+        "20mg",
+        "40mg"
+      ],
+      "indications": "Hyperlipidemia, atherosclerosis preventio",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete.",
+        "Duplicate manufacturer: Sun"
+      ]
+    },
+    {
+      "id": "pdf-67",
+      "generic_name": "Simvastatin",
+      "therapeutic_class": "Statins (Lipid-Lowering)",
+      "brands": [
+        "Zocor",
+        "Simvotin",
+        "Simcard"
+      ],
+      "manufacturers": [
+        "Merck",
+        "Sun Pharma",
+        "Cipla"
+      ],
+      "strengths": [
+        "10mg",
+        "20mg",
+        "40mg"
+      ],
+      "indications": "High cholesterol, heart disease preventio",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-68",
+      "generic_name": "Fenofibrate",
+      "therapeutic_class": "Fibrates",
+      "brands": [
+        "Lipicard",
+        "Tricor",
+        "Fenolip"
+      ],
+      "manufacturers": [
+        "USV",
+        "AbbVie",
+        "Cipla"
+      ],
+      "strengths": [
+        "145mg",
+        "160mg",
+        "200mg"
+      ],
+      "indications": "High triglycerides, mixed dyslipidemia",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-69",
+      "generic_name": "Ezetimibe",
+      "therapeutic_class": "Cholesterol Absorption Inhibitors",
+      "brands": [
+        "Zetia",
+        "Ezedoc",
+        "Ezentia"
+      ],
+      "manufacturers": [
+        "Merck",
+        "Lupin",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "10mg"
+      ],
+      "indications": "High cholesterol (often combined with statins)",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-70",
+      "generic_name": "Amlodipine",
+      "therapeutic_class": "Calcium Channel Blockers",
+      "brands": [
+        "Stamlo",
+        "Norvasc",
+        "Amlokind",
+        "Amlopres"
+      ],
+      "manufacturers": [
+        "Dr. Reddy's",
+        "Pfizer",
+        "Mankind",
+        "Cipla"
+      ],
+      "strengths": [
+        "2.5mg",
+        "5mg",
+        "10mg"
+      ],
+      "indications": "Hypertension (high blood pressure), ang",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-71",
+      "generic_name": "Telmisartan",
+      "therapeutic_class": "ARBs (Angiotensin Blockers)",
+      "brands": [
+        "Telma",
+        "Micardis",
+        "Tazloc",
+        "Telmikind"
+      ],
+      "manufacturers": [
+        "Glenmark",
+        "Boehringer",
+        "USV",
+        "Mankind"
+      ],
+      "strengths": [
+        "20mg",
+        "40mg",
+        "80mg"
+      ],
+      "indications": "Hypertension, cardiovascular protection",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-72",
+      "generic_name": "Losartan",
+      "therapeutic_class": "ARBs (Angiotensin Blockers)",
+      "brands": [
+        "Losar",
+        "Cozaar",
+        "Repace",
+        "Alsartan"
+      ],
+      "manufacturers": [
+        "Unichem",
+        "Merck",
+        "Sun Pharma",
+        "Aristo"
+      ],
+      "strengths": [
+        "25mg",
+        "50mg",
+        "100mg"
+      ],
+      "indications": "Hypertension, diabetic kidney disease",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-73",
+      "generic_name": "Olmesartan",
+      "therapeutic_class": "ARBs (Angiotensin Blockers)",
+      "brands": [
+        "Olmezest",
+        "Benicar",
+        "Olmat"
+      ],
+      "manufacturers": [
+        "Sun Pharma",
+        "Daiichi",
+        "Micro Labs"
+      ],
+      "strengths": [
+        "10mg",
+        "20mg",
+        "40mg"
+      ],
+      "indications": "High blood pressure",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-74",
+      "generic_name": "Valsartan",
+      "therapeutic_class": "ARBs (Angiotensin Blockers)",
+      "brands": [
+        "Diovan",
+        "Valzaar",
+        "Valent"
+      ],
+      "manufacturers": [
+        "Novartis",
+        "Torrent",
+        "Lupin"
+      ],
+      "strengths": [
+        "40mg",
+        "80mg",
+        "160mg"
+      ],
+      "indications": "Hypertension, heart failure",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-75",
+      "generic_name": "Ramipril",
+      "therapeutic_class": "ACE Inhibitors",
+      "brands": [
+        "Cardace",
+        "Altace",
+        "Ramistar"
+      ],
+      "manufacturers": [
+        "Sanofi",
+        "Pfizer",
+        "Lupin"
+      ],
+      "strengths": [
+        "1.25mg",
+        "2.5mg",
+        "5mg",
+        "10mg"
+      ],
+      "indications": "Hypertension, heart failure, post-MI reco",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-76",
+      "generic_name": "Enalapril",
+      "therapeutic_class": "ACE Inhibitors",
+      "brands": [
+        "Envas",
+        "Vasotec",
+        "Enam"
+      ],
+      "manufacturers": [
+        "Cadila",
+        "Bausch",
+        "Dr. Reddy's"
+      ],
+      "strengths": [
+        "2.5mg",
+        "5mg",
+        "10mg"
+      ],
+      "indications": "High blood pressure, congestive heart fa",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-77",
+      "generic_name": "Lisinopril",
+      "therapeutic_class": "ACE Inhibitors",
+      "brands": [
+        "Listril",
+        "Zestril",
+        "Prinivil",
+        "Lipril"
+      ],
+      "manufacturers": [
+        "Torrent",
+        "AstraZeneca",
+        "Merck",
+        "Lupin"
+      ],
+      "strengths": [
+        "2.5mg",
+        "5mg",
+        "10mg"
+      ],
+      "indications": "Hypertension, heart failure",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-78",
+      "generic_name": "Metoprolol",
+      "therapeutic_class": "Beta-Blockers",
+      "brands": [
+        "Betaloc",
+        "Lopressor",
+        "Toprol-XL",
+        "Metolar"
+      ],
+      "manufacturers": [
+        "AstraZeneca",
+        "Novartis",
+        "Cipla"
+      ],
+      "strengths": [
+        "25mg",
+        "50mg",
+        "100mg"
+      ],
+      "indications": "Hypertension, angina, arrhythmia, heart failure",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-79",
+      "generic_name": "Atenolol",
+      "therapeutic_class": "Beta-Blockers",
+      "brands": [
+        "Tenormin",
+        "Aten",
+        "Betacard"
+      ],
+      "manufacturers": [
+        "AstraZeneca",
+        "Zydus",
+        "Torrent"
+      ],
+      "strengths": [
+        "25mg",
+        "50mg",
+        "100mg"
+      ],
+      "indications": "High blood pressure, chest pain",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-80",
+      "generic_name": "Bisoprolol",
+      "therapeutic_class": "Beta-Blockers",
+      "brands": [
+        "Concor",
+        "Zebeta",
+        "Biselect"
+      ],
+      "manufacturers": [
+        "Merck",
+        "Teva",
+        "Intas"
+      ],
+      "strengths": [
+        "2.5mg",
+        "5mg",
+        "10mg"
+      ],
+      "indications": "Hypertension, chronic heart failure",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-81",
+      "generic_name": "Nebivolol",
+      "therapeutic_class": "Beta-Blockers",
+      "brands": [
+        "Nebicard",
+        "Bystolic",
+        "Nebistar"
+      ],
+      "manufacturers": [
+        "Torrent",
+        "AbbVie",
+        "Lupin"
+      ],
+      "strengths": [
+        "2.5mg",
+        "5mg"
+      ],
+      "indications": "Hypertension",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-82",
+      "generic_name": "Propranolol",
+      "therapeutic_class": "Non-Selective Beta-Blockers",
+      "brands": [
+        "Inderal",
+        "Ciplar",
+        "Betacap"
+      ],
+      "manufacturers": [
+        "Abbott",
+        "Cipla",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "10mg",
+        "20mg",
+        "40mg"
+      ],
+      "indications": "Migraine prevention, tremors, anxiety, hypertension",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-83",
+      "generic_name": "Carvedilol",
+      "therapeutic_class": "Alpha/Beta-Blockers",
+      "brands": [
+        "Carloc",
+        "Coreg",
+        "Cardivas"
+      ],
+      "manufacturers": [
+        "Cipla",
+        "GSK",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "3.125mg",
+        "6.25mg",
+        "12.5mg",
+        "25mg"
+      ],
+      "indications": "Heart failure, hypertension",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-84",
+      "generic_name": "Furosemide",
+      "therapeutic_class": "Loop Diuretics",
+      "brands": [
+        "Lasix",
+        "Frusenex"
+      ],
+      "manufacturers": [
+        "Sanofi",
+        "Geno"
+      ],
+      "strengths": [
+        "20mg",
+        "40mg"
+      ],
+      "indications": "Edema (fluid retention), heart failure, hypertension",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-85",
+      "generic_name": "Torsemide",
+      "therapeutic_class": "Loop Diuretics",
+      "brands": [
+        "Dytor",
+        "Demadex",
+        "Tide"
+      ],
+      "manufacturers": [
+        "Cipla",
+        "Roche",
+        "Torrent"
+      ],
+      "strengths": [
+        "5mg",
+        "10mg",
+        "20mg"
+      ],
+      "indications": "Edema associated with heart, kidney, or disease",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-86",
+      "generic_name": "Spironolactone",
+      "therapeutic_class": "Potassium-Sparing Diuretics",
+      "brands": [
+        "Aldactone",
+        "Spirix"
+      ],
+      "manufacturers": [
+        "RPG Life Sciences",
+        "Pfizer"
+      ],
+      "strengths": [
+        "25mg",
+        "50mg",
+        "100mg"
+      ],
+      "indications": "Heart failure, hypertension, edema, PCO",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-87",
+      "generic_name": "Hydrochlorothiazide",
+      "therapeutic_class": "Thiazide Diuretics",
+      "brands": [
+        "Aquazide",
+        "Microzide",
+        "Hydride"
+      ],
+      "manufacturers": [
+        "Sun Pharma",
+        "Allergan"
+      ],
+      "strengths": [
+        "12.5mg",
+        "25mg"
+      ],
+      "indications": "High blood pressure, fluid retention",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-88",
+      "generic_name": "Clopidogrel",
+      "therapeutic_class": "Antiplatelets",
+      "brands": [
+        "Plavix",
+        "Clopilet",
+        "Deplatt"
+      ],
+      "manufacturers": [
+        "Sanofi",
+        "Sun Pharma",
+        "Torrent"
+      ],
+      "strengths": [
+        "75mg"
+      ],
+      "indications": "Stroke and heart attack prevention, stent care",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-89",
+      "generic_name": "Ticagrelor",
+      "therapeutic_class": "Antiplatelets",
+      "brands": [
+        "Brilinta",
+        "Brilique",
+        "Axcer"
+      ],
+      "manufacturers": [
+        "AstraZeneca",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "60mg",
+        "90mg"
+      ],
+      "indications": "Acute coronary syndrome prevention",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-90",
+      "generic_name": "Rivaroxaban",
+      "therapeutic_class": "Direct Oral Anticoagulants",
+      "brands": [
+        "Xarelto",
+        "Rivaban"
+      ],
+      "manufacturers": [
+        "Bayer",
+        "Janssen",
+        "Lupin"
+      ],
+      "strengths": [
+        "10mg",
+        "15mg",
+        "20mg"
+      ],
+      "indications": "DVT/PE treatment, stroke prevention in A",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete.",
+        "Duplicate brand: Xarelto"
+      ]
+    },
+    {
+      "id": "pdf-91",
+      "generic_name": "Apixaban",
+      "therapeutic_class": "Direct Oral Anticoagulants",
+      "brands": [
+        "Eliquis",
+        "Apigat"
+      ],
+      "manufacturers": [
+        "Bristol Myers Squibb",
+        "Natco"
+      ],
+      "strengths": [
+        "2.5mg",
+        "5mg"
+      ],
+      "indications": "Atrial fibrillation stroke prevention, blood clots",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-92",
+      "generic_name": "Warfarin",
+      "therapeutic_class": "Vitamin K Antagonists",
+      "brands": [
+        "Warf",
+        "Coumadin",
+        "Uniwarfin"
+      ],
+      "manufacturers": [
+        "Cipla",
+        "Bristol Myers Squibb",
+        "Unichem"
+      ],
+      "strengths": [
+        "1mg",
+        "2mg",
+        "5mg"
+      ],
+      "indications": "Blood clot prevention, mechanical heart valves",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-93",
+      "generic_name": "Nitroglycerin",
+      "therapeutic_class": "Nitrates",
+      "brands": [
+        "Sorbitrate",
+        "Nitrocontin",
+        "Angispan"
+      ],
+      "manufacturers": [
+        "Abbott",
+        "Modi-Mundipharma",
+        "USV"
+      ],
+      "strengths": [
+        "0.5mg",
+        "2.6mg",
+        "6.4mg"
+      ],
+      "indications": "Angina (chest pain) relief and prevention",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-94",
+      "generic_name": "Digoxin",
+      "therapeutic_class": "Cardiac Glycosides",
+      "brands": [
+        "Lanoxin",
+        "Dixin"
+      ],
+      "manufacturers": [
+        "GSK",
+        "Samarth"
+      ],
+      "strengths": [
+        "0.25mg"
+      ],
+      "indications": "Heart failure, atrial fibrillation rate control",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-95",
+      "generic_name": "Metformin",
+      "therapeutic_class": "Biguanides",
+      "brands": [
+        "Glycomet",
+        "Glucophage",
+        "Obimet",
+        "Cetapin"
+      ],
+      "manufacturers": [
+        "USV",
+        "Merck",
+        "Abbott",
+        "Sanofi"
+      ],
+      "strengths": [
+        "500mg",
+        "850mg",
+        "1000mg"
+      ],
+      "indications": "Type 2 diabetes mellitus (first-line)",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-96",
+      "generic_name": "Glimepiride",
+      "therapeutic_class": "Sulfonylureas",
+      "brands": [
+        "Amaryl",
+        "Glimestar",
+        "GP",
+        "Zoryl"
+      ],
+      "manufacturers": [
+        "Sanofi",
+        "Mankind",
+        "USV",
+        "Intas"
+      ],
+      "strengths": [
+        "1mg",
+        "2mg",
+        "3mg",
+        "4mg"
+      ],
+      "indications": "Type 2 diabetes",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-97",
+      "generic_name": "Gliclazide",
+      "therapeutic_class": "Sulfonylureas",
+      "brands": [
+        "Diamicron",
+        "Glizid",
+        "Reclide"
+      ],
+      "manufacturers": [
+        "Servier",
+        "Panacea",
+        "Dr. Reddy's"
+      ],
+      "strengths": [
+        "40mg",
+        "60mg",
+        "80mg"
+      ],
+      "indications": "Type 2 diabetes",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-98",
+      "generic_name": "Sitagliptin",
+      "therapeutic_class": "DPP-4 Inhibitors",
+      "brands": [
+        "Januvia",
+        "Istavel",
+        "Zita"
+      ],
+      "manufacturers": [
+        "Merck",
+        "Sun Pharma",
+        "Glenmark"
+      ],
+      "strengths": [
+        "25mg",
+        "50mg",
+        "100mg"
+      ],
+      "indications": "Type 2 diabetes",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-99",
+      "generic_name": "Vildagliptin",
+      "therapeutic_class": "DPP-4 Inhibitors",
+      "brands": [
+        "Galvus",
+        "Jalra",
+        "Zomelis"
+      ],
+      "manufacturers": [
+        "Novartis",
+        "USV",
+        "Abbott"
+      ],
+      "strengths": [
+        "50mg"
+      ],
+      "indications": "Type 2 diabetes",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-100",
+      "generic_name": "Teneligliptin",
+      "therapeutic_class": "DPP-4 Inhibitors",
+      "brands": [
+        "Tenlimac",
+        "Ziten",
+        "Dynaglipt"
+      ],
+      "manufacturers": [
+        "Macleods",
+        "Glenmark",
+        "Mankind"
+      ],
+      "strengths": [
+        "20mg"
+      ],
+      "indications": "Type 2 diabetes",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-101",
+      "generic_name": "Linagliptin",
+      "therapeutic_class": "DPP-4 Inhibitors",
+      "brands": [
+        "Trajenta",
+        "Ondero"
+      ],
+      "manufacturers": [
+        "Boehringer Ingelheim",
+        "Lupin"
+      ],
+      "strengths": [
+        "5mg"
+      ],
+      "indications": "Type 2 diabetes (safe in renal impairmen",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-102",
+      "generic_name": "Empagliflozin",
+      "therapeutic_class": "SGLT2 Inhibitors",
+      "brands": [
+        "Jardiance",
+        "Gibtulio"
+      ],
+      "manufacturers": [
+        "Boehringer Ingelheim",
+        "Lupin"
+      ],
+      "strengths": [
+        "10mg",
+        "25mg"
+      ],
+      "indications": "Type 2 diabetes, heart failure, chronic kid disease",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-103",
+      "generic_name": "Dapagliflozin",
+      "therapeutic_class": "SGLT2 Inhibitors",
+      "brands": [
+        "Forxiga",
+        "Oxra",
+        "Udapa"
+      ],
+      "manufacturers": [
+        "AstraZeneca",
+        "Sun Pharma",
+        "USV"
+      ],
+      "strengths": [
+        "5mg",
+        "10mg"
+      ],
+      "indications": "Type 2 diabetes, heart failure, CKD",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-104",
+      "generic_name": "Pioglitazone",
+      "therapeutic_class": "Thiazolidinediones",
+      "brands": [
+        "Pioz",
+        "Actos",
+        "Pioglar"
+      ],
+      "manufacturers": [
+        "USV",
+        "Takeda",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "15mg",
+        "30mg"
+      ],
+      "indications": "Type 2 diabetes (insulin resistance)",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-105",
+      "generic_name": "Voglibose",
+      "therapeutic_class": "Alpha-Glucosidase Inhibitors",
+      "brands": [
+        "Vogliboz",
+        "Volix",
+        "PPG"
+      ],
+      "manufacturers": [
+        "Sun Pharma",
+        "Ranbaxy",
+        "Abbott"
+      ],
+      "strengths": [
+        "0.2mg",
+        "0.3mg"
+      ],
+      "indications": "Post-meal blood sugar spikes in Type 2 diabetes",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-106",
+      "generic_name": "Semaglutide (Oral)",
+      "therapeutic_class": "GLP-1 Receptor Agonists",
+      "brands": [
+        "Rybelsus"
+      ],
+      "manufacturers": [
+        "Novo Nordisk"
+      ],
+      "strengths": [
+        "3mg",
+        "7mg",
+        "14mg"
+      ],
+      "indications": "Type 2 diabetes",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-107",
+      "generic_name": "Cetirizine",
+      "therapeutic_class": "Antihistamines (2nd Gen)",
+      "brands": [
+        "Zyrtec",
+        "Cetzine",
+        "Okacet",
+        "Alerid"
+      ],
+      "manufacturers": [
+        "Johnson & Johnson",
+        "Dr. Reddy's",
+        "Cipla"
+      ],
+      "strengths": [
+        "5mg",
+        "10mg"
+      ],
+      "indications": "Allergic rhinitis, urticaria (hives), hay feve",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-108",
+      "generic_name": "Levocetirizine",
+      "therapeutic_class": "Antihistamines (2nd Gen)",
+      "brands": [
+        "Xyzal",
+        "Levocet",
+        "Vozet",
+        "Lecope"
+      ],
+      "manufacturers": [
+        "Sanofi",
+        "Hetero",
+        "GSK",
+        "Mankind"
+      ],
+      "strengths": [
+        "5mg"
+      ],
+      "indications": "Allergies, sneezing, watery eyes, hives",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-109",
+      "generic_name": "Fexofenadine",
+      "therapeutic_class": "Antihistamines (Non-Drowsy)",
+      "brands": [
+        "Allegra",
+        "Altiva",
+        "Fexova"
+      ],
+      "manufacturers": [
+        "Sanofi",
+        "Glenmark",
+        "Ipco"
+      ],
+      "strengths": [
+        "120mg",
+        "180mg"
+      ],
+      "indications": "Seasonal allergies, chronic idiopathic urticaria",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-110",
+      "generic_name": "Loratadine",
+      "therapeutic_class": "Antihistamines (Non-Drowsy)",
+      "brands": [
+        "Claritin",
+        "Lorfast",
+        "Alaspan"
+      ],
+      "manufacturers": [
+        "Bayer",
+        "Cadila",
+        "Fulford"
+      ],
+      "strengths": [
+        "10mg"
+      ],
+      "indications": "Allergic rhinitis, hives",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-111",
+      "generic_name": "Chlorpheniramine Maleate",
+      "therapeutic_class": "Antihistamines (1st Gen)",
+      "brands": [
+        "Piriton",
+        "CPM"
+      ],
+      "manufacturers": [
+        "GSK",
+        "Centaur"
+      ],
+      "strengths": [
+        "4mg"
+      ],
+      "indications": "Cold symptoms, sneezing, itching",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Combination brands excluded from single-ingredient matching: Sinarest (combo)"
+      ]
+    },
+    {
+      "id": "pdf-112",
+      "generic_name": "Hydroxyzine",
+      "therapeutic_class": "Antihistamines (1st Gen)",
+      "brands": [
+        "Atarax",
+        "Vistaril",
+        "Hicope"
+      ],
+      "manufacturers": [
+        "Dr. Reddy's",
+        "Pfizer",
+        "Mankind"
+      ],
+      "strengths": [
+        "10mg",
+        "25mg"
+      ],
+      "indications": "Severe itching, allergies, anxiety",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-113",
+      "generic_name": "Montelukast",
+      "therapeutic_class": "Leukotriene Antagonists",
+      "brands": [
+        "Singulair",
+        "Montair",
+        "Telekast"
+      ],
+      "manufacturers": [
+        "Merck",
+        "Cipla",
+        "Lupin"
+      ],
+      "strengths": [
+        "4mg",
+        "5mg",
+        "10mg"
+      ],
+      "indications": "Asthma prevention, allergic rhinitis",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-114",
+      "generic_name": "Acebrophylline",
+      "therapeutic_class": "Bronchodilators / Mucolytics",
+      "brands": [
+        "AB Phylline",
+        "Brozeet",
+        "Macphylline"
+      ],
+      "manufacturers": [
+        "Sun Pharma",
+        "Alembic",
+        "Macleods"
+      ],
+      "strengths": [
+        "100mg",
+        "200mg"
+      ],
+      "indications": "COPD, bronchial asthma",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-115",
+      "generic_name": "Doxofylline",
+      "therapeutic_class": "Xanthine Bronchodilators",
+      "brands": [
+        "Doxolin",
+        "Doxovent",
+        "Synasma"
+      ],
+      "manufacturers": [
+        "Zydus",
+        "Glenmark",
+        "Ranbaxy"
+      ],
+      "strengths": [
+        "400mg"
+      ],
+      "indications": "Asthma, chronic bronchitis, COPD",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-116",
+      "generic_name": "Salbutamol (Albuterol)",
+      "therapeutic_class": "Beta-2 Agonists",
+      "brands": [
+        "Asthalin",
+        "Ventolin"
+      ],
+      "manufacturers": [
+        "Cipla",
+        "GSK"
+      ],
+      "strengths": [
+        "2mg",
+        "4mg"
+      ],
+      "indications": "Bronchospasm, asthma, COPD",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-117",
+      "generic_name": "Ambroxol",
+      "therapeutic_class": "Mucolytics",
+      "brands": [
+        "Mucolite",
+        "Ambrolite",
+        "Mucosolvan"
+      ],
+      "manufacturers": [
+        "Dr. Reddy's",
+        "Tablet India",
+        "Sanofi"
+      ],
+      "strengths": [
+        "30mg",
+        "60mg"
+      ],
+      "indications": "Productive cough with thick mucus",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-118",
+      "generic_name": "Acetylcysteine",
+      "therapeutic_class": "Mucolytics",
+      "brands": [
+        "Mucomix",
+        "Mucinac",
+        "Fluimucil"
+      ],
+      "manufacturers": [
+        "Samarth",
+        "Cipla",
+        "Zambon"
+      ],
+      "strengths": [
+        "600mg"
+      ],
+      "indications": "Thick respiratory mucus, paracetamol to",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-119",
+      "generic_name": "Alprazolam",
+      "therapeutic_class": "Benzodiazepines",
+      "brands": [
+        "Xanax",
+        "Restyl",
+        "Alprax",
+        "Trika"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "Cipla",
+        "Torrent",
+        "Unichem"
+      ],
+      "strengths": [
+        "0.25mg",
+        "0.5mg",
+        "1mg"
+      ],
+      "indications": "Anxiety disorders, panic attacks",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-120",
+      "generic_name": "Clonazepam",
+      "therapeutic_class": "Benzodiazepines",
+      "brands": [
+        "Klonopin",
+        "Rivotril",
+        "Clonafit",
+        "Petril"
+      ],
+      "manufacturers": [
+        "Roche",
+        "Abbott",
+        "Mankind",
+        "Micro Labs"
+      ],
+      "strengths": [
+        "0.25mg",
+        "0.5mg",
+        "1mg",
+        "2mg"
+      ],
+      "indications": "Seizures, panic disorder, anxiety",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-121",
+      "generic_name": "Lorazepam",
+      "therapeutic_class": "Benzodiazepines",
+      "brands": [
+        "Ativan",
+        "Lopez",
+        "Trapex"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "Intas",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "1mg",
+        "2mg"
+      ],
+      "indications": "Acute anxiety, insomnia, seizures",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-122",
+      "generic_name": "Diazepam",
+      "therapeutic_class": "Benzodiazepines",
+      "brands": [
+        "Valium",
+        "Calmpose",
+        "Placidox"
+      ],
+      "manufacturers": [
+        "Roche",
+        "Sun Pharma",
+        "Lupin"
+      ],
+      "strengths": [
+        "2mg",
+        "5mg",
+        "10mg"
+      ],
+      "indications": "Anxiety, muscle spasms, alcohol withdra",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-123",
+      "generic_name": "Zolpidem",
+      "therapeutic_class": "Non-Benzodiazepine Hypnotics",
+      "brands": [
+        "Ambien",
+        "Stilnox",
+        "Zolfresh",
+        "Nitrest"
+      ],
+      "manufacturers": [
+        "Sanofi",
+        "Abbott",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "5mg",
+        "10mg"
+      ],
+      "indications": "Short-term insomnia",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-124",
+      "generic_name": "Escitalopram",
+      "therapeutic_class": "SSRIs (Antidepressants)",
+      "brands": [
+        "Lexapro",
+        "Nexito",
+        "Cipralex",
+        "Stalopam"
+      ],
+      "manufacturers": [
+        "AbbVie",
+        "Sun Pharma",
+        "Lundbeck",
+        "Lupin"
+      ],
+      "strengths": [
+        "5mg",
+        "10mg",
+        "20mg"
+      ],
+      "indications": "Major depressive disorder, generalized anxiety",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-125",
+      "generic_name": "Sertraline",
+      "therapeutic_class": "SSRIs (Antidepressants)",
+      "brands": [
+        "Zoloft",
+        "Daxid",
+        "Serlift",
+        "Sertima"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "Sun Pharma",
+        "Intas"
+      ],
+      "strengths": [
+        "25mg",
+        "50mg",
+        "100mg"
+      ],
+      "indications": "Depression, OCD, panic disorder, PTSD",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete.",
+        "Duplicate manufacturer: Pfizer"
+      ]
+    },
+    {
+      "id": "pdf-126",
+      "generic_name": "Fluoxetine",
+      "therapeutic_class": "SSRIs (Antidepressants)",
+      "brands": [
+        "Prozac",
+        "Fludac",
+        "Flunil"
+      ],
+      "manufacturers": [
+        "Eli Lilly",
+        "Cadila",
+        "Intas"
+      ],
+      "strengths": [
+        "10mg",
+        "20mg",
+        "40mg"
+      ],
+      "indications": "Depression, bulimia, OCD",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-127",
+      "generic_name": "Paroxetine",
+      "therapeutic_class": "SSRIs (Antidepressants)",
+      "brands": [
+        "Paxil",
+        "Pexep",
+        "Pari"
+      ],
+      "manufacturers": [
+        "GSK",
+        "Intas",
+        "Ipca"
+      ],
+      "strengths": [
+        "12.5mg",
+        "25mg",
+        "37.5mg"
+      ],
+      "indications": "Depression, panic disorder, social anxiet",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-128",
+      "generic_name": "Duloxetine",
+      "therapeutic_class": "SNRIs (Antidepressants)",
+      "brands": [
+        "Cymbalta",
+        "Duzela",
+        "Symbal"
+      ],
+      "manufacturers": [
+        "Eli Lilly",
+        "Sun Pharma",
+        "Torrent"
+      ],
+      "strengths": [
+        "20mg",
+        "30mg",
+        "60mg"
+      ],
+      "indications": "Depression, diabetic neuropathy, fibromyalgia",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-129",
+      "generic_name": "Venlafaxine",
+      "therapeutic_class": "SNRIs (Antidepressants)",
+      "brands": [
+        "Effexor",
+        "Venlor",
+        "Veniz"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "Cipla",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "37.5mg",
+        "75mg",
+        "150mg"
+      ],
+      "indications": "Major depression, generalized anxiety",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-130",
+      "generic_name": "Amitriptyline",
+      "therapeutic_class": "Tricyclic Antidepressants",
+      "brands": [
+        "Elavil",
+        "Tryptomer",
+        "Sarotena"
+      ],
+      "manufacturers": [
+        "Merck",
+        "Wockhardt",
+        "Lundbeck"
+      ],
+      "strengths": [
+        "10mg",
+        "25mg",
+        "50mg",
+        "75mg"
+      ],
+      "indications": "Neuropathic pain, migraine prevention, depression",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-131",
+      "generic_name": "Mirtazapine",
+      "therapeutic_class": "Atypical Antidepressants",
+      "brands": [
+        "Remeron",
+        "Mirta",
+        "Mirtaz"
+      ],
+      "manufacturers": [
+        "Organon",
+        "Intas",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "7.5mg",
+        "15mg",
+        "30mg"
+      ],
+      "indications": "Major depression, insomnia with depress",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-132",
+      "generic_name": "Pregabalin",
+      "therapeutic_class": "Gabapentinoids",
+      "brands": [
+        "Lyrica",
+        "Pregalin",
+        "Maxgalin",
+        "Pregeb"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "Torrent",
+        "Sun Pharma",
+        "Natco"
+      ],
+      "strengths": [
+        "50mg",
+        "75mg",
+        "150mg",
+        "300mg"
+      ],
+      "indications": "Neuropathic pain, fibromyalgia, seizures",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-133",
+      "generic_name": "Gabapentin",
+      "therapeutic_class": "Gabapentinoids",
+      "brands": [
+        "Neurontin",
+        "Gabapin",
+        "Gabantin"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "Intas",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "100mg",
+        "300mg",
+        "400mg"
+      ],
+      "indications": "Nerve pain, postherpetic neuralgia, epile",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-134",
+      "generic_name": "Levetiracetam",
+      "therapeutic_class": "Anticonvulsants",
+      "brands": [
+        "Keppra",
+        "Levera",
+        "Levipil"
+      ],
+      "manufacturers": [
+        "UCB",
+        "Intas",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "250mg",
+        "500mg",
+        "750mg",
+        "1000mg"
+      ],
+      "indications": "Epilepsy, partial and generalized seizure",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-135",
+      "generic_name": "Sodium Valproate",
+      "therapeutic_class": "Anticonvulsants",
+      "brands": [
+        "Valparin",
+        "Depakote",
+        "Encorate"
+      ],
+      "manufacturers": [
+        "Sanofi",
+        "AbbVie",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "200mg",
+        "300mg",
+        "500mg"
+      ],
+      "indications": "Epilepsy, bipolar disorder, migraine prophylaxis",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-136",
+      "generic_name": "Carbamazepine",
+      "therapeutic_class": "Anticonvulsants",
+      "brands": [
+        "Tegretol",
+        "Zen",
+        "Mazetol"
+      ],
+      "manufacturers": [
+        "Novartis",
+        "Intas",
+        "Abbott"
+      ],
+      "strengths": [
+        "100mg",
+        "200mg",
+        "400mg"
+      ],
+      "indications": "Epilepsy, trigeminal neuralgia, bipolar disorder",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-137",
+      "generic_name": "Phenytoin",
+      "therapeutic_class": "Anticonvulsants",
+      "brands": [
+        "Eptoin",
+        "Dilantin"
+      ],
+      "manufacturers": [
+        "Abbott",
+        "Pfizer"
+      ],
+      "strengths": [
+        "50mg",
+        "100mg"
+      ],
+      "indications": "Tonic-clonic and focal seizures",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-138",
+      "generic_name": "Lamotrigine",
+      "therapeutic_class": "Anticonvulsants",
+      "brands": [
+        "Lamictal",
+        "Lamitor",
+        "Lamez"
+      ],
+      "manufacturers": [
+        "GSK",
+        "Torrent",
+        "Intas"
+      ],
+      "strengths": [
+        "25mg",
+        "50mg",
+        "100mg"
+      ],
+      "indications": "Epilepsy, bipolar I maintenance",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-139",
+      "generic_name": "Topiramate",
+      "therapeutic_class": "Anticonvulsants",
+      "brands": [
+        "Topamax",
+        "Topamac",
+        "Topex"
+      ],
+      "manufacturers": [
+        "Janssen",
+        "Cipla",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "25mg",
+        "50mg",
+        "100mg"
+      ],
+      "indications": "Migraine prevention, epilepsy",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-140",
+      "generic_name": "Sumatriptan",
+      "therapeutic_class": "Triptans (Migraine)",
+      "brands": [
+        "Imitrex",
+        "Suminat",
+        "Migrane"
+      ],
+      "manufacturers": [
+        "GSK",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "25mg",
+        "50mg",
+        "100mg"
+      ],
+      "indications": "Acute migraine attacks",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-141",
+      "generic_name": "Betahistine",
+      "therapeutic_class": "Antivertigo",
+      "brands": [
+        "Vertin",
+        "Serc",
+        "Betavert"
+      ],
+      "manufacturers": [
+        "Abbott",
+        "Mylan",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "8mg",
+        "16mg",
+        "24mg"
+      ],
+      "indications": "Meniere's disease, vertigo, dizziness",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-142",
+      "generic_name": "Cinnarizine",
+      "therapeutic_class": "Antivertigo",
+      "brands": [
+        "Stugeron",
+        "Vertiron"
+      ],
+      "manufacturers": [
+        "Janssen",
+        "Abbott"
+      ],
+      "strengths": [
+        "25mg",
+        "75mg"
+      ],
+      "indications": "Motion sickness, vertigo, inner ear disord",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-143",
+      "generic_name": "Olanzapine",
+      "therapeutic_class": "Atypical Antipsychotics",
+      "brands": [
+        "Zyprexa",
+        "Oleanz",
+        "Oliza"
+      ],
+      "manufacturers": [
+        "Eli Lilly",
+        "Sun Pharma",
+        "Intas"
+      ],
+      "strengths": [
+        "2.5mg",
+        "5mg",
+        "10mg"
+      ],
+      "indications": "Schizophrenia, bipolar mania",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-144",
+      "generic_name": "Quetiapine",
+      "therapeutic_class": "Atypical Antipsychotics",
+      "brands": [
+        "Seroquel",
+        "Qutipin",
+        "Quel"
+      ],
+      "manufacturers": [
+        "AstraZeneca",
+        "Sun Pharma",
+        "Ipca"
+      ],
+      "strengths": [
+        "25mg",
+        "50mg",
+        "100mg",
+        "200mg"
+      ],
+      "indications": "Schizophrenia, bipolar disorder",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-145",
+      "generic_name": "Risperidone",
+      "therapeutic_class": "Atypical Antipsychotics",
+      "brands": [
+        "Risperdal",
+        "Risdone",
+        "Sizodon"
+      ],
+      "manufacturers": [
+        "Janssen",
+        "Intas",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "1mg",
+        "2mg",
+        "4mg"
+      ],
+      "indications": "Schizophrenia, bipolar mania, autism irritability",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-146",
+      "generic_name": "Donepezil",
+      "therapeutic_class": "Cholinesterase Inhibitors",
+      "brands": [
+        "Aricept",
+        "Donep",
+        "Alzil"
+      ],
+      "manufacturers": [
+        "Eisai",
+        "Alkem",
+        "Intas"
+      ],
+      "strengths": [
+        "5mg",
+        "10mg"
+      ],
+      "indications": "Alzheimer's disease dementia",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-147",
+      "generic_name": "Levodopa + Carbidopa",
+      "therapeutic_class": "Antiparkinsonian",
+      "brands": [
+        "Syndopa",
+        "Sinemet",
+        "Tidomet"
+      ],
+      "manufacturers": [
+        "Sun Pharma",
+        "Merck",
+        "Torrent"
+      ],
+      "strengths": [
+        "100/10mg",
+        "100/25mg"
+      ],
+      "indications": "Parkinson's disease symptoms",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-148",
+      "generic_name": "Levothyroxine",
+      "therapeutic_class": "Thyroid Hormones",
+      "brands": [
+        "Thyronorm",
+        "Eltroxin",
+        "Synthroid",
+        "Thyrox"
+      ],
+      "manufacturers": [
+        "Abbott",
+        "GSK",
+        "AbbVie",
+        "Macleods"
+      ],
+      "strengths": [
+        "25mcg",
+        "50mcg",
+        "75mcg",
+        "100mcg"
+      ],
+      "indications": "Hypothyroidism (underactive thyroid)",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-149",
+      "generic_name": "Carbimazole",
+      "therapeutic_class": "Antithyroid Agents",
+      "brands": [
+        "Neo-Mercazole",
+        "Thyrocab"
+      ],
+      "manufacturers": [
+        "Abbott"
+      ],
+      "strengths": [
+        "5mg",
+        "10mg",
+        "20mg"
+      ],
+      "indications": "Hyperthyroidism (overactive thyroid)",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Duplicate manufacturer: Abbott"
+      ]
+    },
+    {
+      "id": "pdf-150",
+      "generic_name": "Prednisolone",
+      "therapeutic_class": "Corticosteroids",
+      "brands": [
+        "Wysolone",
+        "Omnacortil",
+        "Prelone"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "Macleods"
+      ],
+      "strengths": [
+        "5mg",
+        "10mg",
+        "20mg",
+        "40mg"
+      ],
+      "indications": "Severe inflammation, asthma flares, autoimmune diseases",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-151",
+      "generic_name": "Methylprednisolone",
+      "therapeutic_class": "Corticosteroids",
+      "brands": [
+        "Medrol",
+        "Solu-Medrol",
+        "Zempred"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "Abbott"
+      ],
+      "strengths": [
+        "4mg",
+        "8mg",
+        "16mg"
+      ],
+      "indications": "Allergic reactions, arthritis, inflammatory conditions",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-152",
+      "generic_name": "Dexamethasone",
+      "therapeutic_class": "Corticosteroids",
+      "brands": [
+        "Decadron",
+        "Dexona"
+      ],
+      "manufacturers": [
+        "Merck",
+        "Zydus"
+      ],
+      "strengths": [
+        "0.5mg",
+        "4mg"
+      ],
+      "indications": "Severe inflammation, cerebral edema, allergies",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-153",
+      "generic_name": "Deflazacort",
+      "therapeutic_class": "Corticosteroids",
+      "brands": [
+        "Defcort",
+        "Enzocort",
+        "Calcort"
+      ],
+      "manufacturers": [
+        "Macleods",
+        "Alkem",
+        "Sanofi"
+      ],
+      "strengths": [
+        "6mg",
+        "12mg",
+        "30mg"
+      ],
+      "indications": "Inflammation, Duchenne muscular dystro",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-154",
+      "generic_name": "Norethisterone",
+      "therapeutic_class": "Progestins",
+      "brands": [
+        "Primolut-N",
+        "Regestrone",
+        "Sysron-N"
+      ],
+      "manufacturers": [
+        "Bayer",
+        "Torrent",
+        "Systopic"
+      ],
+      "strengths": [
+        "5mg"
+      ],
+      "indications": "Menstrual cycle regulation, delaying peri",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-155",
+      "generic_name": "Progesterone (Micronized)",
+      "therapeutic_class": "Progestins",
+      "brands": [
+        "Susten",
+        "Naturogest",
+        "Prometrium"
+      ],
+      "manufacturers": [
+        "Sun Pharma",
+        "Zydus",
+        "AbbVie"
+      ],
+      "strengths": [
+        "100mg",
+        "200mg"
+      ],
+      "indications": "Hormone replacement, luteal phase supp",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-156",
+      "generic_name": "Levonorgestrel",
+      "therapeutic_class": "Emergency Contraceptives",
+      "brands": [
+        "i-pill",
+        "Unwanted-72",
+        "Plan B"
+      ],
+      "manufacturers": [
+        "Piramal",
+        "Mankind",
+        "Foundation"
+      ],
+      "strengths": [
+        "1.5mg"
+      ],
+      "indications": "Emergency contraception",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-157",
+      "generic_name": "Finasteride",
+      "therapeutic_class": "5-Alpha Reductase Inhibitors",
+      "brands": [
+        "Finpecia",
+        "Propecia",
+        "Proscar",
+        "Finax"
+      ],
+      "manufacturers": [
+        "Cipla",
+        "Merck",
+        "Dr. Reddy's"
+      ],
+      "strengths": [
+        "1mg",
+        "5mg"
+      ],
+      "indications": "Male pattern hair loss (1mg), enlarged prostate (5mg)",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-158",
+      "generic_name": "Tamsulosin",
+      "therapeutic_class": "Alpha-1 Blockers",
+      "brands": [
+        "Urimax",
+        "Flomax",
+        "Veltam"
+      ],
+      "manufacturers": [
+        "Cipla",
+        "Boehringer",
+        "Intas"
+      ],
+      "strengths": [
+        "0.4mg"
+      ],
+      "indications": "Benign prostatic hyperplasia (BPH)",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-159",
+      "generic_name": "Dutasteride",
+      "therapeutic_class": "5-Alpha Reductase Inhibitors",
+      "brands": [
+        "Dutas",
+        "Avodart",
+        "Duprost"
+      ],
+      "manufacturers": [
+        "Dr. Reddy's",
+        "GSK",
+        "Cipla"
+      ],
+      "strengths": [
+        "0.5mg"
+      ],
+      "indications": "Benign prostatic hyperplasia (BPH)",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-160",
+      "generic_name": "Sildenafil",
+      "therapeutic_class": "PDE5 Inhibitors",
+      "brands": [
+        "Viagra",
+        "Manforce",
+        "Penegra",
+        "Vigora"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "Mankind",
+        "Zydus",
+        "German Remedies"
+      ],
+      "strengths": [
+        "25mg",
+        "50mg",
+        "100mg"
+      ],
+      "indications": "Erectile dysfunction, pulmonary hyperten",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-161",
+      "generic_name": "Tadalafil",
+      "therapeutic_class": "PDE5 Inhibitors",
+      "brands": [
+        "Cialis",
+        "Megalis",
+        "Tadacip",
+        "Forzest"
+      ],
+      "manufacturers": [
+        "Eli Lilly",
+        "Macleods",
+        "Cipla",
+        "Sun Pharma"
+      ],
+      "strengths": [
+        "5mg",
+        "10mg",
+        "20mg"
+      ],
+      "indications": "Erectile dysfunction, BPH",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-162",
+      "generic_name": "Cholecalciferol (Vitamin D3)",
+      "therapeutic_class": "Vitamins",
+      "brands": [
+        "Uprise-D3",
+        "Calcirol",
+        "D-Rise",
+        "Arachitol"
+      ],
+      "manufacturers": [
+        "Alkem",
+        "Cadila",
+        "USV",
+        "Abbott"
+      ],
+      "strengths": [
+        "1000 IU",
+        "2000 IU",
+        "60000 IU"
+      ],
+      "indications": "Vitamin D deficiency, bone strength",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-163",
+      "generic_name": "Calcium Carbonate + Vitamin D3",
+      "therapeutic_class": "Bone Supplements",
+      "brands": [
+        "Shelcal 500",
+        "Cipcal 500",
+        "Gemcal",
+        "Calcimax"
+      ],
+      "manufacturers": [
+        "Torrent",
+        "Cipla",
+        "Alkem",
+        "Meyer"
+      ],
+      "strengths": [
+        "500mg + 250 IU"
+      ],
+      "indications": "Osteoporosis prevention, calcium deficie",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-164",
+      "generic_name": "Methylcobalamin (Vitamin B12)",
+      "therapeutic_class": "Neuro-Vitamins",
+      "brands": [
+        "Nurokind",
+        "Methycobal",
+        "Mecofol"
+      ],
+      "manufacturers": [
+        "Mankind",
+        "Eisai",
+        "Nicholas"
+      ],
+      "strengths": [
+        "500mcg",
+        "1500mcg"
+      ],
+      "indications": "Vitamin B12 deficiency, peripheral neuropathy",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-165",
+      "generic_name": "B-Complex + Vitamin C",
+      "therapeutic_class": "Multivitamins",
+      "brands": [
+        "Becosules",
+        "Neurobion Forte",
+        "Supradyn"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "P&G",
+        "Bayer"
+      ],
+      "strengths": [
+        "Standard Capsules/ Tablets"
+      ],
+      "indications": "Nutritional supplementation, mouth ulcer fatigue",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-166",
+      "generic_name": "Folic Acid (Vitamin B9)",
+      "therapeutic_class": "Hematonics",
+      "brands": [
+        "Folvite",
+        "Folet"
+      ],
+      "manufacturers": [
+        "Pfizer",
+        "Mankind"
+      ],
+      "strengths": [
+        "5mg"
+      ],
+      "indications": "Anemia, pregnancy neural tube defect prevention",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-167",
+      "generic_name": "Ferrous Ascorbate + Folic Acid",
+      "therapeutic_class": "Iron Supplements",
+      "brands": [
+        "Orofer-XT",
+        "Autrin",
+        "Livogen",
+        "Dexorange"
+      ],
+      "manufacturers": [
+        "Emcure",
+        "Pfizer",
+        "P&G",
+        "Franco-Indian"
+      ],
+      "strengths": [
+        "100mg + 1.5mg"
+      ],
+      "indications": "Iron deficiency anemia",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-168",
+      "generic_name": "Alendronate",
+      "therapeutic_class": "Bisphosphonates",
+      "brands": [
+        "Fosamax",
+        "Osteofos"
+      ],
+      "manufacturers": [
+        "Merck",
+        "Cipla"
+      ],
+      "strengths": [
+        "35mg",
+        "70mg"
+      ],
+      "indications": "Osteoporosis treatment and prevention",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-169",
+      "generic_name": "Allopurinol",
+      "therapeutic_class": "Xanthine Oxidase Inhibitors",
+      "brands": [
+        "Zyloric",
+        "Zyloprim",
+        "Ciploric"
+      ],
+      "manufacturers": [
+        "GSK",
+        "Prometheus",
+        "Cipla"
+      ],
+      "strengths": [
+        "100mg",
+        "300mg"
+      ],
+      "indications": "Gout, hyperuricemia (high uric acid)",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-170",
+      "generic_name": "Febuxostat",
+      "therapeutic_class": "Xanthine Oxidase Inhibitors",
+      "brands": [
+        "Febuget",
+        "Uloric",
+        "Zurig"
+      ],
+      "manufacturers": [
+        "Sun Pharma",
+        "Takeda",
+        "Zydus"
+      ],
+      "strengths": [
+        "40mg",
+        "80mg"
+      ],
+      "indications": "Chronic gout management",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "pdf-171",
+      "generic_name": "Tranexamic Acid",
+      "therapeutic_class": "Antifibrinolytics",
+      "brands": [
+        "Pause",
+        "Trapic",
+        "Lysteda"
+      ],
+      "manufacturers": [
+        "Emcure",
+        "Sun Pharma",
+        "Ferring"
+      ],
+      "strengths": [
+        "500mg"
+      ],
+      "indications": "Heavy menstrual bleeding, acute bleedin control",
+      "source": "pdf",
+      "verified": false,
+      "notes": [
+        "Indication column extends past the source page edge. Source wording may be incomplete."
+      ]
+    },
+    {
+      "id": "pdf-172",
+      "generic_name": "Ethamsylate",
+      "therapeutic_class": "Hemostatics",
+      "brands": [
+        "Dicynene",
+        "Ethasyl"
+      ],
+      "manufacturers": [
+        "Dr. Reddy's",
+        "FDC"
+      ],
+      "strengths": [
+        "250mg",
+        "500mg"
+      ],
+      "indications": "Capillary bleeding, menorrhagia",
+      "source": "pdf",
+      "verified": false,
+      "notes": []
+    },
+    {
+      "id": "supplement-1",
+      "generic_name": "Ceftriaxone",
+      "therapeutic_class": "Cephalosporins (3rd Gen) - injectable",
+      "brands": [
+        "Monocef",
+        "Oframax",
+        "Intacef",
+        "Ceftrix"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "250mg",
+        "500mg",
+        "1g"
+      ],
+      "indications": null,
+      "aliases": [
+        "ceftriaxon",
+        "ceftriaxone sodium",
+        "seftriaxone"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Most prescribed antibiotic in an Indian inpatient study; strengths per MOHFW/PIB lists. Brand names unverified."
+      ]
+    },
+    {
+      "id": "supplement-2",
+      "generic_name": "Ceftriaxone + Sulbactam",
+      "therapeutic_class": "Cephalosporin combinations",
+      "brands": [
+        "Monocef-SB"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "250mg+125mg",
+        "500mg+250mg",
+        "1g+500mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "ceftriaxone sulbactam"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Strengths per PIB list. Brand unverified."
+      ]
+    },
+    {
+      "id": "supplement-3",
+      "generic_name": "Ceftriaxone + Tazobactam",
+      "therapeutic_class": "Cephalosporin combinations",
+      "brands": [],
+      "manufacturers": [],
+      "strengths": [
+        "1g+125mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "ceftriaxone tazobactam"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": []
+    },
+    {
+      "id": "supplement-4",
+      "generic_name": "Ceftazidime",
+      "therapeutic_class": "Cephalosporins (3rd Gen) - injectable",
+      "brands": [
+        "Fortum",
+        "Ceftaz"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "250mg",
+        "500mg",
+        "1g"
+      ],
+      "indications": null,
+      "aliases": [
+        "ceftazidim"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Brands unverified."
+      ]
+    },
+    {
+      "id": "supplement-5",
+      "generic_name": "Norfloxacin",
+      "therapeutic_class": "Fluoroquinolones",
+      "brands": [
+        "Norflox",
+        "Norbactin"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "400mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "norflox",
+        "noroxin"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Mostly prescribed fluoroquinolone in an Indian outpatient study. Brands/strength unverified."
+      ]
+    },
+    {
+      "id": "supplement-6",
+      "generic_name": "Gentamicin",
+      "therapeutic_class": "Aminoglycosides",
+      "brands": [
+        "Genticyn",
+        "Garamycin"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "40mg/ml",
+        "80mg/2ml"
+      ],
+      "indications": null,
+      "aliases": [
+        "gentamycin",
+        "gentamicin sulphate"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Brands/strengths unverified."
+      ]
+    },
+    {
+      "id": "supplement-7",
+      "generic_name": "Amikacin",
+      "therapeutic_class": "Aminoglycosides",
+      "brands": [
+        "Amicin",
+        "Mikacin",
+        "Amikin"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "100mg",
+        "250mg",
+        "500mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "amikacin sulphate"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Brands/strengths unverified."
+      ]
+    },
+    {
+      "id": "supplement-8",
+      "generic_name": "Ampicillin",
+      "therapeutic_class": "Penicillin Antibiotics",
+      "brands": [
+        "Roscillin",
+        "Campicillin"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "250mg",
+        "500mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "ampicilin"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Brands unverified."
+      ]
+    },
+    {
+      "id": "supplement-9",
+      "generic_name": "Ampicillin + Cloxacillin",
+      "therapeutic_class": "Penicillin Combinations",
+      "brands": [
+        "Raclox",
+        "Raclox LB",
+        "Ampiclox"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "250mg+250mg",
+        "500mg+500mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "ampiclox",
+        "raclox"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Strengths unverified."
+      ]
+    },
+    {
+      "id": "supplement-10",
+      "generic_name": "Balofloxacin",
+      "therapeutic_class": "Fluoroquinolones",
+      "brands": [
+        "Balowin"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "100mg"
+      ],
+      "indications": null,
+      "aliases": [],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Per Medindia (Intra Labs list)."
+      ]
+    },
+    {
+      "id": "supplement-11",
+      "generic_name": "Nalidixic Acid",
+      "therapeutic_class": "Quinolones",
+      "brands": [],
+      "manufacturers": [],
+      "strengths": [
+        "500mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "nalidixic"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Strength unverified."
+      ]
+    },
+    {
+      "id": "supplement-12",
+      "generic_name": "Budesonide",
+      "therapeutic_class": "Inhaled/Nasal Corticosteroids",
+      "brands": [
+        "Budecort",
+        "Pulmicort"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "100mcg",
+        "200mcg",
+        "400mcg",
+        "0.5mg/2ml respules",
+        "1mg/2ml respules"
+      ],
+      "indications": null,
+      "aliases": [
+        "budesonid",
+        "budecort"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Strengths per MOHFW/IISc lists. Brands unverified."
+      ]
+    },
+    {
+      "id": "supplement-13",
+      "generic_name": "Budesonide + Formoterol",
+      "therapeutic_class": "ICS/LABA combinations",
+      "brands": [
+        "Foracort",
+        "Symbicort"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "200mcg+6mcg",
+        "400mcg+6mcg"
+      ],
+      "indications": null,
+      "aliases": [
+        "foracort"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Brands unverified."
+      ]
+    },
+    {
+      "id": "supplement-14",
+      "generic_name": "Salmeterol + Fluticasone",
+      "therapeutic_class": "ICS/LABA combinations",
+      "brands": [
+        "Seroflo",
+        "Advair"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "25mcg+125mcg",
+        "50mcg+250mcg"
+      ],
+      "indications": null,
+      "aliases": [
+        "seroflo"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-15",
+      "generic_name": "Levosalbutamol",
+      "therapeutic_class": "Beta-2 Agonists",
+      "brands": [
+        "Levolin",
+        "Xopenex"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "50mcg/puff",
+        "1mg",
+        "2mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "levalbuterol"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-16",
+      "generic_name": "Ipratropium",
+      "therapeutic_class": "Anticholinergic Bronchodilators",
+      "brands": [
+        "Ipravent",
+        "Atrovent"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "20mcg/puff",
+        "500mcg respules"
+      ],
+      "indications": null,
+      "aliases": [],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-17",
+      "generic_name": "Levosalbutamol + Ipratropium",
+      "therapeutic_class": "Bronchodilator combinations",
+      "brands": [
+        "Duolin"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "1.25mg+500mcg respules"
+      ],
+      "indications": null,
+      "aliases": [
+        "duolin"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-18",
+      "generic_name": "Tiotropium",
+      "therapeutic_class": "Anticholinergic Bronchodilators",
+      "brands": [
+        "Tiova",
+        "Spiriva"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "9mcg",
+        "18mcg"
+      ],
+      "indications": null,
+      "aliases": [],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-19",
+      "generic_name": "Bromhexine",
+      "therapeutic_class": "Mucolytics",
+      "brands": [
+        "Bro-Zedex",
+        "Solvin"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "4mg/5ml syrup",
+        "8mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "bromhexin"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Brands unverified."
+      ]
+    },
+    {
+      "id": "supplement-20",
+      "generic_name": "Terbutaline + Bromhexine + Guaifenesin",
+      "therapeutic_class": "Cough/bronchodilator combinations",
+      "brands": [
+        "Ascoril"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "syrup"
+      ],
+      "indications": null,
+      "aliases": [
+        "ascoril",
+        "ascoril expectorant"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-21",
+      "generic_name": "Bromocriptine",
+      "therapeutic_class": "Dopamine Agonists",
+      "brands": [
+        "Parlodel"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "1.25mg",
+        "2.5mg"
+      ],
+      "indications": null,
+      "aliases": [],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Brand unverified."
+      ]
+    },
+    {
+      "id": "supplement-22",
+      "generic_name": "Insulin Human (Soluble/Regular)",
+      "therapeutic_class": "Insulins",
+      "brands": [
+        "Huminsulin R",
+        "Actrapid",
+        "Wosulin R",
+        "Insugen R",
+        "Recosulin",
+        "Human Actrapid"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "40 IU/ml (10ml vial)",
+        "100 IU/ml (cartridge)"
+      ],
+      "indications": null,
+      "aliases": [
+        "insulin regular",
+        "plain insulin",
+        "actrapid",
+        "huminsulin"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "India uses 40 IU/ml vials and 100 IU/ml cartridges/pens; ALWAYS require strength confirmation."
+      ]
+    },
+    {
+      "id": "supplement-23",
+      "generic_name": "Insulin Human Biphasic 30/70",
+      "therapeutic_class": "Insulins",
+      "brands": [
+        "Mixtard 30/70",
+        "Human Mixtard",
+        "Huminsulin 30/70",
+        "Human Mixact",
+        "Mixulin",
+        "Wosulin 30/70",
+        "Insugen 30/70",
+        "Actraphane 30"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "40 IU/ml (10ml vial)",
+        "100 IU/ml (cartridge/penfill)"
+      ],
+      "indications": null,
+      "aliases": [
+        "mixtard",
+        "30/70 insulin",
+        "mix insulin",
+        "mixtard thirty seventy"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Always confirm vial vs penfill and IU strength."
+      ]
+    },
+    {
+      "id": "supplement-24",
+      "generic_name": "Insulin Isophane (NPH)",
+      "therapeutic_class": "Insulins",
+      "brands": [
+        "Insulatard",
+        "Huminsulin N",
+        "Wosulin N",
+        "Insugen N"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "40 IU/ml",
+        "100 IU/ml"
+      ],
+      "indications": null,
+      "aliases": [
+        "nph insulin",
+        "insulatard"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Other brands unverified."
+      ]
+    },
+    {
+      "id": "supplement-25",
+      "generic_name": "Insulin Glargine",
+      "therapeutic_class": "Insulins (long-acting)",
+      "brands": [
+        "Lantus",
+        "Basalog",
+        "Glaritus",
+        "Toujeo"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "100 IU/ml"
+      ],
+      "indications": null,
+      "aliases": [
+        "lantus"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Other brands unverified."
+      ]
+    },
+    {
+      "id": "supplement-26",
+      "generic_name": "Insulin Aspart (Biphasic 30/70)",
+      "therapeutic_class": "Insulins (analogue)",
+      "brands": [
+        "NovoMix 30"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "100 IU/ml"
+      ],
+      "indications": null,
+      "aliases": [
+        "novomix"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Brand unverified."
+      ]
+    },
+    {
+      "id": "supplement-27",
+      "generic_name": "Canagliflozin",
+      "therapeutic_class": "SGLT2 Inhibitors",
+      "brands": [
+        "Invokana"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "100mg",
+        "300mg"
+      ],
+      "indications": null,
+      "aliases": [],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Brand unverified."
+      ]
+    },
+    {
+      "id": "supplement-28",
+      "generic_name": "Glibenclamide (Glyburide)",
+      "therapeutic_class": "Sulfonylureas",
+      "brands": [
+        "Daonil",
+        "Euglucon"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "2.5mg",
+        "5mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "glibenclamid",
+        "glyburide"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-29",
+      "generic_name": "Metformin + Glimepiride",
+      "therapeutic_class": "Antidiabetic combinations",
+      "brands": [
+        "Glycomet-GP",
+        "Amaryl-M"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "500mg+1mg",
+        "500mg+2mg",
+        "1000mg+2mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "glycomet gp",
+        "amaryl m"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-30",
+      "generic_name": "Clotrimazole",
+      "therapeutic_class": "Antifungals (topical)",
+      "brands": [
+        "Candid",
+        "Canesten",
+        "Clotrim"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "1% cream",
+        "100mg pessary",
+        "500mg pessary"
+      ],
+      "indications": null,
+      "aliases": [
+        "clotrimazol",
+        "candid cream"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Brands/strengths unverified."
+      ]
+    },
+    {
+      "id": "supplement-31",
+      "generic_name": "Hydrocortisone",
+      "therapeutic_class": "Corticosteroids",
+      "brands": [
+        "Efcorlin",
+        "Solu-Cortef"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "1% cream",
+        "100mg injection",
+        "10mg",
+        "20mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "hydrocortisone sodium succinate"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Brands/strengths unverified."
+      ]
+    },
+    {
+      "id": "supplement-32",
+      "generic_name": "Phenobarbitone (Phenobarbital)",
+      "therapeutic_class": "Anticonvulsants",
+      "brands": [
+        "Gardenal"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "30mg",
+        "60mg",
+        "100mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "phenobarbital",
+        "phenobarbitone",
+        "gardenal"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": true,
+      "notes": [
+        "Schedule drug in India. Human review required. Brand/strengths unverified."
+      ]
+    },
+    {
+      "id": "supplement-33",
+      "generic_name": "Benfotiamine",
+      "therapeutic_class": "Vitamins / Neuro",
+      "brands": [
+        "Benerv Forte"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "150mg",
+        "300mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "benerv"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Strengths unverified."
+      ]
+    },
+    {
+      "id": "supplement-34",
+      "generic_name": "Allylestrenol",
+      "therapeutic_class": "Progestins",
+      "brands": [
+        "Norfast",
+        "Allytry"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "5mg"
+      ],
+      "indications": null,
+      "aliases": [],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Strength unverified."
+      ]
+    },
+    {
+      "id": "supplement-35",
+      "generic_name": "Pentazocine",
+      "therapeutic_class": "Opioid Analgesics",
+      "brands": [
+        "Fortwin"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "30mg/ml"
+      ],
+      "indications": null,
+      "aliases": [
+        "fortwin"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": true,
+      "notes": [
+        "Controlled substance. Human review required."
+      ]
+    },
+    {
+      "id": "supplement-36",
+      "generic_name": "Codeine",
+      "therapeutic_class": "Opioid Analgesics / Antitussive",
+      "brands": [
+        "Corex (codeine syrup)"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "varies"
+      ],
+      "indications": null,
+      "aliases": [
+        "corex"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": true,
+      "notes": [
+        "Controlled/restricted. Human review required."
+      ]
+    },
+    {
+      "id": "supplement-37",
+      "generic_name": "Gabapentin + Nortriptyline",
+      "therapeutic_class": "Neuropathic pain combinations",
+      "brands": [
+        "Gabapin-NT"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "300mg+10mg",
+        "300mg+25mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "gabapin nt"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Commonest FDC in an Indian analgesic prescribing study. Brand/strengths unverified."
+      ]
+    },
+    {
+      "id": "supplement-38",
+      "generic_name": "Nortriptyline",
+      "therapeutic_class": "Tricyclic Antidepressants",
+      "brands": [
+        "Sensival",
+        "Nortrip"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "10mg",
+        "25mg"
+      ],
+      "indications": null,
+      "aliases": [],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-39",
+      "generic_name": "Pregabalin + Methylcobalamin",
+      "therapeutic_class": "Neuropathic pain combinations",
+      "brands": [
+        "Pregalin-M",
+        "Nurokind-LC",
+        "Maxgalin-M"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "75mg+750mcg",
+        "75mg+1500mcg"
+      ],
+      "indications": null,
+      "aliases": [
+        "pregalin m"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-40",
+      "generic_name": "Ibuprofen + Paracetamol",
+      "therapeutic_class": "NSAID combinations",
+      "brands": [
+        "Combiflam",
+        "Flexon"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "400mg+325mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "combiflam",
+        "combi flam"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Very common voice-order item. Unverified."
+      ]
+    },
+    {
+      "id": "supplement-41",
+      "generic_name": "Aceclofenac + Paracetamol",
+      "therapeutic_class": "NSAID combinations",
+      "brands": [
+        "Zerodol-P",
+        "Hifenac-P",
+        "Dolokind Plus"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "100mg+325mg",
+        "100mg+500mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "zerodol p",
+        "hifenac p"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-42",
+      "generic_name": "Aceclofenac + Paracetamol + Serratiopeptidase",
+      "therapeutic_class": "NSAID combinations",
+      "brands": [
+        "Zerodol-SP",
+        "Hifenac-SP"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "100mg+325mg+15mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "zerodol sp",
+        "hifenac sp"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-43",
+      "generic_name": "Pantoprazole + Domperidone",
+      "therapeutic_class": "PPI combinations",
+      "brands": [
+        "Pan-D",
+        "Pantocid-DSR",
+        "Pantop-D"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "40mg+30mg SR",
+        "40mg+10mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "pan d",
+        "pantocid dsr"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-44",
+      "generic_name": "Rabeprazole + Domperidone",
+      "therapeutic_class": "PPI combinations",
+      "brands": [
+        "Razo-D",
+        "Rabekind-DSR"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "20mg+30mg SR"
+      ],
+      "indications": null,
+      "aliases": [
+        "razo d"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-45",
+      "generic_name": "Telmisartan + Amlodipine",
+      "therapeutic_class": "Antihypertensive combinations",
+      "brands": [
+        "Telma-AM",
+        "Telmikind-AM"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "40mg+5mg",
+        "80mg+5mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "telma am"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-46",
+      "generic_name": "Telmisartan + Hydrochlorothiazide",
+      "therapeutic_class": "Antihypertensive combinations",
+      "brands": [
+        "Telma-H",
+        "Telmikind-H"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "40mg+12.5mg",
+        "80mg+12.5mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "telma h"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-47",
+      "generic_name": "Ofloxacin + Ornidazole",
+      "therapeutic_class": "Antimicrobial combinations",
+      "brands": [
+        "Oflox-OZ",
+        "O2",
+        "Zenflox-OZ"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "200mg+500mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "oflox oz",
+        "o2 tablet"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-48",
+      "generic_name": "Paracetamol + Phenylephrine + Chlorpheniramine",
+      "therapeutic_class": "Cold & flu combinations",
+      "brands": [
+        "Sinarest",
+        "Vicks Action 500"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "500mg+10mg+2mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "sinarest",
+        "cold tablet"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Sinarest is also named as a combo brand in the PDF. Unverified."
+      ]
+    },
+    {
+      "id": "supplement-49",
+      "generic_name": "Cefadroxil",
+      "therapeutic_class": "Cephalosporins (1st Gen)",
+      "brands": [
+        "Droxyl",
+        "Duricef"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "250mg",
+        "500mg",
+        "1g"
+      ],
+      "indications": null,
+      "aliases": [],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-50",
+      "generic_name": "Thiocolchicoside",
+      "therapeutic_class": "Muscle Relaxants",
+      "brands": [
+        "Myoril",
+        "Thiocoside"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "4mg",
+        "8mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "myoril"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-51",
+      "generic_name": "Tizanidine",
+      "therapeutic_class": "Muscle Relaxants",
+      "brands": [
+        "Sirdalud",
+        "Tizan"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "2mg",
+        "4mg"
+      ],
+      "indications": null,
+      "aliases": [],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-52",
+      "generic_name": "Prochlorperazine",
+      "therapeutic_class": "Antiemetics / Antivertigo",
+      "brands": [
+        "Stemetil"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "5mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "stemetil"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-53",
+      "generic_name": "Promethazine",
+      "therapeutic_class": "Antihistamines (1st Gen)",
+      "brands": [
+        "Phenergan"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "10mg",
+        "25mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "phenergan"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-54",
+      "generic_name": "Lactulose",
+      "therapeutic_class": "Laxatives",
+      "brands": [
+        "Duphalac",
+        "Looz"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "10g/15ml",
+        "3.35g/5ml"
+      ],
+      "indications": null,
+      "aliases": [
+        "duphalac"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-55",
+      "generic_name": "Probiotic (Lactobacillus / Bacillus coagulans)",
+      "therapeutic_class": "Probiotics",
+      "brands": [
+        "Sporlac",
+        "Vizylac",
+        "Econorm"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "capsule/sachet"
+      ],
+      "indications": null,
+      "aliases": [
+        "sporlac",
+        "probiotic"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-56",
+      "generic_name": "Oral Rehydration Salts (ORS)",
+      "therapeutic_class": "Rehydration",
+      "brands": [
+        "Electral",
+        "ORS-L",
+        "Enerzal"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "21.8g sachet"
+      ],
+      "indications": null,
+      "aliases": [
+        "ors",
+        "electral"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-57",
+      "generic_name": "Zinc Sulphate",
+      "therapeutic_class": "Minerals / Supplements",
+      "brands": [
+        "Zinconia",
+        "Z&D"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "20mg dispersible"
+      ],
+      "indications": null,
+      "aliases": [
+        "zinc tablet"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-58",
+      "generic_name": "Multivitamin + Multimineral",
+      "therapeutic_class": "Multivitamins",
+      "brands": [
+        "Zincovit",
+        "Revital H",
+        "Becadexamin"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "standard tablet/capsule"
+      ],
+      "indications": null,
+      "aliases": [
+        "zincovit"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-59",
+      "generic_name": "Ascorbic Acid (Vitamin C)",
+      "therapeutic_class": "Vitamins",
+      "brands": [
+        "Limcee",
+        "Celin"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "500mg"
+      ],
+      "indications": null,
+      "aliases": [
+        "vitamin c",
+        "limcee"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-60",
+      "generic_name": "Moxifloxacin (ophthalmic)",
+      "therapeutic_class": "Eye drops - antibiotic",
+      "brands": [
+        "Vigamox",
+        "Moxicip"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "0.5% eye drops"
+      ],
+      "indications": null,
+      "aliases": [
+        "vigamox"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-61",
+      "generic_name": "Povidone Iodine",
+      "therapeutic_class": "Antiseptics",
+      "brands": [
+        "Betadine"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "5% ointment",
+        "5% solution",
+        "10% solution"
+      ],
+      "indications": null,
+      "aliases": [
+        "betadine"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-62",
+      "generic_name": "Mupirocin",
+      "therapeutic_class": "Topical Antibiotics",
+      "brands": [
+        "T-Bact",
+        "Bactroban"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "2% ointment"
+      ],
+      "indications": null,
+      "aliases": [
+        "t bact"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-63",
+      "generic_name": "Clobetasol",
+      "therapeutic_class": "Topical Corticosteroids",
+      "brands": [
+        "Tenovate",
+        "Dermovate"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "0.05% cream"
+      ],
+      "indications": null,
+      "aliases": [
+        "tenovate"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Unverified."
+      ]
+    },
+    {
+      "id": "supplement-64",
+      "generic_name": "Sodium Chloride 0.9% (Normal Saline)",
+      "therapeutic_class": "IV Fluids",
+      "brands": [
+        "NS"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "100ml",
+        "500ml"
+      ],
+      "indications": null,
+      "aliases": [
+        "normal saline",
+        "ns",
+        "saline drip"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Per tender lists. Pack sizes unverified."
+      ]
+    },
+    {
+      "id": "supplement-65",
+      "generic_name": "Dextrose 5%",
+      "therapeutic_class": "IV Fluids",
+      "brands": [
+        "DNS (Dextrose Normal Saline)",
+        "D5"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "500ml"
+      ],
+      "indications": null,
+      "aliases": [
+        "dextrose",
+        "dns",
+        "glucose drip"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Pack sizes unverified."
+      ]
+    },
+    {
+      "id": "supplement-66",
+      "generic_name": "Ringer Lactate",
+      "therapeutic_class": "IV Fluids",
+      "brands": [
+        "RL"
+      ],
+      "manufacturers": [],
+      "strengths": [
+        "500ml"
+      ],
+      "indications": null,
+      "aliases": [
+        "ringer's lactate",
+        "rl drip",
+        "hartmann"
+      ],
+      "source": "supplement",
+      "verified": false,
+      "controlled": false,
+      "notes": [
+        "Pack sizes unverified."
+      ]
+    }
+  ]
+}

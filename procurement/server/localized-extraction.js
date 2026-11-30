@@ -1,3 +1,5 @@
+import { cleanDictation } from "../shared/order-input.js";
+import { matchMedicines } from "./pharma-match.js";
 import { deliveryInput } from "./delivery-input.js";
 import { suggestCatalog } from "./catalog-suggestions.js";
 import {
@@ -61,8 +63,20 @@ function whyAsked(catalog, ids) {
   ].join(" ");
 }
 
-export function extractLocalized(text, catalog, pack, { previous = [] } = {}) {
-  const delivery = deliveryInput(text);
+export function extractLocalized(text, catalog, pack, { previous = [], recognitionCatalog = null } = {}) {
+  const cleaned = cleanDictation(text);
+  const delivery = deliveryInput(cleaned, (fragment) => {
+    const canonical = canonicalVoice(fragment, pack);
+    return (
+      /\b\d+\s*(?:strip|tablet|bottle|box|unit|pack)\b/u.test(canonical) ||
+      catalog.some(
+        (product) =>
+          catalogName(canonical, product) &&
+          explicitStrength(canonical, product) &&
+          product.strength,
+      )
+    );
+  });
   const draft = {
     items: previous.map((line) => ({ ...line })),
     issues: [],
@@ -74,12 +88,18 @@ export function extractLocalized(text, catalog, pack, { previous = [] } = {}) {
     requires_review: true,
     mode: "deterministic-fallback",
     raw_transcript: text,
-    normalized_transcript: canonicalVoice(text, pack),
+    normalized_transcript: canonicalVoice(cleaned, pack),
     warnings: [
       "Review catalog products, quantities and units before confirming.",
     ],
   };
   const issue = (phrase, question) => {
+    const recognition = recognitionCatalog && matchMedicines(phrase, recognitionCatalog, undefined, { missingNames: true }).mentions;
+    const relevant = recognition?.find((mention) => mention.strength_warning) ??
+      recognition?.find((mention) => mention.clarification) ??
+      recognition?.[0];
+    const known = relevant?.recognized ?? relevant?.candidates ?? [];
+    const scoped = recognitionCatalog && new Set(recognitionCatalog.map((product) => product.id));
     const hasKnownName = catalog.some((product) =>
       catalogName(canonicalVoice(phrase, pack), product),
     );
@@ -96,7 +116,8 @@ export function extractLocalized(text, catalog, pack, { previous = [] } = {}) {
             .filter((product) => {
               const strength = product.strength.match(/\d+/)?.[0];
               return (
-                strength && numeric.some((token) => token.includes(strength))
+                strength && numeric.some((token) => token === strength ||
+                  (strength.length >= 3 && token.length > 3 && token.includes(strength)))
               );
             })
             .map(({ id, name, strength, pack_size, unit }) => ({
@@ -107,12 +128,24 @@ export function extractLocalized(text, catalog, pack, { previous = [] } = {}) {
               unit,
             }))
         : [];
+    const suggested = scoped
+      ? [...new Map([
+          ...known.filter((item) => scoped.has(item.medicine_id))
+            .map((item) => recognitionCatalog.find((product) => product.id === item.medicine_id)),
+          ...candidates.filter((item) => scoped.has(item.id)),
+        ].map(({ id, name, strength, pack_size, unit }) =>
+          [id, { id, name, strength, pack_size, unit }])).values()]
+      : candidates;
     draft.issues.push({
       phrase,
       question,
-      ...(candidates.length
+      ...(relevant && {
+        recognition: known.filter((item) => item.source !== "DealProof").slice(0, 5),
+        ...(relevant.strength_warning && { guidance: relevant.strength_warning }),
+      }),
+      ...(suggested.length
         ? {
-            candidates,
+            candidates: suggested,
             question: phonetic.length
               ? "Possible pronunciation or transcription variant. Confirm the exact medicine, strength and pack, then enter quantity in its catalog sale unit. No product or pack conversion was assumed."
               : "The medicine name may be missing from the transcript. Choose an exact catalog SKU and enter its quantity; this number is not a medicine identification.",
@@ -124,7 +157,10 @@ export function extractLocalized(text, catalog, pack, { previous = [] } = {}) {
   let correctionTarget;
   const carried = new Set(previous.map((item) => item.product_id));
   const phrases = [];
-  for (const phrase of voicePhrases(delivery.text, pack)) {
+  const clauses = delivery.text.replace(
+    /(?<=[\p{L}\p{M}\p{N}])\s+(?=(?:ನಂಗೆ|ನನಗೆ)\s)/gu, "; ",
+  );
+  for (const phrase of voicePhrases(clauses, pack)) {
     // In an order, a trailing spoken 'pack' is a unit needing clarification,
     // not evidence that warehouse packing has happened.
     if (/(?:^|\s)pack$/i.test(phrase.raw))
@@ -142,8 +178,11 @@ export function extractLocalized(text, catalog, pack, { previous = [] } = {}) {
       phrases.push(phrase);
     }
   }
-  for (const { raw, canonical } of phrases) {
-    for (const part of canonical.split(/\s+and\s+/u)) {
+  for (const { raw: original, canonical } of phrases) {
+    const rawParts = original.split(/\s+and\s+/iu);
+    const parts = canonical.split(/\s+and\s+/u);
+    for (const [index, part] of parts.entries()) {
+      const raw = rawParts.length === parts.length ? rawParts[index] : original;
       const clause = part.trim();
       if (!clause) continue;
       if (/\bremove\b/u.test(clause)) {
@@ -282,6 +321,7 @@ export function extractLocalized(text, catalog, pack, { previous = [] } = {}) {
             ...item,
             evidence: [raw],
             clarification_source: identity,
+            ...(product && { catalog_match: missingStrength ? "needs-review" : "exact" }),
             ...(warning && { exact_choice_required: true, why_asked: warning }),
           };
           const previousIndex = item.product_id

@@ -236,6 +236,19 @@ function fixture({
     timers,
   };
 }
+test("microphone: final segments while continuous capture is live remain in Listening", () => {
+  const f = fixture();
+  f.run.start();
+  const mic = f.instances[0];
+  mic.onspeechend();
+  f.result(mic, [["Dolo 650", true]]);
+  assert.equal(f.phases.at(-1), "listening");
+  f.run.stop();
+  f.advance(3000);
+  assert.equal(f.phases.at(-1), "stopped");
+  assert.equal(f.texts.at(-1), "Typed line.\nDolo 650");
+});
+
 test("microphone: late final result after Stop is retained; interim never duplicates final text", () => {
   const f = fixture();
   f.run.start();

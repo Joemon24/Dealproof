@@ -1,3 +1,5 @@
+import { FieldError, fieldFeedback } from "./OrderReview.jsx";
+import { focusReviewError } from "./reviewValidation.js";
 import React, { useState } from "react";
 import { formatMoney } from "../../shared/money.js";
 import { istDate, orderReference, RupeeInput } from "./PurchaseOrderLedger.jsx";
@@ -217,23 +219,38 @@ function InventoryEditor({ row, t, busy, save, close }) {
   const [quantity, setQuantity] = useState(String(row.on_hand)),
     [price, setPrice] = useState(Number(row.price_paise)),
     [reason, setReason] = useState("");
-  const valid =
-    /^\d+$/.test(quantity) &&
-    Number(quantity) <= 1000000 &&
-    Number.isSafeInteger(price) &&
-    price >= 0 &&
-    reason.trim();
+  const [attempted, setAttempted] = useState(false);
+  const errors = {};
+  if (!/^\d+$/.test(quantity) || Number(quantity) > 1000000)
+    errors["stock-quantity"] =
+      "Enter a whole stock quantity from 0 to 1,000,000.";
+  else if (
+    Number(quantity) <
+    Number(row.reserved) + Number(row.damaged) + Number(row.quarantined)
+  )
+    errors["stock-quantity"] =
+      "Stock can’t be lower than the reserved, damaged and quarantined quantities combined.";
+  if (!Number.isSafeInteger(price) || price < 0 || price > 100000000)
+    errors["stock-price"] =
+      "Enter a valid unit price up to ₹10,00,000 with up to two decimal places.";
+  if (!reason.trim())
+    errors["stock-reason"] = "Enter a reason for this change.";
+  if (reason.trim().length > 500)
+    errors["stock-reason"] = "Keep the reason under 500 characters.";
   return (
     <form
       className="stock-editor"
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
-        if (valid && !busy)
-          save(row.id, {
-            on_hand: Number(quantity),
-            price_paise: price,
-            reason: reason.trim(),
-          });
+        if (busy) return;
+        setAttempted(true);
+        if (Object.keys(errors).length) return focusReviewError(errors);
+        save(row.id, {
+          on_hand: Number(quantity),
+          price_paise: price,
+          reason: reason.trim(),
+        });
       }}
     >
       <dl className="stock-details">
@@ -255,6 +272,10 @@ function InventoryEditor({ row, t, busy, save, close }) {
         <label>
           {t("on_hand")}
           <input
+            {...fieldFeedback(
+              "stock-quantity",
+              attempted && errors["stock-quantity"],
+            )}
             type="number"
             min="0"
             max="1000000"
@@ -262,28 +283,48 @@ function InventoryEditor({ row, t, busy, save, close }) {
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
           />
+          <FieldError
+            id="stock-quantity"
+            message={attempted && errors["stock-quantity"]}
+          />
         </label>
         <label>
           {t("unit_price_rupees")}
           <RupeeInput
+            id="stock-price"
+            error={attempted && errors["stock-price"]}
             value={price}
             label={t("unit_price_rupees")}
             disabled={busy}
             onChange={setPrice}
+          />
+          <FieldError
+            id="stock-price"
+            message={attempted && errors["stock-price"]}
           />
         </label>
         <label>
           {t("adjustment_reason")}
           <input
             required
+            {...fieldFeedback(
+              "stock-reason",
+              attempted && errors["stock-reason"],
+            )}
             value={reason}
             placeholder="For example, new stock arrived"
             onChange={(e) => setReason(e.target.value)}
           />
+          <FieldError
+            id="stock-reason"
+            message={attempted && errors["stock-reason"]}
+          />
         </label>
       </div>
       <div className="actions">
-        <button disabled={!valid || busy}>{t("save_inventory")}</button>
+        <button disabled={busy}>
+          {busy ? "Saving…" : t("save_inventory")}
+        </button>
         <button
           type="button"
           className="secondary"
@@ -474,7 +515,9 @@ export function NotificationPage({ notifications, t, mark, open, busy }) {
             mark(notifications.filter((n) => n.unread).map((n) => n.id))
           }
         >
-          {t("notification_read")}
+          {!notifications.some((n) => n.unread)
+            ? "All caught up"
+            : t("notification_read")}
         </button>
       </header>
       {notifications.length === 0 && (
@@ -489,7 +532,7 @@ export function NotificationPage({ notifications, t, mark, open, busy }) {
               <button
                 type="button"
                 className={`message-row ${n.unread ? "is-unread" : ""}`}
-                disabled={busy || !n.order_id}
+                disabled={busy || (!n.order_id && n.kind !== "medicine_unavailable")}
                 key={n.id}
                 onClick={() => open(n)}
               >
@@ -520,7 +563,9 @@ export function NotificationPage({ notifications, t, mark, open, busy }) {
                     <span className="sr-only">Unread</span>
                   </span>
                 )}
-                <span className="message-action">{t("open_order")}</span>
+                <span className="message-action">
+                  {n.order_id ? t("open_order") : n.kind === "medicine_unavailable" ? "View unavailable items" : "No order linked"}
+                </span>
               </button>
             ))}
           </section>

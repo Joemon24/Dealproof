@@ -1,6 +1,7 @@
 import { indicSounds, latinSounds } from "./indic-medicine-sounds.js";
 // DealProof port of the archive's span-based pharma matcher. All offsets are
 // JavaScript UTF-16 offsets into the original input. Reference IDs cannot be ordered.
+import { medicineReferences, referenceNames, spokenNameHints } from "./medicine-reference.js";
 import { readFileSync } from "node:fs";
 import { catalogAliases, normalizeUnicode } from "./language-packs.js";
 const references = JSON.parse(
@@ -34,11 +35,61 @@ for (const [id, name] of references) {
     {
       medicine_id: "rxnorm:" + id,
       name,
+      identity: drug,
       strength: strength.toLowerCase(),
       source: "RxNorm",
     },
   );
 }
+for (const record of medicineReferences) {
+  const strengthLabel = record.strengths.join(", ");
+  const source = record.source === "pdf" ? "PDF reference" : "Supplement reference";
+  const item = {
+    medicine_id: record.id,
+    name: record.generic_name,
+    identity: referenceNames(record)[0],
+    strength: "",
+    strengths: record.strengths,
+    strength_label: strengthLabel,
+    source,
+    verified: false,
+    human_review: Boolean(record.controlled),
+  };
+  add(reference, referenceNames(record), item);
+  for (const [index, brand] of record.brands.entries()) {
+    const embedded = /(?:^|[ -])(\d+(?:\.\d+)?)$/.exec(brand)?.[1];
+    const brandStrength =
+      embedded && record.strengths.find((s) => s === embedded + "mg");
+    const base = brandStrength ? brand.slice(0, -embedded.length).trimEnd() : brand;
+    add(reference, [base, brand], {
+      ...item,
+      medicine_id: record.id + ":brand:" + index,
+      name: brand + " · " + record.generic_name,
+      brand,
+      identity: base,
+      strength: brandStrength ? embedded + " mg" : "",
+      strength_label: brandStrength || "",
+      strengths: brandStrength ? [brandStrength] : [],
+    });
+  }
+}
+const aspirin = reference.get("ecosprin")?.find((item) => item.brand === "Ecosprin");
+if (aspirin) add(reference, ["ecosprin", "ecosprin 75"], {
+  ...aspirin,
+  medicine_id: aspirin.medicine_id + ":75",
+  name: "Ecosprin 75 · " + aspirin.name.split(" · ")[1],
+  strength: "75 mg",
+  strengths: ["75mg"],
+  strength_label: "75mg",
+});
+
+const byId = new Map([...reference.values()].flat()
+  .map((item) => [item.medicine_id, item]));
+
+export function referenceCandidate(id) {
+  return byId.get(id);
+}
+
 // Single edit (including a transposition) for short words; up to two for long words.
 function similarity(a, b) {
   const size = Math.max(a.length, b.length);
@@ -93,7 +144,7 @@ const incompleteNames = new Map(
   ]),
 );
 
-export function matchMedicines(transcript, products, confidence) {
+export function matchMedicines(transcript, products, confidence, { missingNames = false } = {}) {
   const stock = new Map();
   for (const p of products) {
     const scripts = catalogAliases.products[p.name] ?? {};
@@ -124,6 +175,7 @@ export function matchMedicines(transcript, products, confidence) {
       const multi = normalizeUnicode(transcript.slice(start, stop));
       if (
         reference.has(multi) ||
+        spokenNameHints.has(multi) ||
         stock.has(multi) ||
         (incompleteNames.has(multi) &&
           /^\s*[\p{Nd}]/u.test(transcript.slice(stop)))
@@ -146,6 +198,8 @@ export function matchMedicines(transcript, products, confidence) {
       }
     };
     collect(term, 1);
+    const hint = spokenNameHints.get(term);
+    if (hint) collect(hint, 0.82);
     if (!ranked.size && term.length >= 5 && term.length <= 60) {
       for (const key of new Set([
         ...stock.keys(),
@@ -154,9 +208,8 @@ export function matchMedicines(transcript, products, confidence) {
         const score = similarity(key, term);
         if (score >= 0.76) collect(key, score);
       }
-      for (const key of sounds.get(indicSounds(term)) ?? []) collect(key, 0.76);
-      // Curated uncertain ASR variant is a suggestion only.
-      if (term === "citrozine") collect("cetirizine", 0.78);
+      for (const key of sounds.get(indicSounds(term) || latinSounds(term)) ?? [])
+        collect(key, 0.76);
     }
     const rest = transcript.slice(end);
     const m =
@@ -195,42 +248,74 @@ export function matchMedicines(transcript, products, confidence) {
       if (numericPrefix && ranked.size) start = numericPrefix.index;
     }
     if (!ranked.size) continue;
-    const candidates = [...ranked.values()]
-      .filter(
-        (x) =>
-          !strength ||
-          (strength.endsWith(" ")
-            ? x.strength.split(" ")[0] === strength.trim()
-            : x.strength === strength),
-      )
-      .sort(
-        (a, b) =>
-          b.score - a.score ||
-          (a.source === b.source ? 0 : a.source === "DealProof" ? -1 : 1) ||
-          a.name.localeCompare(b.name),
-      );
+    const priority = (item) =>
+      item.source === "DealProof" ? 0 : !strength && item.verified === false ? 1 : 2;
+    const names = [...ranked.values()].sort(
+      (a, b) =>
+        b.score - a.score ||
+        priority(a) - priority(b) ||
+        a.name.localeCompare(b.name),
+    );
+    const candidates = names.filter((item) => {
+      if (!strength) return true;
+      const value = strength.trim().replace(/\s+/g, "");
+      return [item.strength, ...(item.strengths ?? [])].some((measure) => {
+        const canonical = normalizeUnicode(measure).replace(/\s+/g, "");
+        return strength.endsWith(" ")
+          ? /^\d+(?:\.\d+)?/.exec(canonical)?.[0] === value
+          : canonical === value;
+      });
+    });
+    const strengthNeedsReview = Boolean(strength && !candidates.length);
+    const exactStock = candidates.filter((item) =>
+      item.source === "DealProof" && item.score === 1,
+    );
+    const exactReference = candidates.filter((item) =>
+      item.source === "RxNorm" && item.score === 1,
+    );
+    const exact = exactStock.length ? exactStock : exactReference;
     const selected =
-      candidates.length === 1 &&
-      candidates[0].score === 1 &&
+      exact.length === 1 &&
       strength &&
       (confidence ?? 1) >= 0.85
-        ? candidates[0].medicine_id
+        ? exact[0].medicine_id
         : null;
     mentions.push({
       start,
       end,
       spoken_text: transcript.slice(start, end),
-      candidates,
+      candidates: candidates.slice(0, 24),
+      ...(strengthNeedsReview && {
+        strength_warning: "Check whether " + strength.trim() +
+          " is the strength or the quantity. No matching strength was found.",
+        recognized: names.slice(0, 5),
+      }),
       selected_medicine_id: selected || null,
       requires_confirmation: !selected,
     });
   }
+  for (const occurrence of (missingNames ? transcript : "").matchAll(/(?<![\p{L}\p{M}\p{N}])\p{Nd}{3}(?![\p{L}\p{M}\p{N}.])/gu)) {
+    const start = occurrence.index;
+    const end = start + occurrence[0].length;
+    if (mentions.some((mention) => start < mention.end && end > mention.start)) continue;
+    if (/^\s*(?:strips?|boxes|tablets?|bottles?|packs?)\b/i.test(transcript.slice(end))) continue;
+    const value = normalizeUnicode(occurrence[0]);
+    const candidates = [...new Map([...stock.values()].flat()
+      .filter((item) => item.strength.split(" ")[0] === value)
+      .map((item) => [item.medicine_id, { ...item, score: 0.55 }])).values()];
+    if (candidates.length) mentions.push({
+      start, end, spoken_text: occurrence[0], candidates,
+      clarification: "Which medicine did you mean? Check the name and strength on the pack.",
+      selected_medicine_id: null, requires_confirmation: true,
+    });
+  }
+  mentions.sort((a, b) => a.start - b.start);
   let corrected = transcript;
   for (const m of [...mentions].reverse())
     if (m.selected_medicine_id)
       corrected =
         corrected.slice(0, m.start) +
-        m.candidates[0].name +
+        m.candidates.find((item) => item.medicine_id === m.selected_medicine_id).name +
         corrected.slice(m.end);
   return {
     original_transcript: transcript,

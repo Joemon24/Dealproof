@@ -24,6 +24,8 @@ export default function VoiceField({
   placeholder,
   onRecordingChange = noop,
   phraseHints = [],
+  fieldId,
+  validationError,
   speechApi,
   prominent = false,
 }) {
@@ -163,6 +165,15 @@ export default function VoiceField({
     setPhase("stopped");
   }
 
+  function clearTranscript() {
+    cancelCapture();
+    setLocalActive(false);
+    setLocalError("");
+    setError(null);
+    input.current.replace(field.current, "", "typed");
+    field.current.focus();
+  }
+
   function editTranscript(element) {
     // An edit takes ownership of everything currently visible in the field.
     if (capturing) cancelCapture();
@@ -213,9 +224,10 @@ export default function VoiceField({
         <button
           type="button"
           className="secondary"
-          disabled={disabled || capturing}
+          disabled={disabled}
           onPointerDown={(event) => event.preventDefault()}
           onClick={() => {
+            if (capturing) cancelCapture();
             input.current.desktop();
             field.current.focus({ preventScroll: true });
           }}
@@ -248,7 +260,7 @@ export default function VoiceField({
             </svg>
           )}
           {capturing && !localActive
-            ? t("stop_listening")
+            ? (phase === "processing" ? "Finishing dictation…" : t("stop_listening"))
             : speechApi
               ? "Start speaking"
               : t("start_listening")}
@@ -272,7 +284,7 @@ export default function VoiceField({
             ? ({
                 ready: "Ready to speak",
                 listening: "Listening…",
-                processing: "Processing…",
+                processing: localActive ? "Transcribing locally…" : "Finishing dictation…",
                 stopped: capturing ? "Finishing…" : "Review what you said",
                 requesting_permission: "Waiting for microphone access",
                 unsupported: "Microphone unavailable",
@@ -315,17 +327,20 @@ export default function VoiceField({
           ))}
         </details>
       )}
-      <label htmlFor={id}>
+      <label htmlFor={fieldId ?? id}>
         {label}
         <textarea
-          id={id}
+          id={fieldId ?? id}
           ref={field}
           rows={rows}
           maxLength={maxLength}
           defaultValue={initialValue.current}
           placeholder={placeholder}
           readOnly={disabled}
-          aria-describedby={`${id}-help`}
+          aria-invalid={validationError ? true : undefined}
+          aria-describedby={
+            validationError ? `${id}-help ${id}-error` : `${id}-help`
+          }
           onPaste={() => input.current.paste()}
           onInput={(event) => editTranscript(event.currentTarget)}
           onChange={(event) => editTranscript(event.currentTarget)}
@@ -339,6 +354,16 @@ export default function VoiceField({
           onBlur={(event) => input.current.blur(event.currentTarget)}
         />
       </label>
+      {prominent && (value || interim || capturing) && (
+        <button type="button" className="secondary" disabled={disabled} onClick={clearTranscript}>
+          Clear transcript
+        </button>
+      )}
+      {validationError && (
+        <small className="field-error" id={`${id}-error`}>
+          {validationError}
+        </small>
+      )}
       <details className="speech-help">
         <summary>Microphone help &amp; options</summary>
         <p id={`${id}-help`}>

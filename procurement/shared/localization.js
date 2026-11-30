@@ -636,7 +636,8 @@ export function notificationMessage(language, event) {
       order_cancelled: "The order was cancelled.",
       order_dispatched: "Your order was dispatched.",
       order_delivered: "The retailer confirmed delivery.",
-      updated: "Order updated.",
+      medicine_unavailable: "A medicine was saved to Unavailable Items.",
+    updated: "Order updated.",
     },
     hi: {
       order_submitted: "आपने ऑर्डर दिया है।",
@@ -649,7 +650,8 @@ export function notificationMessage(language, event) {
       order_cancelled: "ऑर्डर रद्द हुआ।",
       order_dispatched: "आपका ऑर्डर भेजा गया।",
       order_delivered: "खुदरा विक्रेता ने प्राप्ति की पुष्टि की।",
-      updated: "ऑर्डर अपडेट हुआ।",
+      medicine_unavailable: "एक दवा अनुपलब्ध वस्तुओं में सहेजी गई।",
+    updated: "ऑर्डर अपडेट हुआ।",
     },
     kn: {
       order_submitted: "ನೀವು ಆರ್ಡರ್ ಸಲ್ಲಿಸಿದ್ದೀರಿ.",
@@ -662,7 +664,8 @@ export function notificationMessage(language, event) {
       order_cancelled: "ಆರ್ಡರ್ ರದ್ದಾಗಿದೆ.",
       order_dispatched: "ನಿಮ್ಮ ಆರ್ಡರ್ ಕಳುಹಿಸಲಾಗಿದೆ.",
       order_delivered: "ಚಿಲ್ಲರೆ ವ್ಯಾಪಾರಿ ಸ್ವೀಕೃತಿ ದೃಢೀಕರಿಸಿದ್ದಾರೆ.",
-      updated: "ಆರ್ಡರ್ ನವೀಕರಿಸಲಾಗಿದೆ.",
+      medicine_unavailable: "ಲಭ್ಯವಿಲ್ಲದ ವಸ್ತುಗಳಿಗೆ ಒಂದು ಔಷಧವನ್ನು ಉಳಿಸಲಾಗಿದೆ.",
+    updated: "ಆರ್ಡರ್ ನವೀಕರಿಸಲಾಗಿದೆ.",
     },
     hinglish: {
       order_submitted: "Aapne order diya hai.",
@@ -675,6 +678,7 @@ export function notificationMessage(language, event) {
       order_cancelled: "Order cancel hua.",
       order_dispatched: "Order bheja gaya.",
       order_delivered: "Retailer ne delivery confirm ki.",
+      medicine_unavailable: "Ek dawa Unavailable Items mein save hui.",
       updated: "Order update hua.",
     },
     kanglish: {
@@ -688,6 +692,7 @@ export function notificationMessage(language, event) {
       order_cancelled: "Order cancel aagide.",
       order_dispatched: "Order kaluhisalagide.",
       order_delivered: "Retailer delivery confirm maadiddare.",
+      medicine_unavailable: "Ondu medicine Unavailable Items ge save aagide.",
       updated: "Order update aagide.",
     },
   };

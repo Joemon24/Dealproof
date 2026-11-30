@@ -144,7 +144,6 @@ export function createSpeechSession({
       instance.onspeechend = () => {
         if (current === instance && !disposed) {
           debug("speechend", {});
-          phase("processing");
         }
       };
       instance.onresult = (event) => {
@@ -191,7 +190,7 @@ export function createSpeechSession({
         }
         publish(finalText());
         onInterim(interim.join(" ").trim());
-        if (!stopRequested) phase(interim.length ? "listening" : "processing");
+        if (!stopRequested) phase("listening");
       };
       instance.onerror = (event) => {
         if (current !== instance || disposed || terminal) return;

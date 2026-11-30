@@ -1,3 +1,6 @@
+import { cleanDictation, hasOrderText } from "../../shared/order-input.js";
+import OrderReview, { FieldError, fieldFeedback } from "./OrderReview.jsx";
+import { orderReviewErrors, focusReviewError } from "./reviewValidation.js";
 import {
   Inventory,
   NotificationPage,
@@ -139,6 +142,7 @@ function App() {
     [packs, setPacks] = useState([]);
   const [order, setOrder] = useState(null),
     [shortages, setShortages] = useState([]),
+    [savedMedicines, setSavedMedicines] = useState([]),
     [stock, setStock] = useState([]),
     [ledger, setLedger] = useState(null),
     [alternative, setAlternative] = useState(null),
@@ -167,6 +171,7 @@ function App() {
     setNotifications([]);
     setOrder(null);
     setShortages([]);
+    setSavedMedicines([]);
     setStock([]);
     setLedger(null);
     setAlternative(null);
@@ -324,7 +329,13 @@ function App() {
     setMenu(false);
     setError("");
     await task(async () => {
-      if (next === "unavailable") setShortages(await api("/unavailable"));
+      if (next === "unavailable") {
+        const [shortages, references] = await Promise.all([
+          api("/unavailable"), api("/unavailable/references"),
+        ]);
+        setShortages(shortages);
+        setSavedMedicines(references);
+      }
       if (next === "inventory") {
         const [inv, exp] = await Promise.all([
           api("/inventory"),
@@ -895,7 +906,15 @@ function App() {
                   open={(n) =>
                     task(async () => {
                       if (n.unread) await markRead([n.id]);
-                      await openOrder(n.order_id);
+                      if (n.order_id) await openOrder(n.order_id);
+                      else {
+                        const [shortages, references] = await Promise.all([
+                          api("/unavailable"), api("/unavailable/references"),
+                        ]);
+                        setShortages(shortages);
+                        setSavedMedicines(references);
+                        setView("unavailable");
+                      }
                     })
                   }
                 />
@@ -906,7 +925,21 @@ function App() {
                   <p>
                     Find another supplier for medicines that were out of stock.
                   </p>
-                  {!shortages.length && <p>{t("empty")}</p>}
+                  {!shortages.length && !savedMedicines.length && <p>{t("empty")}</p>}
+                  {savedMedicines.map((item) => (
+                    <section className="panel" key={item.id}>
+                      <h2>{item.name}</h2>
+                      <p>Recognized but not in this distributor’s catalog. Reference only.</p>
+                      <button className="secondary" disabled={busy} type="button"
+                        onClick={() => task(async () => {
+                          await api("/unavailable/references/" + item.id, undefined, "DELETE");
+                          setSavedMedicines((current) => current.filter((row) => row.id !== item.id));
+                          await refresh();
+                        }, "Saved medicine dismissed.")}>
+                        Dismiss saved medicine
+                      </button>
+                    </section>
+                  ))}
                   {shortages.map((item) => (
                     <section
                       className="panel"
@@ -951,8 +984,9 @@ function App() {
                               setView("new_order");
                             }}
                           >
-                            Review separate order for{" "}
-                            {Math.min(item.unresolved, s.available)} {item.unit}
+                            {item.unresolved
+                              ? `Review separate order for ${Math.min(item.unresolved, s.available)} ${item.unit}`
+                              : "Already covered"}
                           </button>
                         </div>
                       ))}
@@ -1019,18 +1053,47 @@ function NewOrder({
     [notes, setNotes] = useState(""),
     [reviewed, setReviewed] = useState(false),
     [base, setBase] = useState("");
+  const [stockState, setStockState] = useState("loading");
+  const [stockRequest, setStockRequest] = useState(0);
+  const [reviewAttempted, setReviewAttempted] = useState(false);
+  const [confirmationAttempted, setConfirmationAttempted] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [textError, setTextError] = useState("");
   const key = useRef(requestKey());
+  const manuallyEdited = useRef({ address: false, notes: false });
+  const extractRequest = useRef(0);
+  const reloadStock = () => setStockRequest((n) => n + 1);
+  const invalidate = () => {
+    setReviewed(false);
+    setConfirming(false);
+    setConfirmationAttempted(false);
+    key.current = requestKey();
+  };
+  const resetDraft = () => {
+    extractRequest.current++;
+    setDraft(null);
+    setRows([]);
+    setReviewAttempted(false);
+    invalidate();
+  };
   useEffect(() => {
     let alive = true;
+    setStockState("loading");
+    setListings([]);
     api(`/inventory?wholesaler_id=${encodeURIComponent(supplier)}`)
       .then((data) => {
-        if (alive) setListings(data);
+        if (alive) {
+          setListings(data);
+          setStockState("ready");
+        }
       })
-      .catch(() => {});
+      .catch(() => {
+        if (alive) setStockState("error");
+      });
     return () => {
       alive = false;
     };
-  }, [api, supplier]);
+  }, [api, supplier, stockRequest]);
   useEffect(() => {
     if (alternative) {
       const product = catalog.find((p) => p.id === alternative.product_id);
@@ -1055,19 +1118,105 @@ function NewOrder({
     setRows((current) =>
       current.map((row, i) => (i === index ? { ...row, ...patch } : row)),
     );
-    setReviewed(false);
-    key.current = requestKey();
+    invalidate();
   };
-  const valid =
-    rows.length > 0 &&
-    rows.every(
-      (row) =>
-        row.product_id &&
-        Number.isInteger(row.quantity) &&
-        row.quantity > 0 &&
-        row.unit === catalog.find((p) => p.id === row.product_id)?.unit &&
-        listing(row.product_id),
+  const issues = draft?.issues ?? [];
+  const validate = (requireConfirmation = false) =>
+    orderReviewErrors({
+      rows,
+      issues,
+      address,
+      notes,
+      text,
+      supplier,
+      listings,
+      catalog,
+      reviewed,
+      stockState,
+      requireConfirmation,
+    });
+  const errors = reviewAttempted
+    ? validate(confirmationAttempted && confirming)
+    : {};
+  function continueOrder() {
+    setReviewAttempted(true);
+    const problems = validate();
+    if (Object.keys(problems).length) return focusReviewError(problems);
+    setConfirming(true);
+    requestAnimationFrame(() =>
+      document.getElementById("review-confirmed")?.focus(),
     );
+  }
+  function submitOrder() {
+    setConfirmationAttempted(true);
+    const problems = validate(true);
+    if (Object.keys(problems).length) return focusReviewError(problems);
+    task(async () => {
+      let data;
+      try {
+        data = await api("/orders", {
+          wholesaler_id: supplier,
+          transcript: text,
+          language_mode: mode,
+          source,
+          items: rows.map((row) => ({
+            product_id: row.product_id,
+            quantity: row.quantity,
+            unit: row.unit,
+            price_paise: listing(row.product_id).price_paise,
+          })),
+          idempotency_key: key.current,
+          delivery_address: address,
+          notes,
+          reviewed,
+          ...(alternative
+            ? { source_order_id: alternative.source_order_id }
+            : {}),
+        });
+      } catch (error) {
+        if (/Price changed|does not list/i.test(error.message)) {
+          invalidate();
+          reloadStock();
+          throw Error(
+            "The supplier’s listing changed. Check the refreshed medicines and prices, then continue again.",
+          );
+        }
+        throw error;
+      }
+      await onSubmitted(data);
+    });
+  }
+
+  function resolve(issue, kind, productId) {
+    if (kind === "address") manuallyEdited.current.address = true;
+    if (kind === "note") manuallyEdited.current.notes = true;
+    if (kind === "address")
+      setAddress((current) =>
+        [current.trim(), issue.phrase].filter(Boolean).join(", "),
+      );
+    if (kind === "note")
+      setNotes((current) =>
+        [current.trim(), issue.phrase].filter(Boolean).join("\n"),
+      );
+    if (kind === "medicine") {
+      const product = catalog.find((p) => p.id === productId);
+      if (!product) return;
+      setRows((current) => [
+        ...current,
+        {
+          product_id: product.id,
+          unit: product.unit,
+          quantity: null,
+          evidence: [issue.phrase],
+        },
+      ]);
+    }
+    setDraft((current) => ({
+      ...current,
+      issues: current.issues.filter((candidate) => candidate !== issue),
+    }));
+    invalidate();
+  }
   return (
     <section className="voice-workspace">
       <h1>{t("new_order")}</h1>
@@ -1076,15 +1225,18 @@ function NewOrder({
           <label>
             {t("supplier")}
             <select
+              {...fieldFeedback(
+                "order-supplier",
+                errors["order-supplier"] ||
+                  (textError === "supplier" && "Choose a supplier."),
+              )}
               disabled={Boolean(alternative)}
               value={supplier}
               onChange={(e) => {
                 setSupplier(e.target.value);
-                setDraft(null);
-                setRows([]);
+                resetDraft();
                 setBase("");
-                setReviewed(false);
-                key.current = requestKey();
+                setTextError("");
               }}
             >
               {suppliers.map((s) => (
@@ -1093,16 +1245,20 @@ function NewOrder({
                 </option>
               ))}
             </select>
+            <FieldError
+              id="order-supplier"
+              message={
+                errors["order-supplier"] ||
+                (textError === "supplier" ? "Choose a supplier." : "")
+              }
+            />
           </label>
           <LanguageSelect
             choices={speechChoices}
             value={mode}
             onChange={(value) => {
-              if (!alternative) {
-                setDraft(null);
-                setRows([]);
-              }
-              setReviewed(false);
+              if (!alternative) resetDraft();
+              else invalidate();
               setMode(value);
             }}
             label={t("language")}
@@ -1110,6 +1266,11 @@ function NewOrder({
         </div>
         <VoiceField
           prominent
+          fieldId="order-transcript"
+          validationError={
+            errors["order-transcript"] ||
+            (textError === "text" ? "Enter a medicine name, quantity and unit." : "")
+          }
           label={t("transcript")}
           placeholder="For example: Dolo 650, two strips"
           speechApi={api}
@@ -1120,13 +1281,17 @@ function NewOrder({
           disabled={busy}
           onRecordingChange={setRecording}
           onChange={(value, origin) => {
-            if (!alternative) {
-              setDraft(null);
-              setRows([]);
+            if (!alternative) resetDraft();
+            else invalidate();
+            if (!value.trim()) {
+              manuallyEdited.current = { address: false, notes: false };
+              setAddress("");
+              setNotes("");
+              setBase("");
             }
             setText(value);
             setSource(origin);
-            setReviewed(false);
+            setTextError("");
           }}
         />
         <MedicineLookup
@@ -1135,35 +1300,37 @@ function NewOrder({
           language={mode}
           wholesalerId={supplier || undefined}
           recording={recording}
-          onUseSku={(id, evidence) => {
-            const product = catalog.find((p) => p.id === id);
-            if (!product) return;
-            setDraft((current) => current ?? { issues: [] });
-            setRows((current) =>
-              current.some((row) => row.product_id === id)
-                ? current
-                : [
-                    ...current,
-                    {
-                      ...product,
-                      product_id: id,
-                      product_name: product.name,
-                      quantity: null,
-                      evidence: [evidence],
-                    },
-                  ],
-            );
-            setReviewed(false);
-            key.current = requestKey();
-          }}
+          busy={busy}
+          onSaveUnavailable={(referenceId) => task(
+            () => api("/unavailable/references", {
+              wholesaler_id: supplier, reference_id: referenceId,
+            }),
+            "Medicine saved to Unavailable Items.",
+          )}
         />
         <p className="voice-example">
           Try saying “Send me 10 strips of Dolo 650 and 5 strips of Allegra
           120.”
         </p>
+        {recording && <p role="status">Stop recording to review your order.</p>}
+        {!hasOrderText(text) && (
+          <p>Enter a medicine name, quantity and unit to extract your order.</p>
+        )}
+        {cleanDictation(text) !== text.trim() && (
+          <p>Dictation commands are skipped during extraction. Use Clear transcript to start again.</p>
+        )}
         <button
-          disabled={busy || recording || !text.trim()}
-          onClick={() =>
+          disabled={busy || recording || !hasOrderText(text)}
+          onClick={() => {
+            if (!supplier || !hasOrderText(text)) {
+              setTextError(!supplier ? "supplier" : "text");
+              focusReviewError({
+                [!supplier ? "order-supplier" : "order-transcript"]: true,
+              });
+              return;
+            }
+            setTextError("");
+            const request = ++extractRequest.current;
             task(async () => {
               const data = await api("/extract", {
                 transcript: text,
@@ -1171,32 +1338,38 @@ function NewOrder({
                 wholesaler_id: supplier,
                 ...(base ? { base_order_id: base } : {}),
               });
-              if (data.delivery_address)
-                setAddress((current) => current || data.delivery_address);
-              if (data.customer_name || data.additional_instructions?.length)
-                setNotes(
-                  (current) =>
-                    current ||
-                    [
-                      data.customer_name
-                        ? "Customer: " + data.customer_name
-                        : "",
-                      ...data.additional_instructions,
-                    ]
-                      .filter(Boolean)
-                      .join("\n"),
-                );
-              setDraft(data);
+              if (request !== extractRequest.current) return;
+              if (!manuallyEdited.current.address)
+                setAddress(data.delivery_address ?? "");
+              const deliveryNotes = [
+                data.customer_name ? "Customer: " + data.customer_name : "",
+                data.delivery_preference,
+                ...(data.additional_instructions ?? []),
+              ].filter(Boolean);
+              if (!manuallyEdited.current.notes)
+                setNotes([...new Set(deliveryNotes)].join("\n"));
+              setDraft({
+                ...data,
+                issues: data.issues.map((issue, i) => ({
+                  ...issue,
+                  reviewId: i,
+                })),
+              });
+              setReviewAttempted(false);
+              focusReviewError({ "order-review-title": true });
               setRows(
-                data.items.filter(
-                  (_, index) =>
+                data.items
+                  .filter((_, index) =>
                     !(data.removals ?? []).some((r) => r.index === index),
-                ),
+                  )
+                  .map((row) => row.catalog_match === "needs-review"
+                    ? { ...row, product_id: null }
+                    : row),
+
               );
-              setReviewed(false);
-              key.current = requestKey();
-            })
-          }
+              invalidate();
+            });
+          }}
         >
           {t("extract")}
         </button>
@@ -1212,7 +1385,8 @@ function NewOrder({
                   "Dolo 650, twenty strips",
               );
               setSource("sample-phrase");
-              setReviewed(false);
+              setTextError("");
+              resetDraft();
             }}
           >
             Use example
@@ -1243,12 +1417,14 @@ function NewOrder({
             onClick={() => {
               setText("Same as last time");
               setSource("typed");
-              setDraft(null);
-              setReviewed(false);
+              resetDraft();
             }}
           >
             Use this order as a starting point
           </button>
+          {!base && (
+            <p>Choose a previous order from this supplier to continue.</p>
+          )}
         </details>
         <details className="workspace-details">
           <summary>Language information</summary>
@@ -1259,254 +1435,70 @@ function NewOrder({
         </details>
       </section>
       {draft && (
-        <section className="panel">
-          <h2>Check your medicines</h2>
-          {draft.issues?.length > 0 && (
-            <div role="alert">
-              <p>{t("clarify")}</p>
-              {draft.issues.map((issue, i) => (
-                <p key={i}>
-                  Could not match “{issue.phrase}”
-                  <br />
-                  {issue.question}
-                  {issue.candidates?.length > 0 && (
-                    <label>
-                      {t("exact_medicine")}
-                      <select
-                        defaultValue=""
-                        onChange={(event) => {
-                          const product = catalog.find(
-                            (p) => p.id === event.target.value,
-                          );
-                          if (!product) return;
-                          setRows((current) => [
-                            ...current,
-                            {
-                              ...product,
-                              product_id: product.id,
-                              product_name: product.name,
-                              quantity: null,
-                              unit: product.unit,
-                              evidence: [issue.phrase],
-                            },
-                          ]);
-                          setDraft((current) => ({
-                            ...current,
-                            issues: current.issues.filter(
-                              (_, index) => index !== i,
-                            ),
-                          }));
-                          setReviewed(false);
-                          key.current = requestKey();
-                        }}
-                      >
-                        <option value="">{t("choose_sku")}</option>
-                        {issue.candidates.map((p) => (
-                          <option key={p.id} value={p.id}>
-                            {p.name} {p.strength} · {p.pack_size}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  )}
-                </p>
-              ))}
-              <p>
-                Unparsed fragments do not create lines. Correct the transcript
-                and extract again.
-              </p>
-            </div>
-          )}
-          {rows.map((row, index) => (
-            <div className="draft-line" key={index}>
-              <label>
-                {t("exact_medicine")}
-                <select
-                  value={row.product_id ?? ""}
-                  onChange={(e) => {
-                    const p = catalog.find((p) => p.id === e.target.value);
-                    change(index, {
-                      ...p,
-                      product_id: p?.id,
-                      product_name: p?.name,
-                      unit: p?.unit,
-                      clarification_required: false,
-                    });
-                  }}
-                >
-                  <option value="">{t("choose_sku")}</option>
-                  {catalog.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name} {p.strength} · {p.pack_size}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {row.why_asked && (
-                <p role="alert">
-                  {t("clarify")} {row.why_asked}
-                </p>
-              )}
-              {row.clarification_required && (
-                <p>
-                  {t("clarify")} {row.clarification_question}
-                </p>
-              )}
-              <label>
-                {t("requested")}
-                <input
-                  type="number"
-                  min="1"
-                  max="1000000"
-                  value={row.quantity ?? ""}
-                  onChange={(e) =>
-                    change(index, {
-                      quantity:
-                        e.target.value === "" ? null : Number(e.target.value),
-                    })
-                  }
-                />
-              </label>
-              <p>
-                {row.unit} · {row.strength} · {row.pack_size}
-              </p>
-              {row.product_id &&
-                row.unit !==
-                  catalog.find((p) => p.id === row.product_id)?.unit && (
-                  <label>
-                    Confirm catalog sale unit (no conversion)
-                    <select
-                      value={row.unit}
-                      onChange={(event) =>
-                        change(index, {
-                          unit: event.target.value,
-                          quantity: null,
-                        })
-                      }
-                    >
-                      <option value={row.unit}>
-                        {row.unit || "Unspecified"} (spoken)
-                      </option>
-                      <option
-                        value={
-                          catalog.find((p) => p.id === row.product_id).unit
-                        }
-                      >
-                        {catalog.find((p) => p.id === row.product_id).unit} ·{" "}
-                        {row.pack_size}
-                      </option>
-                    </select>
-                  </label>
-                )}
-
-              <p>
-                {t("available")}: {listing(row.product_id)?.available ?? 0} ·{" "}
-                {money(listing(row.product_id)?.price_paise ?? 0)} / {row.unit}
-              </p>
-              {row.corrections?.length > 0 && (
-                <p>
-                  Corrections applied:{" "}
-                  {row.corrections
-                    .map((c) => `${c.before} → ${c.after}`)
-                    .join(", ")}
-                </p>
-              )}
-              {row.evidence?.length > 0 && (
-                <details>
-                  <summary>Words heard</summary>
-                  <p>{row.evidence.join("; ")}</p>
-                </details>
-              )}
-              <button
-                className="secondary"
-                onClick={() => {
-                  setRows(rows.filter((_, i) => i !== index));
-                  setReviewed(false);
-                }}
-              >
-                {t("remove_line")}
-              </button>
-            </div>
-          ))}
-          <p>
-            {t("estimated")}:{" "}
-            {money(
-              rows.reduce(
-                (n, row) =>
-                  n +
-                  (row.quantity || 0) *
-                    (listing(row.product_id)?.price_paise || 0),
-                0,
-              ),
-            )}
-            . {t("stock_recheck")}
-          </p>
-          <label>
-            {t("delivery_address")}
-            <input
-              maxLength={600}
-              placeholder="Pharmacy name, street, city and PIN code"
-              value={address}
-              onChange={(e) => {
-                setAddress(e.target.value);
-                setReviewed(false);
-              }}
-            />
-          </label>
-          <label>
-            {t("notes")}
-            <textarea
-              maxLength={2000}
-              placeholder="Optional delivery instructions"
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-            />
-          </label>
-          <label className="check-label">
-            <input
-              type="checkbox"
-              checked={reviewed}
-              onChange={(e) => setReviewed(e.target.checked)}
-            />
-            {t("intended")}
-          </label>
-          <button
-            disabled={
-              busy ||
-              recording ||
-              !valid ||
-              !reviewed ||
-              !address.trim() ||
-              Boolean(draft.issues?.length)
-            }
-            onClick={() =>
-              task(async () => {
-                const data = await api("/orders", {
-                  wholesaler_id: supplier,
-                  transcript: text,
-                  language_mode: mode,
-                  source,
-                  items: rows.map((row) => ({
-                    product_id: row.product_id,
-                    quantity: row.quantity,
-                    unit: row.unit,
-                    price_paise: listing(row.product_id).price_paise,
-                  })),
-                  idempotency_key: key.current,
-                  delivery_address: address,
-                  notes,
-                  reviewed: true,
-                  ...(alternative
-                    ? { source_order_id: alternative.source_order_id }
-                    : {}),
-                });
-                await onSubmitted(data);
-              })
-            }
-          >
-            {t("submit")}
-          </button>
-        </section>
+        <button className="secondary" type="button" disabled={busy || recording}
+          onClick={() => {
+            resetDraft();
+            setText("");
+            setSource("typed");
+            setTextError("");
+            setAddress("");
+            setNotes("");
+            setBase("");
+            manuallyEdited.current = { address: false, notes: false };
+            focusReviewError({ "order-transcript": true });
+          }}>
+          Discard draft
+        </button>
+      )}
+      {draft && (
+        <OrderReview
+          {...{
+            rows,
+            issues,
+            catalog,
+            listing,
+            errors,
+            change,
+            resolve,
+            stockState,
+            reloadStock,
+            address,
+            notes,
+            reviewed,
+            confirming,
+            continueOrder,
+            submitOrder,
+            busy,
+            recording,
+          }}
+          add={() => {
+            setRows((current) => [
+              ...current,
+              { product_id: null, quantity: null },
+            ]);
+            invalidate();
+          }}
+          remove={(index) => {
+            setRows((current) => current.filter((_, i) => i !== index));
+            invalidate();
+          }}
+          setAddress={(value) => {
+            manuallyEdited.current.address = true;
+            setAddress(value);
+            invalidate();
+          }}
+          setNotes={(value) => {
+            manuallyEdited.current.notes = true;
+            setNotes(value);
+            invalidate();
+          }}
+          setReviewed={setReviewed}
+          back={() => {
+            setConfirming(false);
+            setReviewed(false);
+            setConfirmationAttempted(false);
+          }}
+        />
       )}
     </section>
   );
@@ -1540,6 +1532,8 @@ function OrderDetail({
     [copiedSlip, setCopiedSlip] = useState(false),
     [slipError, setSlipError] = useState(""),
     [availabilityError, setAvailabilityError] = useState("");
+  const [offerAttempted, setOfferAttempted] = useState(false);
+  const [adjustmentError, setAdjustmentError] = useState("");
   const actionKeys = useRef({});
   useEffect(() => {
     if (!retailer)
@@ -1587,26 +1581,57 @@ function OrderDetail({
   ].includes(order.status);
   const editable = !retailer && active;
   const totals = proposalTotals(order, proposal);
-  const invalid =
-    !totals ||
-    !proposal.some((line) => line.quantity > 0) ||
-    proposal.some(
-      (line) =>
-        line.quantity >
-          order.items.find((item) => item.product_id === line.product_id)
-            .requested ||
-        (editable &&
-          availability &&
-          line.quantity >
-            availability
-              .filter((row) => row.product_id === line.product_id)
-              .reduce((n, row) => n + row.available, 0) +
-              (["awaiting_acceptance", "confirmed"].includes(order.status)
-                ? order.items.find(
-                    (item) => item.product_id === line.product_id,
-                  ).proposed
-                : 0)),
-    );
+  const offerErrors = {};
+  if (availability === null)
+    offerErrors["offer-stock"] = availabilityError
+      ? "Could not check stock. Try loading stock again."
+      : "Wait while we check available stock.";
+  proposal.forEach((line, index) => {
+    const item = order.items.find((row) => row.product_id === line.product_id);
+    const available =
+      availability
+        ?.filter((row) => row.product_id === line.product_id)
+        .reduce((total, row) => total + row.available, 0) +
+      (["awaiting_acceptance", "confirmed"].includes(order.status)
+        ? item.proposed
+        : 0);
+    if (!Number.isInteger(line.quantity) || line.quantity < 0)
+      offerErrors[`offer-quantity-${index}`] =
+        "Enter a whole quantity of zero or more.";
+    else if (line.quantity > item.requested)
+      offerErrors[`offer-quantity-${index}`] =
+        `Enter ${item.requested} or fewer. That’s what the retailer ordered.`;
+    else if (availability !== null && line.quantity > available)
+      offerErrors[`offer-quantity-${index}`] =
+        `Enter ${available} or fewer. That’s what is available.`;
+    if (
+      !Number.isInteger(line.price_paise) ||
+      line.price_paise < 0 ||
+      line.price_paise > 100000000
+    )
+      offerErrors[`offer-price-${index}`] =
+        "Enter a valid unit price up to ₹10,00,000 with up to two decimal places.";
+  });
+  if (
+    proposal.length &&
+    !proposal.some((line) => line.quantity > 0) &&
+    !Object.keys(offerErrors).some((id) => id.startsWith("offer-quantity-"))
+  )
+    offerErrors["offer-quantity-0"] =
+      "Offer at least one item, or reject the order.";
+  if (!totals && !Object.keys(offerErrors).length)
+    offerErrors["offer-stock"] =
+      "Check the quantities and prices before sending your offer.";
+  if (!reviewed)
+    offerErrors["offer-confirmed"] = "Confirm that you checked the offer.";
+  const visibleErrors = offerAttempted ? offerErrors : {};
+  const retryAvailability = () => {
+    setAvailabilityError("");
+    setAvailability(null);
+    api("/inventory")
+      .then(setAvailability)
+      .catch((error) => setAvailabilityError(error.message));
+  };
   const changeLine = (productId, patch) => {
     setProposal((current) =>
       current.map((line) =>
@@ -1635,13 +1660,28 @@ function OrderDetail({
           </div>
         ))}
       </div>
-      {availabilityError && (
-        <p role="alert">
-          {t("stock_load_error")} {availabilityError}
-        </p>
+      {editable && availability === null && (
+        <div id="offer-stock" tabIndex={-1}>
+          {availabilityError ? (
+            <>
+              <p role="alert">Could not check available stock.</p>
+              <button
+                type="button"
+                className="secondary"
+                onClick={retryAvailability}
+              >
+                Try loading stock again
+              </button>
+            </>
+          ) : (
+            <p role="status">Checking available stock…</p>
+          )}
+          <FieldError id="offer-stock" message={visibleErrors["offer-stock"]} />
+        </div>
       )}
       <PurchaseOrderLedger
         simplified
+        validationErrors={visibleErrors}
         order={order}
         proposal={proposal}
         availability={availability}
@@ -1661,6 +1701,8 @@ function OrderDetail({
               label={t("language")}
             />
             <VoiceField
+              fieldId="offer-voice-text"
+              validationError={adjustmentError}
               label={t("adjustment_transcript")}
               speechApi={api}
               phraseHints={order.items.map((p) => `${p.name} ${p.strength}`)}
@@ -1670,6 +1712,7 @@ function OrderDetail({
                 setSource(origin);
                 setReviewed(false);
                 setAdjustment(null);
+                setAdjustmentError("");
               }}
               languageMode={mode}
               interfaceLanguage={language}
@@ -1678,8 +1721,15 @@ function OrderDetail({
             />
             <button
               className="secondary"
-              disabled={busy || recording || !text.trim()}
-              onClick={() =>
+              disabled={busy || recording}
+              onClick={() => {
+                if (!text.trim()) {
+                  setAdjustmentError(
+                    "Enter or say the change you want to make.",
+                  );
+                  focusReviewError({ "offer-voice-text": true });
+                  return;
+                }
                 task(async () => {
                   const result = await api(
                     `/orders/${order.id}/voice-adjustment`,
@@ -1699,8 +1749,8 @@ function OrderDetail({
                     before,
                     after: result.quantity,
                   });
-                })
-              }
+                });
+              }}
             >
               {t("preview_adjustment")}
             </button>
@@ -1723,24 +1773,37 @@ function OrderDetail({
             )}
           </section>
           <p>{t("acceptance_required")}</p>
-          <label className="check-label">
+          <label className="review-check">
             <input
+              {...fieldFeedback(
+                "offer-confirmed",
+                visibleErrors["offer-confirmed"],
+              )}
               type="checkbox"
               checked={reviewed}
               onChange={(event) => setReviewed(event.target.checked)}
             />
             {t("intended")}
           </label>
+          <FieldError
+            id="offer-confirmed"
+            message={visibleErrors["offer-confirmed"]}
+          />
+          {offerAttempted && Object.keys(offerErrors).length > 0 && (
+            <p role="status">
+              Check the highlighted fields before sending your offer.
+            </p>
+          )}
+          {recording && (
+            <p role="status">Stop recording before sending your offer.</p>
+          )}
           <div className="actions">
             <button
-              disabled={
-                busy ||
-                recording ||
-                !reviewed ||
-                invalid ||
-                availability === null
-              }
-              onClick={() =>
+              disabled={busy || recording}
+              onClick={() => {
+                setOfferAttempted(true);
+                if (Object.keys(offerErrors).length)
+                  return focusReviewError(offerErrors);
                 task(async () => {
                   actionKeys.current.propose ??= requestKey();
                   await onUpdate(
@@ -1753,8 +1816,8 @@ function OrderDetail({
                       source,
                     }),
                   );
-                })
-              }
+                });
+              }}
             >
               {t("confirm_available")}
             </button>
