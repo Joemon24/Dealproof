@@ -17,6 +17,10 @@ Built for the **Scaler × Wispr Flow Build for Bharat Hackathon**.
 
 **Theme:** Livelihoods and Small Business.
 
+## Demo Video
+
+**[Watch the Oushad hackathon demo on YouTube](https://youtu.be/zH8ksRHE1fI)**
+
 ---
 
 ## The Problem
