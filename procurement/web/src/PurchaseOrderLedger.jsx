@@ -99,21 +99,31 @@ export default function PurchaseOrderLedger({
   t,
   editable = false,
   disabled = false,
+  simplified = false,
 }) {
   const totals = proposalTotals(order, proposal);
   const headings = [
     "medicine_name",
     "strength_pack",
-    "sku",
+    ...(!simplified ? ["sku"] : []),
     "requested",
     "available",
-    "confirm_quantity",
+    simplified
+      ? editable ||
+        ["awaiting_distributor", "awaiting_acceptance"].includes(order.status)
+        ? "proposed"
+        : "confirmed_quantity"
+      : "confirm_quantity",
     "shortage",
     "unit_price_rupees",
     "line_payable",
   ];
   return (
-    <div className="purchase-ledger">
+    <div
+      className={
+        simplified ? "purchase-ledger compact-ledger" : "purchase-ledger"
+      }
+    >
       <div
         className="purchase-ledger-grid"
         role="table"
@@ -146,15 +156,31 @@ export default function PurchaseOrderLedger({
             (line.quantity > item.requested ||
               (available !== null && line.quantity > available));
           const cells = [
-            item.name,
+            simplified ? (
+              <>
+                {item.name}
+                <details>
+                  <summary>Product details</summary>
+                  <small>
+                    {item.sku} · {item.product_id}
+                  </small>
+                </details>
+              </>
+            ) : (
+              item.name
+            ),
             <>
               {item.strength || "—"}
               <small>{item.pack_size}</small>
             </>,
-            <>
-              {item.sku}
-              <small>{item.product_id}</small>
-            </>,
+            ...(!simplified
+              ? [
+                  <>
+                    {item.sku}
+                    <small>{item.product_id}</small>
+                  </>,
+                ]
+              : []),
             `${item.requested} ${item.unit}`,
             available === null
               ? editable
@@ -182,6 +208,8 @@ export default function PurchaseOrderLedger({
                   })
                 }
               />
+            ) : simplified && order.status === "awaiting_distributor" ? (
+              "—"
             ) : (
               `${line?.quantity ?? item.proposed} ${item.unit}`
             ),
@@ -231,16 +259,19 @@ export default function PurchaseOrderLedger({
           );
         })}
       </div>
-      {totals ? (
+      {totals &&
+      (!simplified || !["rejected", "cancelled"].includes(order.status)) ? (
         <dl className="purchase-totals">
           <div>
             <dt>{t("requested_estimate")}</dt>
             <dd>{formatMoney(totals.requested)}</dd>
           </div>
-          <div>
-            <dt>{t("confirmed_subtotal")}</dt>
-            <dd>{formatMoney(totals.subtotal)}</dd>
-          </div>
+          {!simplified && (
+            <div>
+              <dt>{t("confirmed_subtotal")}</dt>
+              <dd>{formatMoney(totals.subtotal)}</dd>
+            </div>
+          )}
           <div>
             <dt>{t("tax")}</dt>
             <dd>{formatMoney(totals.tax)}</dd>
@@ -265,17 +296,19 @@ export default function PurchaseOrderLedger({
           </div>
         </dl>
       ) : (
-        <p role="alert">{t("invalid_proposal")}</p>
+        !totals && <p role="alert">{t("invalid_proposal")}</p>
       )}
-      <p className="muted">
-        {t(
-          editable ||
-            order.status === "awaiting_distributor" ||
-            order.status === "awaiting_acceptance"
-            ? "proposal_estimate_notice"
-            : "payable_not_paid",
-        )}
-      </p>
+      {(!simplified || !["rejected", "cancelled"].includes(order.status)) && (
+        <p className="muted">
+          {t(
+            editable ||
+              order.status === "awaiting_distributor" ||
+              order.status === "awaiting_acceptance"
+              ? "proposal_estimate_notice"
+              : "payable_not_paid",
+          )}
+        </p>
+      )}
     </div>
   );
 }

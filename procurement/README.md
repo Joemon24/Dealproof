@@ -2,6 +2,8 @@
 
 See the [root README](../README.md) for current setup, demo credentials and workflow. The default app is Node/React/MySQL on port 3000, using only deterministic extraction and user-side/browser speech capabilities.
 
+For production contact links, set the optional public `PUBLIC_SUPPORT_EMAIL` and `PUBLIC_SUPPORT_PHONE` variables. Use international phone format, such as `+12025550142`. Demo mode shows labeled example contacts when neither is configured.
+
 Current documentation:
 
 - [Architecture and inventory semantics](docs/ARCHITECTURE.md)

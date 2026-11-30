@@ -118,12 +118,24 @@ export function createApp(
       };
     }),
   );
+  const supportEmail = process.env.PUBLIC_SUPPORT_EMAIL?.trim();
+  const supportPhone = process.env.PUBLIC_SUPPORT_PHONE?.trim();
+  const contact = {
+    email: z.email().safeParse(supportEmail).success ? supportEmail : undefined,
+    phone: /^\+[1-9]\d{6,14}$/.test(supportPhone ?? "") ? supportPhone : undefined,
+  };
+  const publicContact = contact.email || contact.phone
+    ? contact
+    : demoMode
+      ? { email: "support@example.com", phone: "+12025550142", demo: true }
+      : undefined;
   app.get(
     "/api/demo-config",
     route(() =>
       demoMode
         ? {
             enabled: true,
+            contact: publicContact,
             accounts: [
               {
                 role: "retailer",
@@ -137,7 +149,7 @@ export function createApp(
               },
             ],
           }
-        : { enabled: false },
+        : { enabled: false, contact: publicContact },
     ),
   );
   app.post(

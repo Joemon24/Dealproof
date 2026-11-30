@@ -48,7 +48,7 @@
 }
 .commercial-app .draft-line {
   padding: 16px 0;
-  border-bottom: 1px solid #dfe7eb;
+  border-bottom: 1px solid var(--border);
 }
 .commercial-app .table-wrap {
   overflow-x: auto;
@@ -69,12 +69,12 @@
   overflow-wrap: anywhere;
 }
 .commercial-app .notification.unread {
-  border-left: 5px solid #087f63;
-  background: #effaf5;
+  border-left: 5px solid var(--accent);
+  background: var(--sage);
 }
 .commercial-app .notification.read {
-  background: #f0f2f3;
-  color: #546773;
+  background: var(--wash);
+  color: var(--muted);
 }
 .commercial-app .alternative {
   padding: 12px 0;
@@ -136,8 +136,8 @@
   display: block;
 }
 .purchase-ledger {
-  background: white;
-  border: 1px solid #dfe7eb;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 16px;
 }
@@ -152,14 +152,14 @@
   align-items: center;
 }
 .purchase-ledger-head {
-  color: #526a77;
+  color: var(--muted);
   font-size: 0.78rem;
   font-weight: 650;
   padding: 12px 0;
 }
 .purchase-ledger-row {
   padding: 18px 0;
-  border-top: 1px solid #dfe7eb;
+  border-top: 1px solid var(--border);
   font-size: 0.9rem;
 }
 .purchase-ledger-row > div {
@@ -168,14 +168,14 @@
 }
 .purchase-ledger-row small {
   display: block;
-  color: #667e8b;
+  color: var(--muted);
 }
 .purchase-ledger input {
   min-width: 0;
   padding: 8px;
 }
 .purchase-ledger input[aria-invalid="true"] {
-  border-color: #b44437;
+  border-color: var(--danger);
 }
 .rupee-input {
   display: flex;
@@ -203,12 +203,12 @@
 .purchase-total {
   font-weight: 750;
   font-size: 1.15rem;
-  border-top: 1px solid #dfe7eb;
+  border-top: 1px solid var(--border);
   padding-top: 12px;
 }
 .ledger-warning {
   grid-column: 1/-1;
-  color: #a03429;
+  color: var(--danger);
 }
 .compact-adjustment h2 {
   font-size: 1.15rem;
@@ -218,9 +218,9 @@
   margin: 10px 0;
 }
 .adjustment-preview {
-  border-left: 4px solid #087f63;
+  border-left: 4px solid var(--accent);
   padding: 8px 16px;
-  background: #effaf5;
+  background: var(--sage);
 }
 .purchase-summary {
   margin: 20px 0;
@@ -230,12 +230,12 @@
   font-size: 0.9rem;
 }
 .microphone-listening {
-  color: #087f63;
+  color: var(--accent);
   font-weight: 650;
 }
 .microphone-permission_denied,
 .microphone-recognition_error {
-  color: #a03429;
+  color: var(--danger);
 }
 @media (max-width: 1250px) {
   .purchase-ledger-head {
@@ -245,7 +245,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-    border: 1px solid #dfe7eb;
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 16px;
     margin: 12px 0;
@@ -254,7 +254,7 @@
     content: attr(data-label);
     display: block;
     font-size: 0.75rem;
-    color: #526a77;
+    color: var(--muted);
     margin-bottom: 6px;
   }
 }

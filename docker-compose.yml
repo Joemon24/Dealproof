@@ -9,6 +9,8 @@ services:
     environment:
       BIND_HOST: 0.0.0.0
       PORT: 3000
+      PUBLIC_SUPPORT_EMAIL: ${PUBLIC_SUPPORT_EMAIL:-}
+      PUBLIC_SUPPORT_PHONE: ${PUBLIC_SUPPORT_PHONE:-}
       PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
       JWT_SECRET: ${JWT_SECRET:-}
       GENERATE_DEMO_JWT_SECRET: "true"

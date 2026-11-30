@@ -25,6 +25,7 @@ export default function VoiceField({
   onRecordingChange = noop,
   phraseHints = [],
   speechApi,
+  prominent = false,
 }) {
   const localRun = useRef(null);
   const [localAvailable, setLocalAvailable] = useState(false),
@@ -207,7 +208,7 @@ export default function VoiceField({
     localRun.current.start();
   }
   return (
-    <div className="voice-field">
+    <div className={prominent ? "voice-field voice-field-main" : "voice-field"}>
       <div className="voice-controls actions">
         <button
           type="button"
@@ -223,7 +224,7 @@ export default function VoiceField({
         </button>
         <button
           type="button"
-          className={browserServiceUnavailable ? "secondary" : undefined}
+          className={browserServiceUnavailable ? "secondary" : "voice-start"}
           disabled={disabled || !supported || (localActive && capturing)}
           onClick={
             capturing
@@ -232,35 +233,29 @@ export default function VoiceField({
               : start
           }
         >
+          {prominent && (
+            <svg
+              viewBox="0 0 24 24"
+              width="22"
+              height="22"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              aria-hidden="true"
+            >
+              <rect x="9" y="2" width="6" height="12" rx="3" />
+              <path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8" />
+            </svg>
+          )}
           {capturing && !localActive
             ? t("stop_listening")
             : speechApi
-              ? "Start live dictation"
+              ? "Start speaking"
               : t("start_listening")}
         </button>
-        {speechApi && (
-          <button
-            type="button"
-            className={
-              supported && !browserServiceUnavailable ? "secondary" : undefined
-            }
-            disabled={
-              disabled ||
-              !localAvailable ||
-              (capturing && !localActive) ||
-              (localActive && phase === "processing")
-            }
-            onClick={
-              localActive && capturing
-                ? () => localRun.current?.stop()
-                : startLocal
-            }
-          >
-            {localActive && capturing
-              ? phase === "processing"
-                ? "Transcribing on local model…"
-                : "Stop local recording"
-              : "Record with local speech engine"}
+        {localActive && capturing && phase !== "processing" && (
+          <button type="button" onClick={() => localRun.current?.stop()}>
+            Stop recording
           </button>
         )}
         {capturing && (
@@ -269,27 +264,22 @@ export default function VoiceField({
           </button>
         )}
       </div>
-      {supported && (
-        <p>
-          Live browser dictation may use your browser provider’s speech service
-          and require internet access.
-        </p>
-      )}
-      {speechApi && (
-        <p>
-          {localAvailable
-            ? "Local Whisper.cpp: English, Hindi, Malayalam, Kannada, Tamil and Telugu transcription; audio stays on this installation. Stop recording to transcribe. Review the result."
-            : "Local speech engine unavailable. Start the speech Compose overlay, then reopen this page."}
-        </p>
-      )}
       {localError && <p role="alert">{localError}</p>}
-      <p id={`${id}-help`} className="voice-help">
-        {t("voice_help")}
-      </p>
       <p className={`microphone-status microphone-${phase}`} role="status">
         {browserServiceUnavailable
           ? "Browser speech unavailable"
-          : t(`mic_state_${phase}`)}
+          : prominent
+            ? ({
+                ready: "Ready to speak",
+                listening: "Listening…",
+                processing: "Processing…",
+                stopped: capturing ? "Finishing…" : "Review what you said",
+                requesting_permission: "Waiting for microphone access",
+                unsupported: "Microphone unavailable",
+                permission_denied: "Microphone unavailable",
+                recognition_error: "Could not hear you",
+              }[phase] ?? t(`mic_state_${phase}`))
+            : t(`mic_state_${phase}`)}
         {interim && <span> · Draft words are still being recognized</span>}
       </p>
       {!supported && (
@@ -302,9 +292,18 @@ export default function VoiceField({
           {browserServiceUnavailable && localAvailable
             ? "The browser speech service rejected this language or session. Use Record with local speech engine to capture audio without that service."
             : t(error.key)}{" "}
-          <small>
-            (speech: {error.code}; {voiceLocale(languageMode).browserTag})
-          </small>
+          {prominent ? (
+            <details>
+              <summary>Error details</summary>
+              <small>
+                {error.code} · {voiceLocale(languageMode).browserTag}
+              </small>
+            </details>
+          ) : (
+            <small>
+              (speech: {error.code}; {voiceLocale(languageMode).browserTag})
+            </small>
+          )}
         </p>
       )}
       {alternatives.length > 0 && (
@@ -340,6 +339,41 @@ export default function VoiceField({
           onBlur={(event) => input.current.blur(event.currentTarget)}
         />
       </label>
+      <details className="speech-help">
+        <summary>Microphone help &amp; options</summary>
+        <p id={`${id}-help`}>
+          You can type or use your Wispr Flow shortcut in the order field.
+          Browser speech may use an online speech service.
+        </p>
+        {speechApi && localAvailable && (
+          <button
+            type="button"
+            className={
+              supported && !browserServiceUnavailable ? "secondary" : undefined
+            }
+            disabled={
+              disabled ||
+              !localAvailable ||
+              (capturing && !localActive) ||
+              (localActive && phase === "processing")
+            }
+            onClick={
+              localActive && capturing
+                ? () => localRun.current?.stop()
+                : startLocal
+            }
+          >
+            {localActive && capturing
+              ? phase === "processing"
+                ? "Transcribing on local model…"
+                : "Stop local recording"
+              : "Record with local speech engine"}
+          </button>
+        )}
+        {speechApi && !localAvailable && (
+          <p>Local speech is unavailable. You can still type your order.</p>
+        )}
+      </details>
     </div>
   );
 }
