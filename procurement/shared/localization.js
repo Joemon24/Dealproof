@@ -6,19 +6,19 @@ export const languageChoices = [
   { id: "kanglish", label: "Kanglish" },
 ];
 const english = {
-  overview: "Overview",
+  overview: "Home",
   new_order: "New Voice Order",
   orders: "My Orders",
   incoming: "Incoming Orders",
-  unavailable: "Unavailable Items",
+  unavailable: "Pending Medicines",
   notifications: "Notifications",
-  ledger: "English Ledger",
+  ledger: "Ledger",
   inventory: "Inventory",
   signout: "Sign out",
   retailer: "Retailer",
   distributor: "Distributor",
-  awaiting_distributor: "Awaiting Distributor Confirmation",
-  awaiting_acceptance: "Awaiting Retailer Acceptance",
+  awaiting_distributor: "Waiting for Supplier",
+  awaiting_acceptance: "Waiting for Retailer",
   confirmed: "Confirmed",
   dispatched: "Dispatched",
   delivered: "Delivered",
@@ -39,24 +39,24 @@ const english = {
   insufficient_stock: "Insufficient stock",
   reservation_released: "Reservation released",
   alternative_available: "Alternative distributor available",
-  requested: "Requested",
+  requested: "Ordered",
   available: "Available",
-  proposed: "Proposed",
-  shortage: "Unavailable",
+  proposed: "Offered",
+  shortage: "Out of Stock",
   payable: "Payable amount",
-  accept: "Accept this version",
+  accept: "Accept offer",
   reject: "Reject",
   cancel: "Cancel order",
   dispatch: "Mark dispatched",
   deliver: "Confirm delivery",
   submit: "Review and submit",
   propose: "Confirm proposed quantities",
-  extract: "Extract medicines",
-  transcript: "Original transcript",
-  language: "Utterance language",
+  extract: "Review Order",
+  transcript: "Your Order",
+  language: "Speaking language",
   choose_language: "Which language are you most comfortable using?",
   save: "Save language",
-  review: "Review exact SKU, strength, pack size, unit and quantity.",
+  review: "Check the medicines and quantities.",
   listening: "Listening…",
   start_listening: "Start Listening",
   stop_listening: "Stop Listening",
@@ -73,11 +73,11 @@ const english = {
   stock_changed: "Stock changed. Review availability again.",
   keyless: "Keyless demo · Illustrative stock and prices",
   empty: "Nothing here yet.",
-  notification_read: "Mark displayed as read",
-  supplier: "Distributor",
+  notification_read: "Mark All as Read",
+  supplier: "Supplier",
   intended: "Please review before confirming",
   confirmed_quantity: "Confirmed quantity",
-  notes: "Original notes (untranslated)",
+  notes: "Delivery notes",
   no_substitution: "Exact catalog medicines only. No clinical substitutions.",
 };
 const hi = {
@@ -87,7 +87,7 @@ const hi = {
   incoming: "प्राप्त ऑर्डर",
   unavailable: "अनुपलब्ध दवाएँ",
   notifications: "सूचनाएँ",
-  ledger: "अंग्रेज़ी बहीखाता",
+  ledger: "बहीखाता",
   inventory: "स्टॉक",
   signout: "साइन आउट",
   retailer: "खुदरा विक्रेता",
@@ -153,7 +153,7 @@ const kn = {
   incoming: "ಬಂದ ಆರ್ಡರ್‌ಗಳು",
   unavailable: "ಲಭ್ಯವಿಲ್ಲದ ಔಷಧಿಗಳು",
   notifications: "ಸೂಚನೆಗಳು",
-  ledger: "ಇಂಗ್ಲಿಷ್ ಲೆಡ್ಜರ್",
+  ledger: "ಲೆಡ್ಜರ್",
   inventory: "ದಾಸ್ತಾನು",
   signout: "ನಿರ್ಗಮಿಸಿ",
   retailer: "ಚಿಲ್ಲರೆ ವ್ಯಾಪಾರಿ",
@@ -254,8 +254,8 @@ const kanglish = {
 Object.assign(english, {
   interface_language: "Interface language",
   open_order: "Open order",
-  exact_medicine: "Exact catalog medicine",
-  choose_sku: "Choose exact SKU",
+  exact_medicine: "Medicine",
+  choose_sku: "Choose a medicine",
   remove_line: "Remove line",
   delivery_address: "Delivery address",
   preview_adjustment: "Preview spoken adjustment",
@@ -264,8 +264,8 @@ Object.assign(english, {
   stock_recheck: "Stock is rechecked when the distributor confirms.",
   unit_price: "Unit price (paise)",
   save_inventory: "Save inventory",
-  adjustment_reason: "Adjustment reason",
-  on_hand: "On-hand quantity",
+  adjustment_reason: "Reason for change",
+  on_hand: "Stock quantity",
   listed_price: "Listed price (paise)",
   awaiting_estimate: "Requested estimate; awaiting distributor confirmation.",
   payable_not_paid:
@@ -273,7 +273,7 @@ Object.assign(english, {
   medicine_sku: "Medicine / SKU",
   unit_pack: "Unit / pack",
   price: "Price",
-  line_payable: "Line payable",
+  line_payable: "Amount",
   processing: "Processing…",
   version: "Version",
   next_review: "Review before confirming",
@@ -306,7 +306,7 @@ Object.assign(hi, {
   version: "संस्करण",
   intended: "पुष्टि से पहले विवरण जाँच लिया है",
   notes: "मूल टिप्पणियाँ (अनूदित नहीं)",
-  notification_read: "दिखाई गई सूचनाएँ पढ़ी हुई करें",
+  notification_read: "सभी सूचनाएँ पढ़ी हुई करें",
   tax_note: "कर: INR 0.00 (उदाहरण)",
 });
 Object.assign(kn, {
@@ -336,7 +336,7 @@ Object.assign(kn, {
   version: "ಆವೃತ್ತಿ",
   intended: "ದೃಢೀಕರಣಕ್ಕೂ ಮೊದಲು ವಿವರ ಪರಿಶೀಲಿಸಿದ್ದೇನೆ",
   notes: "ಮೂಲ ಟಿಪ್ಪಣಿಗಳು (ಅನುವಾದಿಸಿಲ್ಲ)",
-  notification_read: "ತೋರಿಸಿದ ಸೂಚನೆಗಳನ್ನು ಓದಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ",
+  notification_read: "ಎಲ್ಲಾ ಸೂಚನೆಗಳನ್ನು ಓದಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ",
   tax_note: "ತೆರಿಗೆ: INR 0.00 (ಉದಾಹರಣೆ)",
 });
 
@@ -373,7 +373,7 @@ const ledgerLabels = {
       "Preview only — no inventory or transaction has changed. Review the ledger and confirm below.",
     acceptance_required:
       "Changed terms require the retailer to accept this exact order version before dispatch.",
-    confirm_available: "Confirm Available Quantities",
+    confirm_available: "Send offer",
     reject_order: "Reject Order",
     summary_readback: "Order summary and read-back",
     original_transcript_notes: "Original transcript and notes",
@@ -555,6 +555,47 @@ for (const [key, value] of Object.entries(hi))
   if (!(key in hinglish)) hinglish[key] = value;
 for (const [key, value] of Object.entries(kn))
   if (!(key in kanglish)) kanglish[key] = value;
+
+const speechHelp = {
+  en: {
+    mic_permission_help:
+      "The browser denied microphone access. Allow the microphone in website settings and macOS Privacy & Security, then retry. The selected speech language has not been changed.",
+    mic_service_denied:
+      "The browser denied access to its speech service. If the microphone is already allowed, this may be a browser language/service limitation. Try another supporting browser or Wispr Flow in the selected language; typed input remains available.",
+    mic_language:
+      "The browser cannot recognize the selected speaking language. For Kannada, kn-IN is requested. Use a browser supporting that language, Wispr Flow, or typed Kannada; no English fallback is used.",
+    speech_alternatives: "Other recognized wordings (unverified)",
+    speech_alternatives_help:
+      "These are browser alternatives, not medicine identifications. Review the catalog and edit the transcript explicitly if needed.",
+  },
+  hi: {
+    mic_permission_help:
+      "ब्राउज़र ने माइक्रोफ़ोन की अनुमति नहीं दी। वेबसाइट सेटिंग और macOS Privacy & Security में अनुमति दें। चुनी हुई भाषा नहीं बदली गई है।",
+    mic_service_denied:
+      "ब्राउज़र ने आवाज़ सेवा की अनुमति नहीं दी। माइक्रोफ़ोन की अनुमति होने पर दूसरी समर्थित ब्राउज़र सेवा, Wispr Flow या टाइपिंग आज़माएँ।",
+    mic_language:
+      "चुनी भाषा ब्राउज़र में समर्थित नहीं है। Kannada के लिए kn-IN माँगा जाता है। समर्थित ब्राउज़र, Wispr Flow या टाइपिंग इस्तेमाल करें; अंग्रेज़ी में नहीं बदला जाएगा।",
+    speech_alternatives: "अन्य पहचाने हुए शब्द (अपुष्ट)",
+    speech_alternatives_help:
+      "ये ब्राउज़र के विकल्प हैं, दवा की पहचान नहीं। सही कैटलॉग दवा जाँचें।",
+  },
+  kn: {
+    mic_permission_help:
+      "ಬ್ರೌಸರ್ ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ನಿರಾಕರಿಸಿದೆ. ವೆಬ್‌ಸೈಟ್ ಸೆಟ್ಟಿಂಗ್ ಮತ್ತು macOS Privacy & Security ನಲ್ಲಿ ಅನುಮತಿ ನೀಡಿ. ಆಯ್ದ ಭಾಷೆ ಬದಲಾಗಿಲ್ಲ.",
+    mic_service_denied:
+      "ಬ್ರೌಸರ್ ಧ್ವನಿ ಸೇವೆಯ ಪ್ರವೇಶ ನಿರಾಕರಿಸಿದೆ. ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ಇದ್ದರೆ ಇದು ಭಾಷೆ ಅಥವಾ ಸೇವೆಯ ಮಿತಿ ಆಗಿರಬಹುದು. ಬೆಂಬಲಿತ ಬ್ರೌಸರ್, Wispr Flow ಅಥವಾ ಟೈಪಿಂಗ್ ಬಳಸಿ.",
+    mic_language:
+      "ಆಯ್ದ ಭಾಷೆಗೆ ಬ್ರೌಸರ್ ಧ್ವನಿ ಗುರುತಿಸುವ ಬೆಂಬಲವಿಲ್ಲ. ಕನ್ನಡಕ್ಕೆ kn-IN ಬಳಸಲಾಗುತ್ತದೆ. ಬೆಂಬಲಿತ ಬ್ರೌಸರ್, Wispr Flow ಅಥವಾ ಕನ್ನಡ ಟೈಪಿಂಗ್ ಬಳಸಿ; ಇಂಗ್ಲಿಷ್‌ಗೆ ಬದಲಿಸುವುದಿಲ್ಲ.",
+    speech_alternatives: "ಬೇರೆ ಗುರುತಿಸಿದ ಪದಗಳು (ದೃಢಪಡಿಸಿಲ್ಲ)",
+    speech_alternatives_help:
+      "ಇವು ಬ್ರೌಸರ್ ಆಯ್ಕೆಗಳು, ಔಷಧಿ ಗುರುತುಗಳಲ್ಲ. ನಿಖರ ಕ್ಯಾಟಲಾಗ್ ಔಷಧಿ ಪರಿಶೀಲಿಸಿ.",
+  },
+};
+Object.assign(english, speechHelp.en);
+Object.assign(hi, speechHelp.hi);
+Object.assign(kn, speechHelp.kn);
+Object.assign(hinglish, speechHelp.hi);
+Object.assign(kanglish, speechHelp.kn);
 const dictionaries = { en: english, hi, kn, hinglish, kanglish };
 export function translate(language, key) {
   return dictionaries[language]?.[key] ?? english[key] ?? key;
@@ -578,4 +619,88 @@ export function notificationText(language, key, parameters = {}) {
   ]
     .filter(Boolean)
     .join("\n");
+}
+
+// Notifications intentionally contain no commercial parameters. Order summaries
+// keep using notificationText above, including read-back and share slips.
+export function notificationMessage(language, event) {
+  const concise = {
+    en: {
+      order_submitted: "You have placed an order.",
+      new_order_received: "New order received.",
+      partial_confirmation: "A partial order proposal is ready.",
+      revised_order: "A revised order needs your acceptance.",
+      order_confirmed: "Your order is confirmed.",
+      order_accepted: "The retailer accepted your proposal.",
+      order_rejected: "Your order was rejected.",
+      order_cancelled: "The order was cancelled.",
+      order_dispatched: "Your order was dispatched.",
+      order_delivered: "The retailer confirmed delivery.",
+      medicine_unavailable: "A medicine was saved for later.",
+    updated: "Order updated.",
+    },
+    hi: {
+      order_submitted: "आपने ऑर्डर दिया है।",
+      new_order_received: "नया ऑर्डर मिला।",
+      partial_confirmation: "आंशिक ऑर्डर प्रस्ताव तैयार है।",
+      revised_order: "बदले ऑर्डर की स्वीकृति आवश्यक है।",
+      order_confirmed: "आपके ऑर्डर की पुष्टि हुई।",
+      order_accepted: "खुदरा विक्रेता ने प्रस्ताव स्वीकार किया।",
+      order_rejected: "आपका ऑर्डर अस्वीकार हुआ।",
+      order_cancelled: "ऑर्डर रद्द हुआ।",
+      order_dispatched: "आपका ऑर्डर भेजा गया।",
+      order_delivered: "खुदरा विक्रेता ने प्राप्ति की पुष्टि की।",
+      medicine_unavailable: "एक दवा अनुपलब्ध वस्तुओं में सहेजी गई।",
+    updated: "ऑर्डर अपडेट हुआ।",
+    },
+    kn: {
+      order_submitted: "ನೀವು ಆರ್ಡರ್ ಸಲ್ಲಿಸಿದ್ದೀರಿ.",
+      new_order_received: "ಹೊಸ ಆರ್ಡರ್ ಬಂದಿದೆ.",
+      partial_confirmation: "ಭಾಗಶಃ ಆರ್ಡರ್ ಪ್ರಸ್ತಾವ ಸಿದ್ಧವಾಗಿದೆ.",
+      revised_order: "ಪರಿಷ್ಕೃತ ಆರ್ಡರ್‌ಗೆ ಒಪ್ಪಿಗೆ ಅಗತ್ಯ.",
+      order_confirmed: "ನಿಮ್ಮ ಆರ್ಡರ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ.",
+      order_accepted: "ಚಿಲ್ಲರೆ ವ್ಯಾಪಾರಿ ಪ್ರಸ್ತಾವ ಒಪ್ಪಿದ್ದಾರೆ.",
+      order_rejected: "ನಿಮ್ಮ ಆರ್ಡರ್ ತಿರಸ್ಕರಿಸಲಾಗಿದೆ.",
+      order_cancelled: "ಆರ್ಡರ್ ರದ್ದಾಗಿದೆ.",
+      order_dispatched: "ನಿಮ್ಮ ಆರ್ಡರ್ ಕಳುಹಿಸಲಾಗಿದೆ.",
+      order_delivered: "ಚಿಲ್ಲರೆ ವ್ಯಾಪಾರಿ ಸ್ವೀಕೃತಿ ದೃಢೀಕರಿಸಿದ್ದಾರೆ.",
+      medicine_unavailable: "ಲಭ್ಯವಿಲ್ಲದ ವಸ್ತುಗಳಿಗೆ ಒಂದು ಔಷಧವನ್ನು ಉಳಿಸಲಾಗಿದೆ.",
+    updated: "ಆರ್ಡರ್ ನವೀಕರಿಸಲಾಗಿದೆ.",
+    },
+    hinglish: {
+      order_submitted: "Aapne order diya hai.",
+      new_order_received: "Naya order mila.",
+      partial_confirmation: "Partial order proposal taiyar hai.",
+      revised_order: "Badle order ko accept karein.",
+      order_confirmed: "Aapka order confirm hua.",
+      order_accepted: "Retailer ne proposal accept kiya.",
+      order_rejected: "Order reject hua.",
+      order_cancelled: "Order cancel hua.",
+      order_dispatched: "Order bheja gaya.",
+      order_delivered: "Retailer ne delivery confirm ki.",
+      medicine_unavailable: "Ek dawa Unavailable Items mein save hui.",
+      updated: "Order update hua.",
+    },
+    kanglish: {
+      order_submitted: "Neevu order maadiddiri.",
+      new_order_received: "Hosa order bandide.",
+      partial_confirmation: "Partial order proposal ready ide.",
+      revised_order: "Badalada order oppikolli.",
+      order_confirmed: "Nimma order confirm aagide.",
+      order_accepted: "Retailer proposal oppiddare.",
+      order_rejected: "Order reject aagide.",
+      order_cancelled: "Order cancel aagide.",
+      order_dispatched: "Order kaluhisalagide.",
+      order_delivered: "Retailer delivery confirm maadiddare.",
+      medicine_unavailable: "Ondu medicine Unavailable Items ge save aagide.",
+      updated: "Order update aagide.",
+    },
+  };
+  const key = event === "confirmation" ? "order_confirmed" : event;
+  return (
+    concise[language]?.[key] ??
+    concise.en[key] ??
+    concise[language]?.updated ??
+    concise.en.updated
+  );
 }

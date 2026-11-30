@@ -1,0 +1,44 @@
+# Add to the root compose file with -f. One model download; no paid API.
+services:
+  procurement:
+    environment:
+      LOCAL_ASR_URL: http://speech:8080
+    depends_on:
+      speech:
+        condition: service_started
+  speech-model:
+    image: curlimages/curl:8.12.1
+    user: "0:0"
+    entrypoint: ["sh", "-ec"]
+    command:
+      - |
+        cd /models
+        model=ggml-large-v3-turbo-q5_0.bin
+        checksum=394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2
+        if [ ! -s "$$model" ]; then
+          curl -fsSL --retry 3 "https://huggingface.co/ggerganov/whisper.cpp/resolve/fb5ed9369c26eaf08392504d8446da431e0fffb9/$$model" -o model.download
+          echo "$$checksum  model.download" | sha256sum -c -
+          mv model.download "$$model"
+        fi
+        echo "$$checksum  $$model" | sha256sum -c -
+        chmod 644 "$$model"
+    volumes:
+      - speech-models:/models
+  speech:
+    build:
+      context: ./procurement/speech
+    command: ["--host", "0.0.0.0", "--port", "8080", "--model", "/models/ggml-large-v3-turbo-q5_0.bin", "--convert", "--no-gpu", "--threads", "4", "--no-context", "--no-fallback", "--best-of", "1", "--duration", "60000"]
+    depends_on:
+      speech-model:
+        condition: service_completed_successfully
+    volumes:
+      - speech-models:/models:ro
+    environment:
+      OPENBLAS_NUM_THREADS: "4"
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+volumes:
+  speech-models:

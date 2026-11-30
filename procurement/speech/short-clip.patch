@@ -1,0 +1,68 @@
+--- a/examples/server/server.cpp
++++ b/examples/server/server.cpp
+@@ -815,11 +815,17 @@
+         std::string filename{audio_file.filename};
+         printf("Received request: %s\n", filename.c_str());
+
++        const auto audio_started = std::chrono::steady_clock::now();
++        // Already decoded WAV can be read by whisper.cpp without spawning ffmpeg.
++        const auto & bytes = audio_file.content;
++        const bool is_wav = bytes.size() >= 12 && bytes.compare(0, 4, "RIFF") == 0 &&
++                            bytes.compare(8, 4, "WAVE") == 0;
++
+         // audio arrays
+         std::vector<float> pcmf32;               // mono-channel F32 PCM
+         std::vector<std::vector<float>> pcmf32s; // stereo-channel F32 PCM
+
+-        if (sparams.ffmpeg_converter) {
++        if (sparams.ffmpeg_converter && !is_wav) {
+             // if file is not wav, convert to wav
+             // write to temporary file
+             const std::string temp_filename = generate_temp_filename("whisper-server", ".wav");
+@@ -831,6 +837,7 @@
+             const bool is_converted = convert_to_wav(temp_filename, error_resp);
+             if (!is_converted) {
+                 res.set_content(error_resp, "application/json");
++                std::remove(temp_filename.c_str());
+                 return;
+             }
+
+@@ -855,6 +862,9 @@
+             }
+         }
+
++        const auto audio_ready = std::chrono::steady_clock::now();
++        const auto audio_ms = std::chrono::duration_cast<std::chrono::milliseconds>(audio_ready - audio_started).count();
++        const double audio_seconds = double(pcmf32.size()) / WHISPER_SAMPLE_RATE;
+         printf("Successfully loaded %s\n", filename.c_str());
+
+         // print system information
+@@ -928,6 +938,13 @@
+             wparams.logprob_thold    = params.logprob_thold;
+
+             wparams.no_timestamps    = params.no_timestamps;
++            if (audio_seconds <= 12.0 && params.audio_ctx == 0) {
++                // Encoder context is in 20 ms frames. Keep padding for speech at the end.
++                wparams.audio_ctx = std::max(300, int((audio_seconds + 2.0) * 50.0));
++                // Short clips need one text segment. Bound decoder repetition on trailing silence.
++                wparams.no_timestamps = true;
++                wparams.max_tokens = std::min(192, 24 + int(audio_seconds * 12.0));
++            }
+             wparams.token_timestamps = !params.no_timestamps && params.response_format == vjson_format;
+             wparams.no_context       = params.no_context;
+
+@@ -964,7 +981,13 @@
+             };
+             wparams.abort_callback_user_data = (void*)&req;
+
+-            if (whisper_full_parallel(ctx, wparams, pcmf32.data(), pcmf32.size(), params.n_processors) != 0) {
++            const auto inference_started = std::chrono::steady_clock::now();
++            const int result = whisper_full_parallel(ctx, wparams, pcmf32.data(), pcmf32.size(), params.n_processors);
++            const auto inference_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
++                std::chrono::steady_clock::now() - inference_started).count();
++            fprintf(stderr, "dealproof speech: audio_ms=%lld inference_ms=%lld seconds=%.2f audio_ctx=%d max_tokens=%d\n",
++                    (long long) audio_ms, (long long) inference_ms, audio_seconds, wparams.audio_ctx, wparams.max_tokens);
++            if (result != 0) {
+                 // handle failure or early abort
+                 if (req.is_connection_closed()) {
+                     // log client disconnect

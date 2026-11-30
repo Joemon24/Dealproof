@@ -71,15 +71,17 @@ export function proposalTotals(order, proposal) {
     return null;
   }
 }
-export function RupeeInput({ value, onChange, label, disabled }) {
+export function RupeeInput({ value, onChange, label, disabled, id, error }) {
   const [text, setText] = useState(rupeesText(value));
   return (
     <input
+      id={id}
+      aria-describedby={error && id ? id + "-error" : undefined}
       aria-label={label}
       inputMode="decimal"
       value={text}
       disabled={disabled}
-      aria-invalid={parseRupees(text) === null}
+      aria-invalid={Boolean(error) || parseRupees(text) === null}
       onChange={(event) => {
         setText(event.target.value);
         onChange(parseRupees(event.target.value));
@@ -99,21 +101,32 @@ export default function PurchaseOrderLedger({
   t,
   editable = false,
   disabled = false,
+  simplified = false,
+  validationErrors = {},
 }) {
   const totals = proposalTotals(order, proposal);
   const headings = [
     "medicine_name",
     "strength_pack",
-    "sku",
+    ...(!simplified ? ["sku"] : []),
     "requested",
     "available",
-    "confirm_quantity",
+    simplified
+      ? editable ||
+        ["awaiting_distributor", "awaiting_acceptance"].includes(order.status)
+        ? "proposed"
+        : "confirmed_quantity"
+      : "confirm_quantity",
     "shortage",
     "unit_price_rupees",
     "line_payable",
   ];
   return (
-    <div className="purchase-ledger">
+    <div
+      className={
+        simplified ? "purchase-ledger compact-ledger" : "purchase-ledger"
+      }
+    >
       <div
         className="purchase-ledger-grid"
         role="table"
@@ -126,7 +139,7 @@ export default function PurchaseOrderLedger({
             </div>
           ))}
         </div>
-        {order.items.map((item) => {
+        {order.items.map((item, rowIndex) => {
           const line = proposal.find((p) => p.product_id === item.product_id),
             available =
               availability === null
@@ -145,16 +158,34 @@ export default function PurchaseOrderLedger({
             line &&
             (line.quantity > item.requested ||
               (available !== null && line.quantity > available));
+          const quantityId = `offer-quantity-${rowIndex}`;
+          const priceId = `offer-price-${rowIndex}`;
           const cells = [
-            item.name,
+            simplified ? (
+              <>
+                {item.name}
+                <details>
+                  <summary>Product details</summary>
+                  <small>
+                    {item.sku} · {item.product_id}
+                  </small>
+                </details>
+              </>
+            ) : (
+              item.name
+            ),
             <>
               {item.strength || "—"}
               <small>{item.pack_size}</small>
             </>,
-            <>
-              {item.sku}
-              <small>{item.product_id}</small>
-            </>,
+            ...(!simplified
+              ? [
+                  <>
+                    {item.sku}
+                    <small>{item.product_id}</small>
+                  </>,
+                ]
+              : []),
             `${item.requested} ${item.unit}`,
             available === null
               ? editable
@@ -162,42 +193,68 @@ export default function PurchaseOrderLedger({
                 : "—"
               : `${available} ${item.unit}`,
             editable ? (
-              <input
-                aria-label={`${t("confirm_quantity")} · ${item.name} ${item.strength}`}
-                type="number"
-                min="0"
-                max={Math.min(item.requested, available ?? item.requested)}
-                step="1"
-                disabled={disabled || available === null}
-                value={line?.quantity ?? ""}
-                aria-invalid={
-                  quantityWarning || !Number.isInteger(line?.quantity)
-                }
-                onChange={(event) =>
-                  onChange(item.product_id, {
-                    quantity:
-                      event.target.value === ""
-                        ? null
-                        : Number(event.target.value),
-                  })
-                }
-              />
+              <>
+                <input
+                  id={quantityId}
+                  aria-describedby={
+                    validationErrors[quantityId]
+                      ? quantityId + "-error"
+                      : undefined
+                  }
+                  aria-label={`${t("confirm_quantity")} · ${item.name} ${item.strength}`}
+                  type="number"
+                  min="0"
+                  max={Math.min(item.requested, available ?? item.requested)}
+                  step="1"
+                  disabled={disabled || available === null}
+                  value={line?.quantity ?? ""}
+                  aria-invalid={
+                    Boolean(validationErrors[quantityId]) ||
+                    quantityWarning ||
+                    !Number.isInteger(line?.quantity)
+                  }
+                  onChange={(event) =>
+                    onChange(item.product_id, {
+                      quantity:
+                        event.target.value === ""
+                          ? null
+                          : Number(event.target.value),
+                    })
+                  }
+                />
+                {validationErrors[quantityId] && (
+                  <small id={quantityId + "-error"} className="field-error">
+                    {validationErrors[quantityId]}
+                  </small>
+                )}
+              </>
+            ) : simplified && order.status === "awaiting_distributor" ? (
+              "—"
             ) : (
               `${line?.quantity ?? item.proposed} ${item.unit}`
             ),
             shortage === null ? "—" : `${shortage} ${item.unit}`,
             editable ? (
-              <div className="rupee-input">
-                <span aria-hidden="true">₹</span>
-                <RupeeInput
-                  value={line.price_paise}
-                  label={`${t("unit_price_rupees")} · ${item.name} ${item.strength}`}
-                  disabled={disabled}
-                  onChange={(value) =>
-                    onChange(item.product_id, { price_paise: value })
-                  }
-                />
-              </div>
+              <>
+                <div className="rupee-input">
+                  <span aria-hidden="true">₹</span>
+                  <RupeeInput
+                    id={priceId}
+                    error={validationErrors[priceId]}
+                    value={line.price_paise}
+                    label={`${t("unit_price_rupees")} · ${item.name} ${item.strength}`}
+                    disabled={disabled}
+                    onChange={(value) =>
+                      onChange(item.product_id, { price_paise: value })
+                    }
+                  />
+                </div>
+                {validationErrors[priceId] && (
+                  <small id={priceId + "-error"} className="field-error">
+                    {validationErrors[priceId]}
+                  </small>
+                )}
+              </>
             ) : (
               formatMoney(line?.price_paise ?? item.price_paise)
             ),
@@ -222,7 +279,7 @@ export default function PurchaseOrderLedger({
                   {cell}
                 </div>
               ))}
-              {quantityWarning && (
+              {quantityWarning && !validationErrors[quantityId] && (
                 <p className="ledger-warning" role="alert">
                   {t("quantity_stock_warning")}
                 </p>
@@ -231,16 +288,19 @@ export default function PurchaseOrderLedger({
           );
         })}
       </div>
-      {totals ? (
+      {totals &&
+      (!simplified || !["rejected", "cancelled"].includes(order.status)) ? (
         <dl className="purchase-totals">
           <div>
             <dt>{t("requested_estimate")}</dt>
             <dd>{formatMoney(totals.requested)}</dd>
           </div>
-          <div>
-            <dt>{t("confirmed_subtotal")}</dt>
-            <dd>{formatMoney(totals.subtotal)}</dd>
-          </div>
+          {!simplified && (
+            <div>
+              <dt>{t("confirmed_subtotal")}</dt>
+              <dd>{formatMoney(totals.subtotal)}</dd>
+            </div>
+          )}
           <div>
             <dt>{t("tax")}</dt>
             <dd>{formatMoney(totals.tax)}</dd>
@@ -265,17 +325,19 @@ export default function PurchaseOrderLedger({
           </div>
         </dl>
       ) : (
-        <p role="alert">{t("invalid_proposal")}</p>
+        !totals && <p role="alert">{t("invalid_proposal")}</p>
       )}
-      <p className="muted">
-        {t(
-          editable ||
-            order.status === "awaiting_distributor" ||
-            order.status === "awaiting_acceptance"
-            ? "proposal_estimate_notice"
-            : "payable_not_paid",
-        )}
-      </p>
+      {(!simplified || !["rejected", "cancelled"].includes(order.status)) && (
+        <p className="muted">
+          {t(
+            editable ||
+              order.status === "awaiting_distributor" ||
+              order.status === "awaiting_acceptance"
+              ? "proposal_estimate_notice"
+              : "payable_not_paid",
+          )}
+        </p>
+      )}
     </div>
   );
 }

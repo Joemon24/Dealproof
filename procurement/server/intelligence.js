@@ -38,6 +38,7 @@ export async function voiceStats(db, actor) {
   const bySource = {
     "wispr-desktop": 0,
     "browser-mic": 0,
+    "local-mic": 0,
     typed: 0,
     pasted: 0,
     "sample-phrase": 0,
@@ -50,7 +51,7 @@ export async function voiceStats(db, actor) {
   for (const row of events) {
     const payload = safeJson(row.payload);
     if (!payload) continue;
-    const isVoice = payload.source === "wispr-desktop" || payload.source === "browser-mic";
+    const isVoice = ["wispr-desktop", "browser-mic", "local-mic"].includes(payload.source);
     if (row.event_kind === "transcript_captured") {
       capturedOrders++;
       if (payload.source && bySource[payload.source] !== undefined) {
@@ -65,7 +66,7 @@ export async function voiceStats(db, actor) {
     }
   }
 
-  const totalVoiceOrders = bySource["wispr-desktop"] + bySource["browser-mic"];
+  const totalVoiceOrders = bySource["wispr-desktop"] + bySource["browser-mic"] + bySource["local-mic"];
   const statusRows = await db.all(
     `SELECT status, COUNT(*) AS count
      FROM orders
@@ -488,7 +489,7 @@ export async function whatsappSummary(db, actor, orderId) {
   });
 
   const englishLines = [
-    `DealProof Commercial Slip | Ref: ${order.id}`,
+    `Oushad Commercial Slip | Ref: ${order.id}`,
     `Parties: ${retailerParty} ↔ ${distributorParty}`,
     `Status: ${order.status}${order.version ? ` (v${order.version})` : ""}`,
     ...itemLines,

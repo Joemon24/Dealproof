@@ -124,7 +124,9 @@ export function createApp(
   app.get("/api/demo-config", route(() => demoMode ? {
     enabled: true,
     accounts: ["retailer", "packer", "admin", "receiver"].map(role => ({
-      role, email: role + "@dealproof.demo", password: demoPassword,
+      role,
+      email: ({ retailer: "retailer@oushad.demo", admin: "distributor@oushad.demo" }[role] ?? role + "@dealproof.demo"),
+      password: demoPassword,
     })),
   } : { enabled: false }));
   app.post(

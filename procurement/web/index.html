@@ -3,8 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-    <meta name="theme-color" content="#102436" />
-    <title>DealProof — Speak. Verify. Fulfil.</title>
+    <meta name="theme-color" content="#f1f2e9" />
+    <meta
+      name="description"
+      content="Oushad is a pharmacy procurement workspace for multilingual voice orders, exact SKU review, and a shared order ledger."
+    />
+    <link rel="icon" href="/oushad.svg" type="image/svg+xml" />
+    <script>
+      try {
+        const saved = localStorage.getItem("dealproof-theme");
+        if (
+          saved === "dark" ||
+          (saved !== "light" &&
+            matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          document.documentElement.dataset.theme = "dark";
+          document.querySelector('meta[name="theme-color"]').content =
+            "#141614";
+        }
+      } catch {}
+    </script>
+    <title>Sign in | Oushad</title>
   </head>
   <body>
     <div id="root"></div>

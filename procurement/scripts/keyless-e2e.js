@@ -20,10 +20,10 @@ async function api(token, path, body, method) {
   return data;
 }
 const retailer = (
-  await api(null, "/login", { email: "retailer@dealproof.demo", password })
+  await api(null, "/login", { email: "retailer@oushad.demo", password })
 ).token;
 const distributor = (
-  await api(null, "/login", { email: "admin@dealproof.demo", password })
+  await api(null, "/login", { email: "distributor@oushad.demo", password })
 ).token;
 const alternativeDistributor = (
   await api(null, "/login", { email: "admin2@dealproof.demo", password })
@@ -79,8 +79,7 @@ assert.ok(
     (n) =>
       n.order_id === order.id &&
       n.message.includes("ಭಾಗಶಃ") &&
-      n.message.includes("15") &&
-      n.message.includes("5"),
+      !/\d|INR|Dolo/.test(n.message),
   ),
 );
 order = await api(retailer, `/orders/${order.id}/accept`, action());

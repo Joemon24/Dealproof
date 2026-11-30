@@ -16,8 +16,14 @@ if (process.env.SEED_DEMO === "true") await seed(db);
 const { app, server, io } = createRuntime(db, secret);
 const dist = fileURLToPath(new URL("../dist", import.meta.url));
 if (existsSync(dist)) {
+  app.get("/index.html", (req, res) => res.redirect(308, "/"));
   app.use(express.static(dist));
-  app.get("/{*path}", (req, res) => res.sendFile(`${dist}/index.html`));
+  app.get("/{*path}", (req, res) => {
+    if (req.path === "/") return res.sendFile(`${dist}/index.html`);
+    if (req.accepts("html") && !/\.[^/]+$/.test(req.path))
+      return res.status(404).sendFile(`${dist}/index.html`);
+    return res.sendStatus(404);
+  });
 } else {
   const { createServer: createVite } = await import("vite");
   const vite = await createVite({

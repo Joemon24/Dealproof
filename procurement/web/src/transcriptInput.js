@@ -1,13 +1,15 @@
 // The DOM owns in-progress native/composition edits. Always read the complete
 // textarea value: event.data may contain only the latest word from dictation.
 export function createTranscriptInput({ emit, debug = () => {} }) {
+  let previewValue;
   let composing = false,
     desktop = false,
     source = "typed",
     last;
   const publish = (element) => {
     const text = element.value;
-    if (text === last) return;
+    if (text === last && previewValue === undefined) return;
+    previewValue = undefined;
     last = text;
     debug("transcript-update", {
       length: text.length,
@@ -18,16 +20,32 @@ export function createTranscriptInput({ emit, debug = () => {} }) {
   };
   return {
     replace(element, text, origin) {
+      previewValue = undefined;
       element.value = text;
       last = text;
       debug("transcript-update", { length: text.length, source: origin });
       emit(text, origin);
     },
+    preview(element, committed, interim) {
+      if (composing) return;
+      const text =
+        committed + (committed && !/\s$/.test(committed) ? " " : "") + interim;
+      if (element.value !== text) {
+        const { selectionStart, selectionEnd } = element;
+        const atEnd =
+          selectionStart === element.value.length &&
+          selectionEnd === selectionStart;
+        element.value = text;
+        if (element.ownerDocument.activeElement === element && !atEnd)
+          element.setSelectionRange(selectionStart, selectionEnd);
+      }
+      previewValue = text;
+    },
     desktop() {
       desktop = true;
     },
     blur(element) {
-      if (!composing) publish(element);
+      if (!composing && element.value !== previewValue) publish(element);
       desktop = false;
     },
     beforeInput(event) {
@@ -52,7 +70,13 @@ export function createTranscriptInput({ emit, debug = () => {} }) {
     },
     sync(element, value) {
       // Ignore ordinary rerenders and parent acknowledgments of emitted text.
-      if (composing || value === last || element.value === value) return;
+      if (composing) return;
+      if (
+        previewValue === undefined &&
+        (value === last || element.value === value)
+      )
+        return;
+      previewValue = undefined;
       const focused = element.ownerDocument?.activeElement === element;
       const start = element.selectionStart,
         end = element.selectionEnd;

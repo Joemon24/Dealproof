@@ -236,6 +236,19 @@ function fixture({
     timers,
   };
 }
+test("microphone: final segments while continuous capture is live remain in Listening", () => {
+  const f = fixture();
+  f.run.start();
+  const mic = f.instances[0];
+  mic.onspeechend();
+  f.result(mic, [["Dolo 650", true]]);
+  assert.equal(f.phases.at(-1), "listening");
+  f.run.stop();
+  f.advance(3000);
+  assert.equal(f.phases.at(-1), "stopped");
+  assert.equal(f.texts.at(-1), "Typed line.\nDolo 650");
+});
+
 test("microphone: late final result after Stop is retained; interim never duplicates final text", () => {
   const f = fixture();
   f.run.start();
@@ -403,5 +416,226 @@ test("controlled-input isolation: programmatic insertion is lost by the former o
     globalThis.window = old.window;
     globalThis.document = old.document;
     globalThis.IS_REACT_ACT_ENVIRONMENT = old.act;
+  }
+});
+
+test("regional mode keeps Wispr input and hides browser microphone", async () => {
+  const dom = new JSDOM('<div id="root"></div>', { url: "http://localhost" });
+  const previous = { window: globalThis.window, document: globalThis.document, act: globalThis.IS_REACT_ACT_ENVIRONMENT };
+  globalThis.window = dom.window;
+  globalThis.document = dom.window.document;
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  Object.defineProperty(window, "isSecureContext", { value: true });
+  window.SpeechRecognition = class { start() { throw Error("Browser speech must stay hidden"); } };
+  const { createRoot } = await import("react-dom/client");
+  const root = createRoot(document.getElementById("root"));
+  try {
+    for (const mode of ["kn", "hi", "ta", "ml", "te", "hinglish", "kanglish"]) {
+      await act(async () => root.render(React.createElement(VoiceField, {
+        label: "Transcript", value: "", onChange: () => {}, languageMode: mode,
+      })));
+      assert.ok(document.body.textContent.includes("Dictate with Wispr Flow"));
+      assert.ok(document.body.textContent.includes("Use Wispr Flow for regional and mixed-language dictation."));
+      assert.ok(!document.body.textContent.includes("Start speaking"));
+      assert.ok(document.querySelector("textarea"));
+    }
+    await act(async () => root.render(React.createElement(VoiceField, {
+      label: "Transcript", value: "", onChange: () => {}, languageMode: "en",
+    })));
+    assert.ok(document.body.textContent.includes("Start Listening"));
+  } finally {
+    await act(async () => root.unmount());
+    dom.window.close();
+    Object.assign(globalThis, { window: previous.window, document: previous.document, IS_REACT_ACT_ENVIRONMENT: previous.act });
+  }
+});
+test("catalog phrase hints and ASR alternatives are optional and never silently replace the raw first hypothesis", () => {
+  let instance;
+  const spoken = [],
+    alternatives = [];
+  class Recognition {
+    constructor() {
+      instance = this;
+      this.phrases = [];
+    }
+    start() {
+      this.onstart();
+    }
+    stop() {
+      this.onend();
+    }
+    abort() {}
+  }
+  class Phrase {
+    constructor(phrase, boost) {
+      this.phrase = phrase;
+      this.boost = boost;
+    }
+  }
+  const run = createSpeechSession({
+    Recognition,
+    Phrase,
+    phraseHints: ["Dolo 650 mg"],
+    locale: "hi-IN",
+    initialText: "",
+    onText: (t) => spoken.push(t),
+    onInterim: () => {},
+    onPhase: () => {},
+    onError: () => {},
+    onAlternatives: (a) => alternatives.push(a),
+  });
+  run.start();
+  assert.equal(instance.maxAlternatives, 5);
+  assert.equal(instance.phrases[0].phrase, "Dolo 650 mg");
+  instance.onresult({
+    resultIndex: 0,
+    results: [
+      Object.assign([{ transcript: "12650" }, { transcript: "Dolo 650" }], {
+        isFinal: true,
+      }),
+    ],
+  });
+  assert.equal(spoken.at(-1), "12650");
+  assert.deepEqual(alternatives.at(-1), ["Dolo 650"]);
+  run.stop();
+  run.dispose();
+});
+
+test("unsupported phrase hints retry once without hints, retaining Kannada locale", async () => {
+  const instances = [];
+  class Recognition {
+    constructor() {
+      instances.push(this);
+      this.phrases = [];
+    }
+    start() {
+      this.onstart();
+    }
+    abort() {
+      this.onend();
+    }
+    stop() {
+      this.onend();
+    }
+  }
+  class Phrase {
+    constructor(text) {
+      this.phrase = text;
+    }
+  }
+  const errors = [];
+  const run = createSpeechSession({
+    Recognition,
+    Phrase,
+    phraseHints: ["Dolo 650"],
+    locale: "kn-IN",
+    initialText: "",
+    onText: () => {},
+    onInterim: () => {},
+    onPhase: () => {},
+    onError: (e) => errors.push(e),
+  });
+  run.start();
+  instances[0].onerror({ error: "phrases-not-supported" });
+  await new Promise((resolve) => setTimeout(resolve, 270));
+  assert.equal(instances.length, 2);
+  assert.equal(instances[1].lang, "kn-IN");
+  assert.deepEqual(instances[1].phrases, []);
+  assert.deepEqual(errors, []);
+  run.stop();
+  run.dispose();
+});
+
+test("browser draft appears inside the editable field, updates in place and cannot overwrite edits after cancel", async () => {
+  const dom = new JSDOM('<div id="root"></div>', { url: "http://localhost" });
+  const old = {
+    window: globalThis.window,
+    document: globalThis.document,
+    IS_REACT_ACT_ENVIRONMENT: globalThis.IS_REACT_ACT_ENVIRONMENT,
+  };
+  Object.assign(globalThis, {
+    window: dom.window,
+    document: dom.window.document,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  });
+  Object.defineProperty(window, "isSecureContext", { value: true });
+  let instance;
+  window.webkitSpeechRecognition = class {
+    constructor() {
+      instance = this;
+    }
+    start() {
+      this.onstart();
+    }
+    stop() {}
+    abort() {
+      this.aborted = true;
+    }
+  };
+  const values = [];
+  function Harness() {
+    const [value, setValue] = useState("Start");
+    return React.createElement(VoiceField, {
+      label: "Transcript",
+      value,
+      onChange: (text) => {
+        values.push(text);
+        setValue(text);
+      },
+    });
+  }
+  const { createRoot } = await import("react-dom/client");
+  const root = createRoot(document.getElementById("root"));
+  const result = (entries) =>
+    act(async () =>
+      instance.onresult({
+        resultIndex: 0,
+        results: entries.map(([text, isFinal]) =>
+          Object.assign([{ transcript: text }], { isFinal }),
+        ),
+      }),
+    );
+  try {
+    await act(async () => root.render(React.createElement(Harness)));
+    await act(async () => document.querySelectorAll("button")[1].click());
+    const field = document.querySelector("textarea");
+    assert.equal(field.readOnly, false);
+    assert.equal(instance.interimResults && instance.continuous, true);
+    await result([["Do", false]]);
+    assert.equal(field.value, "Start Do");
+    assert.deepEqual(values, []);
+    await result([["Dolo 650", false]]);
+    assert.equal(field.value, "Start Dolo 650");
+    await result([
+      ["Dolo 650", true],
+      ["two", false],
+    ]);
+    await result([
+      ["Dolo 650", true],
+      ["two strips", false],
+    ]);
+    assert.equal(field.value, "Start Dolo 650 two strips");
+    assert.deepEqual(values, ["Start Dolo 650"]);
+    await act(async () => {
+      field.value = "User corrected the transcript";
+      field.dispatchEvent(
+        new dom.window.InputEvent("input", { bubbles: true }),
+      );
+    });
+    assert.ok(instance.aborted);
+    await result([["old result", true]]);
+    assert.equal(field.value, "User corrected the transcript");
+    await act(async () => document.querySelectorAll("button")[1].click());
+    await result([["another draft", false]]);
+    await act(async () =>
+      [...document.querySelectorAll("button")]
+        .find((b) => b.textContent === "Cancel dictation")
+        .click(),
+    );
+    assert.equal(field.value, "User corrected the transcript");
+  } finally {
+    await act(async () => root.unmount());
+    dom.window.close();
+    Object.assign(globalThis, old);
   }
 });
