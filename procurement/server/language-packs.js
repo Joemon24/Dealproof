@@ -112,6 +112,18 @@ function compile(pack) {
   const terms = [...entries.keys()].sort((a, b) => b.length - a.length);
   return {
     entries,
+    medicineToken: new RegExp(
+      "(?<![" +
+        boundary +
+        "])(?:" +
+        [...aliases.keys()]
+          .filter((term) => aliases.get(term).size === 1)
+          .sort((a, b) => b.length - a.length)
+          .map(escape)
+          .join("|") +
+        ")(?=[0-9])",
+      "gu",
+    ),
     token: new RegExp(
       "(?<![" +
         boundary +
@@ -129,8 +141,9 @@ const compiled = new Map(packs.map((pack) => [pack.id, compile(pack)]));
 // Lexical matching uses complete Unicode words and longest phrases. Preserve decimal
 // punctuation and sentence boundaries so "1.5" cannot be read as "5".
 export function canonicalVoice(text, pack) {
-  const { entries, token } = compiled.get(pack.id);
+  const { entries, token, medicineToken } = compiled.get(pack.id);
   return normalizeUnicode(text)
+    .replace(medicineToken, (word) => entries.get(word) + " ")
     .replace(token, (word) => entries.get(word))
     .replace(/[।॥]/gu, ";")
     .replace(/[“”‘’"()؟]/gu, " ");

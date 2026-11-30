@@ -555,6 +555,47 @@ for (const [key, value] of Object.entries(hi))
   if (!(key in hinglish)) hinglish[key] = value;
 for (const [key, value] of Object.entries(kn))
   if (!(key in kanglish)) kanglish[key] = value;
+
+const speechHelp = {
+  en: {
+    mic_permission_help:
+      "The browser denied microphone access. Allow the microphone in website settings and macOS Privacy & Security, then retry. The selected speech language has not been changed.",
+    mic_service_denied:
+      "The browser denied access to its speech service. If the microphone is already allowed, this may be a browser language/service limitation. Try another supporting browser or Wispr Flow in the selected language; typed input remains available.",
+    mic_language:
+      "The browser cannot recognize the selected speaking language. For Kannada, kn-IN is requested. Use a browser supporting that language, Wispr Flow, or typed Kannada; no English fallback is used.",
+    speech_alternatives: "Other recognized wordings (unverified)",
+    speech_alternatives_help:
+      "These are browser alternatives, not medicine identifications. Review the catalog and edit the transcript explicitly if needed.",
+  },
+  hi: {
+    mic_permission_help:
+      "ब्राउज़र ने माइक्रोफ़ोन की अनुमति नहीं दी। वेबसाइट सेटिंग और macOS Privacy & Security में अनुमति दें। चुनी हुई भाषा नहीं बदली गई है।",
+    mic_service_denied:
+      "ब्राउज़र ने आवाज़ सेवा की अनुमति नहीं दी। माइक्रोफ़ोन की अनुमति होने पर दूसरी समर्थित ब्राउज़र सेवा, Wispr Flow या टाइपिंग आज़माएँ।",
+    mic_language:
+      "चुनी भाषा ब्राउज़र में समर्थित नहीं है। Kannada के लिए kn-IN माँगा जाता है। समर्थित ब्राउज़र, Wispr Flow या टाइपिंग इस्तेमाल करें; अंग्रेज़ी में नहीं बदला जाएगा।",
+    speech_alternatives: "अन्य पहचाने हुए शब्द (अपुष्ट)",
+    speech_alternatives_help:
+      "ये ब्राउज़र के विकल्प हैं, दवा की पहचान नहीं। सही कैटलॉग दवा जाँचें।",
+  },
+  kn: {
+    mic_permission_help:
+      "ಬ್ರೌಸರ್ ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ನಿರಾಕರಿಸಿದೆ. ವೆಬ್‌ಸೈಟ್ ಸೆಟ್ಟಿಂಗ್ ಮತ್ತು macOS Privacy & Security ನಲ್ಲಿ ಅನುಮತಿ ನೀಡಿ. ಆಯ್ದ ಭಾಷೆ ಬದಲಾಗಿಲ್ಲ.",
+    mic_service_denied:
+      "ಬ್ರೌಸರ್ ಧ್ವನಿ ಸೇವೆಯ ಪ್ರವೇಶ ನಿರಾಕರಿಸಿದೆ. ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ಇದ್ದರೆ ಇದು ಭಾಷೆ ಅಥವಾ ಸೇವೆಯ ಮಿತಿ ಆಗಿರಬಹುದು. ಬೆಂಬಲಿತ ಬ್ರೌಸರ್, Wispr Flow ಅಥವಾ ಟೈಪಿಂಗ್ ಬಳಸಿ.",
+    mic_language:
+      "ಆಯ್ದ ಭಾಷೆಗೆ ಬ್ರೌಸರ್ ಧ್ವನಿ ಗುರುತಿಸುವ ಬೆಂಬಲವಿಲ್ಲ. ಕನ್ನಡಕ್ಕೆ kn-IN ಬಳಸಲಾಗುತ್ತದೆ. ಬೆಂಬಲಿತ ಬ್ರೌಸರ್, Wispr Flow ಅಥವಾ ಕನ್ನಡ ಟೈಪಿಂಗ್ ಬಳಸಿ; ಇಂಗ್ಲಿಷ್‌ಗೆ ಬದಲಿಸುವುದಿಲ್ಲ.",
+    speech_alternatives: "ಬೇರೆ ಗುರುತಿಸಿದ ಪದಗಳು (ದೃಢಪಡಿಸಿಲ್ಲ)",
+    speech_alternatives_help:
+      "ಇವು ಬ್ರೌಸರ್ ಆಯ್ಕೆಗಳು, ಔಷಧಿ ಗುರುತುಗಳಲ್ಲ. ನಿಖರ ಕ್ಯಾಟಲಾಗ್ ಔಷಧಿ ಪರಿಶೀಲಿಸಿ.",
+  },
+};
+Object.assign(english, speechHelp.en);
+Object.assign(hi, speechHelp.hi);
+Object.assign(kn, speechHelp.kn);
+Object.assign(hinglish, speechHelp.hi);
+Object.assign(kanglish, speechHelp.kn);
 const dictionaries = { en: english, hi, kn, hinglish, kanglish };
 export function translate(language, key) {
   return dictionaries[language]?.[key] ?? english[key] ?? key;
@@ -578,4 +619,83 @@ export function notificationText(language, key, parameters = {}) {
   ]
     .filter(Boolean)
     .join("\n");
+}
+
+// Notifications intentionally contain no commercial parameters. Order summaries
+// keep using notificationText above, including read-back and share slips.
+export function notificationMessage(language, event) {
+  const concise = {
+    en: {
+      order_submitted: "You have placed an order.",
+      new_order_received: "New order received.",
+      partial_confirmation: "A partial order proposal is ready.",
+      revised_order: "A revised order needs your acceptance.",
+      order_confirmed: "Your order is confirmed.",
+      order_accepted: "The retailer accepted your proposal.",
+      order_rejected: "Your order was rejected.",
+      order_cancelled: "The order was cancelled.",
+      order_dispatched: "Your order was dispatched.",
+      order_delivered: "The retailer confirmed delivery.",
+      updated: "Order updated.",
+    },
+    hi: {
+      order_submitted: "आपने ऑर्डर दिया है।",
+      new_order_received: "नया ऑर्डर मिला।",
+      partial_confirmation: "आंशिक ऑर्डर प्रस्ताव तैयार है।",
+      revised_order: "बदले ऑर्डर की स्वीकृति आवश्यक है।",
+      order_confirmed: "आपके ऑर्डर की पुष्टि हुई।",
+      order_accepted: "खुदरा विक्रेता ने प्रस्ताव स्वीकार किया।",
+      order_rejected: "आपका ऑर्डर अस्वीकार हुआ।",
+      order_cancelled: "ऑर्डर रद्द हुआ।",
+      order_dispatched: "आपका ऑर्डर भेजा गया।",
+      order_delivered: "खुदरा विक्रेता ने प्राप्ति की पुष्टि की।",
+      updated: "ऑर्डर अपडेट हुआ।",
+    },
+    kn: {
+      order_submitted: "ನೀವು ಆರ್ಡರ್ ಸಲ್ಲಿಸಿದ್ದೀರಿ.",
+      new_order_received: "ಹೊಸ ಆರ್ಡರ್ ಬಂದಿದೆ.",
+      partial_confirmation: "ಭಾಗಶಃ ಆರ್ಡರ್ ಪ್ರಸ್ತಾವ ಸಿದ್ಧವಾಗಿದೆ.",
+      revised_order: "ಪರಿಷ್ಕೃತ ಆರ್ಡರ್‌ಗೆ ಒಪ್ಪಿಗೆ ಅಗತ್ಯ.",
+      order_confirmed: "ನಿಮ್ಮ ಆರ್ಡರ್ ದೃಢೀಕರಿಸಲಾಗಿದೆ.",
+      order_accepted: "ಚಿಲ್ಲರೆ ವ್ಯಾಪಾರಿ ಪ್ರಸ್ತಾವ ಒಪ್ಪಿದ್ದಾರೆ.",
+      order_rejected: "ನಿಮ್ಮ ಆರ್ಡರ್ ತಿರಸ್ಕರಿಸಲಾಗಿದೆ.",
+      order_cancelled: "ಆರ್ಡರ್ ರದ್ದಾಗಿದೆ.",
+      order_dispatched: "ನಿಮ್ಮ ಆರ್ಡರ್ ಕಳುಹಿಸಲಾಗಿದೆ.",
+      order_delivered: "ಚಿಲ್ಲರೆ ವ್ಯಾಪಾರಿ ಸ್ವೀಕೃತಿ ದೃಢೀಕರಿಸಿದ್ದಾರೆ.",
+      updated: "ಆರ್ಡರ್ ನವೀಕರಿಸಲಾಗಿದೆ.",
+    },
+    hinglish: {
+      order_submitted: "Aapne order diya hai.",
+      new_order_received: "Naya order mila.",
+      partial_confirmation: "Partial order proposal taiyar hai.",
+      revised_order: "Badle order ko accept karein.",
+      order_confirmed: "Aapka order confirm hua.",
+      order_accepted: "Retailer ne proposal accept kiya.",
+      order_rejected: "Order reject hua.",
+      order_cancelled: "Order cancel hua.",
+      order_dispatched: "Order bheja gaya.",
+      order_delivered: "Retailer ne delivery confirm ki.",
+      updated: "Order update hua.",
+    },
+    kanglish: {
+      order_submitted: "Neevu order maadiddiri.",
+      new_order_received: "Hosa order bandide.",
+      partial_confirmation: "Partial order proposal ready ide.",
+      revised_order: "Badalada order oppikolli.",
+      order_confirmed: "Nimma order confirm aagide.",
+      order_accepted: "Retailer proposal oppiddare.",
+      order_rejected: "Order reject aagide.",
+      order_cancelled: "Order cancel aagide.",
+      order_dispatched: "Order kaluhisalagide.",
+      order_delivered: "Retailer delivery confirm maadiddare.",
+      updated: "Order update aagide.",
+    },
+  };
+  const key = event === "confirmation" ? "order_confirmed" : event;
+  return (
+    concise[language]?.[key] ??
+    concise.en[key] ??
+    concise[language]?.updated ??
+    concise.en.updated
+  );
 }

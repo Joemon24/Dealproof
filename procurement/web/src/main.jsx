@@ -991,6 +991,7 @@ function NewOrder({
       </p>
       <VoiceField
         label={t("transcript")}
+        phraseHints={catalog.map((p) => `${p.name} ${p.strength}`)}
         value={text}
         languageMode={mode}
         interfaceLanguage={language}
@@ -1057,6 +1058,46 @@ function NewOrder({
                   Flagged unparsed text: {issue.phrase}
                   <br />
                   English fallback: {issue.question}
+                  {issue.candidates?.length > 0 && (
+                    <label>
+                      {t("exact_medicine")}
+                      <select
+                        defaultValue=""
+                        onChange={(event) => {
+                          const product = catalog.find(
+                            (p) => p.id === event.target.value,
+                          );
+                          if (!product) return;
+                          setRows((current) => [
+                            ...current,
+                            {
+                              ...product,
+                              product_id: product.id,
+                              product_name: product.name,
+                              quantity: null,
+                              unit: product.unit,
+                              evidence: [issue.phrase],
+                            },
+                          ]);
+                          setDraft((current) => ({
+                            ...current,
+                            issues: current.issues.filter(
+                              (_, index) => index !== i,
+                            ),
+                          }));
+                          setReviewed(false);
+                          key.current = requestKey();
+                        }}
+                      >
+                        <option value="">{t("choose_sku")}</option>
+                        {issue.candidates.map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.name} {p.strength} · {p.pack_size} · {p.id}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
                 </p>
               ))}
               <p>
@@ -1395,6 +1436,7 @@ function OrderDetail({
             />
             <VoiceField
               label={t("adjustment_transcript")}
+              phraseHints={order.items.map((p) => `${p.name} ${p.strength}`)}
               value={text}
               onChange={(value, origin) => {
                 setText(value);

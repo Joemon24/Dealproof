@@ -15,7 +15,10 @@ import {
   localizedCount,
 } from "./localized-extraction.js";
 import { reorderDraft, reorderAmendments } from "./reorder.js";
-import { languageChoices, notificationText } from "../shared/localization.js";
+import {
+  languageChoices,
+  notificationMessage,
+} from "../shared/localization.js";
 import { verifyVoiceEvents } from "./voice-receipts.js";
 const key = z.string().min(1).max(100);
 const quantity = z.number().int().min(0).max(1000000);
@@ -485,16 +488,16 @@ export function createApp(
         [req.actor.id, req.actor.org_id],
       );
       return rows.map((row) => ({
-        ...row,
+        id: row.id,
+        order_id: row.order_id,
+        kind: row.kind,
+        at: row.at,
+        read_at: row.read_at,
         unread: !row.read_at,
-        message: row.event_key
-          ? notificationText(
-              req.actor.preferred_language ?? "en",
-              row.event_key,
-              JSON.parse(row.parameters),
-            )
-          : row.message,
-        original_language_note: !row.event_key,
+        message: notificationMessage(
+          req.actor.preferred_language ?? "en",
+          row.event_key ?? row.kind,
+        ),
       }));
     }),
   );
@@ -643,24 +646,22 @@ export function createApp(
     const status =
       e instanceof z.ZodError ? 422 : e.status || e.statusCode || 500;
     if (status === 500) console.error(e.message);
-    res
-      .status(status)
-      .json({
-        code:
-          status === 409
-            ? "review_required"
-            : status === 401
-              ? "session_expired"
-              : "request_error",
-        error:
-          status === 500
-            ? "Internal server error"
-            : e instanceof z.ZodError
-              ? e.issues
-                  .map((i) => `${i.path.join(".")}: ${i.message}`)
-                  .join("; ")
-              : e.message,
-      });
+    res.status(status).json({
+      code:
+        status === 409
+          ? "review_required"
+          : status === 401
+            ? "session_expired"
+            : "request_error",
+      error:
+        status === 500
+          ? "Internal server error"
+          : e instanceof z.ZodError
+            ? e.issues
+                .map((i) => `${i.path.join(".")}: ${i.message}`)
+                .join("; ")
+            : e.message,
+    });
   });
   return app;
 }

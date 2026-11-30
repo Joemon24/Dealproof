@@ -55,11 +55,44 @@ export function extractLocalized(text, catalog, pack, { previous = [] } = {}) {
     additional_instructions: [],
     requires_review: true,
     mode: "deterministic-fallback",
+    raw_transcript: text,
+    normalized_transcript: canonicalVoice(text, pack),
     warnings: [
       "Review catalog products, quantities and units before confirming.",
     ],
   };
-  const issue = (phrase, question) => draft.issues.push({ phrase, question });
+  const issue = (phrase, question) => {
+    const numeric = canonicalVoice(phrase, pack).match(
+      /(?<![\p{L}\p{N}])\d{3,}(?![\p{L}\p{N}])/gu,
+    );
+    const candidates = numeric
+      ? catalog
+          .filter((product) => {
+            const strength = product.strength.match(/\d+/)?.[0];
+            return (
+              strength && numeric.some((token) => token.includes(strength))
+            );
+          })
+          .map(({ id, name, strength, pack_size, unit }) => ({
+            id,
+            name,
+            strength,
+            pack_size,
+            unit,
+          }))
+      : [];
+    draft.issues.push({
+      phrase,
+      question,
+      ...(candidates.length
+        ? {
+            candidates,
+            question:
+              "The medicine name may be missing from the transcript. Choose an exact catalog SKU and enter its quantity; this number is not a medicine identification.",
+          }
+        : {}),
+    });
+  };
   const removalClauses = [];
   let correctionTarget;
   const carried = new Set(previous.map((item) => item.product_id));

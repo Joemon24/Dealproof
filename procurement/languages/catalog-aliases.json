@@ -4,10 +4,14 @@
   "products": {
     "Dolo": {
       "Devanagari": [
-        "डोलो"
+        "डोलो",
+        "दोलो",
+        "डॉोलो"
       ],
       "Kannada": [
-        "ಡೋಲೋ"
+        "ಡೋಲೋ",
+        "ಡೋಲೊ",
+        "ಡೊಲೊ"
       ],
       "Malayalam": [
         "ഡോളോ"
@@ -42,9 +46,7 @@
       ],
       "Romanized": [
         "azithraal",
-        "azithromycin",
-        "azithral",
-        "azithromaisin"
+        "azithral"
       ]
     },
     "Benadryl": {
@@ -110,9 +112,7 @@
       ],
       "Romanized": [
         "paantop",
-        "pantop",
-        "pantoprazole",
-        "pantoprazol"
+        "pantop"
       ]
     },
     "Amoxyl": {
@@ -133,9 +133,7 @@
       ],
       "Romanized": [
         "amoksil",
-        "amoxyl",
-        "amoxicillin",
-        "amoxicilin"
+        "amoxyl"
       ]
     },
     "Calpol": {
@@ -178,8 +176,7 @@
       ],
       "Romanized": [
         "alegra",
-        "allegra",
-        "fexofenadine"
+        "allegra"
       ]
     },
     "Montair": {
@@ -241,9 +238,7 @@
       ],
       "Romanized": [
         "omej",
-        "omez",
-        "omeprazole",
-        "omeprazol"
+        "omez"
       ]
     },
     "Telma": {
@@ -284,9 +279,7 @@
       ],
       "Romanized": [
         "glykomet",
-        "glycomet",
-        "metformin",
-        "metformine"
+        "glycomet"
       ]
     },
     "Amlong": {
@@ -347,9 +340,7 @@
       ],
       "Romanized": [
         "shelkal",
-        "shelcal",
-        "calcium",
-        "kalsium"
+        "shelcal"
       ]
     },
     "Becosules": {
@@ -371,8 +362,7 @@
       "Romanized": [
         "bekosyools",
         "becosules",
-        "becosule",
-        "multivitamin"
+        "becosule"
       ]
     },
     "ORS": {

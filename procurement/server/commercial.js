@@ -11,7 +11,7 @@ import {
   audit,
 } from "./service.js";
 import { appendVoiceEvent } from "./voice-receipts.js";
-import { notificationText } from "../shared/localization.js";
+import { notificationMessage } from "../shared/localization.js";
 
 export function publicActor(user) {
   const role = ["admin", "packer", "distributor"].includes(user.role)
@@ -73,14 +73,7 @@ async function emit(d, actor, order, key, snapshot, target) {
   };
   await d.run(
     "INSERT INTO notifications (id,org_id,order_id,kind,message,at) VALUES (?,?,?,?,?,?)",
-    [
-      nid,
-      target,
-      order.id,
-      key,
-      notificationText("en", key, parameters),
-      now(),
-    ],
+    [nid, target, order.id, key, notificationMessage("en", key), now()],
   );
   await d.run("INSERT INTO notification_events VALUES (?,?,?)", [
     nid,

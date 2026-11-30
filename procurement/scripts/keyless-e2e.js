@@ -79,8 +79,7 @@ assert.ok(
     (n) =>
       n.order_id === order.id &&
       n.message.includes("ಭಾಗಶಃ") &&
-      n.message.includes("15") &&
-      n.message.includes("5"),
+      !/\d|INR|Dolo/.test(n.message),
   ),
 );
 order = await api(retailer, `/orders/${order.id}/accept`, action());

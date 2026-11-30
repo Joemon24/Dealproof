@@ -405,3 +405,170 @@ test("controlled-input isolation: programmatic insertion is lost by the former o
     globalThis.IS_REACT_ACT_ENVIRONMENT = old.act;
   }
 });
+
+test("Kannada Start Listening uses kn-IN and reports native permission/language failures without backend calls or English fallback", async () => {
+  const { voiceLocale } = await import("../web/src/voiceLocale.js");
+  assert.equal(voiceLocale("kn").browserTag, "kn-IN");
+  assert.equal(voiceLocale("kanglish").browserTag, "kn-IN");
+  const dom = new JSDOM('<div id="root"></div>', { url: "http://localhost" });
+  const previous = {
+    window: globalThis.window,
+    document: globalThis.document,
+    fetch: globalThis.fetch,
+    act: globalThis.IS_REACT_ACT_ENVIRONMENT,
+  };
+  globalThis.window = dom.window;
+  globalThis.document = dom.window.document;
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  Object.defineProperty(window, "isSecureContext", { value: true });
+  let calls = 0;
+  globalThis.fetch = () => {
+    calls++;
+    throw Error("Speech start must not call backend");
+  };
+  const { createRoot } = await import("react-dom/client");
+  const root = createRoot(document.getElementById("root"));
+  try {
+    for (const [name, code] of [
+      ["NotAllowedError", "not-allowed"],
+      ["NotSupportedError", "language-not-supported"],
+    ]) {
+      let instance;
+      window.SpeechRecognition = class {
+        constructor() {
+          instance = this;
+        }
+        start() {
+          throw Object.assign(new Error("Access denied"), { name });
+        }
+        abort() {}
+      };
+      await act(async () =>
+        root.render(
+          React.createElement(VoiceField, {
+            key: name,
+            label: "Transcript",
+            value: "",
+            onChange: () => {},
+            languageMode: "kn",
+            interfaceLanguage: "kn",
+          }),
+        ),
+      );
+      await act(async () => document.querySelectorAll("button")[1].click());
+      assert.equal(instance.lang, "kn-IN");
+      assert.ok(
+        document.querySelector('[role="alert"]').textContent.includes(code),
+      );
+      assert.ok(
+        document.querySelector('[role="alert"]').textContent.includes("kn-IN"),
+      );
+      assert.equal(calls, 0);
+    }
+  } finally {
+    await act(async () => root.unmount());
+    dom.window.close();
+    Object.assign(globalThis, {
+      window: previous.window,
+      document: previous.document,
+      fetch: previous.fetch,
+      IS_REACT_ACT_ENVIRONMENT: previous.act,
+    });
+  }
+});
+test("catalog phrase hints and ASR alternatives are optional and never silently replace the raw first hypothesis", () => {
+  let instance;
+  const spoken = [],
+    alternatives = [];
+  class Recognition {
+    constructor() {
+      instance = this;
+      this.phrases = [];
+    }
+    start() {
+      this.onstart();
+    }
+    stop() {
+      this.onend();
+    }
+    abort() {}
+  }
+  class Phrase {
+    constructor(phrase, boost) {
+      this.phrase = phrase;
+      this.boost = boost;
+    }
+  }
+  const run = createSpeechSession({
+    Recognition,
+    Phrase,
+    phraseHints: ["Dolo 650 mg"],
+    locale: "hi-IN",
+    initialText: "",
+    onText: (t) => spoken.push(t),
+    onInterim: () => {},
+    onPhase: () => {},
+    onError: () => {},
+    onAlternatives: (a) => alternatives.push(a),
+  });
+  run.start();
+  assert.equal(instance.maxAlternatives, 5);
+  assert.equal(instance.phrases[0].phrase, "Dolo 650 mg");
+  instance.onresult({
+    resultIndex: 0,
+    results: [
+      Object.assign([{ transcript: "12650" }, { transcript: "Dolo 650" }], {
+        isFinal: true,
+      }),
+    ],
+  });
+  assert.equal(spoken.at(-1), "12650");
+  assert.deepEqual(alternatives.at(-1), ["Dolo 650"]);
+  run.stop();
+  run.dispose();
+});
+
+test("unsupported phrase hints retry once without hints, retaining Kannada locale", async () => {
+  const instances = [];
+  class Recognition {
+    constructor() {
+      instances.push(this);
+      this.phrases = [];
+    }
+    start() {
+      this.onstart();
+    }
+    abort() {
+      this.onend();
+    }
+    stop() {
+      this.onend();
+    }
+  }
+  class Phrase {
+    constructor(text) {
+      this.phrase = text;
+    }
+  }
+  const errors = [];
+  const run = createSpeechSession({
+    Recognition,
+    Phrase,
+    phraseHints: ["Dolo 650"],
+    locale: "kn-IN",
+    initialText: "",
+    onText: () => {},
+    onInterim: () => {},
+    onPhase: () => {},
+    onError: (e) => errors.push(e),
+  });
+  run.start();
+  instances[0].onerror({ error: "phrases-not-supported" });
+  await new Promise((resolve) => setTimeout(resolve, 270));
+  assert.equal(instances.length, 2);
+  assert.equal(instances[1].lang, "kn-IN");
+  assert.deepEqual(instances[1].phrases, []);
+  assert.deepEqual(errors, []);
+  run.stop();
+  run.dispose();
+});

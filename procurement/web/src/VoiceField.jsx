@@ -22,6 +22,7 @@ export default function VoiceField({
   maxLength = 10000,
   placeholder,
   onRecordingChange = noop,
+  phraseHints = [],
 }) {
   const initialValue = useRef(value);
   const id = useId(),
@@ -51,7 +52,8 @@ export default function VoiceField({
   const supported = Boolean(Recognition && window.isSecureContext);
   const [phase, setPhase] = useState(supported ? "ready" : "unsupported"),
     [interim, setInterim] = useState(""),
-    [error, setError] = useState(null);
+    [error, setError] = useState(null),
+    [alternatives, setAlternatives] = useState([]);
   const t = (key) => translate(interfaceLanguage, key),
     capturing = activeStates.includes(phase);
   useLayoutEffect(() => input.current.sync(field.current, value), [value]);
@@ -73,8 +75,8 @@ export default function VoiceField({
   }, []);
 
   const messages = {
-    "not-allowed": "mic_denied",
-    "service-not-allowed": "mic_denied",
+    "not-allowed": "mic_permission_help",
+    "service-not-allowed": "mic_service_denied",
     "no-speech": "mic_no_speech",
     "no-match": "mic_no_speech",
     "no-results": "mic_no_results",
@@ -90,8 +92,12 @@ export default function VoiceField({
     run.current?.dispose();
     setError(null);
     setInterim("");
+    setAlternatives([]);
     run.current = createSpeechSession({
       Recognition,
+      phraseHints,
+      Phrase: window.SpeechRecognitionPhrase,
+      onAlternatives: setAlternatives,
       locale: voiceLocale(languageMode).browserTag,
       initialText: field.current.value,
       onText: (text) => {
@@ -144,8 +150,20 @@ export default function VoiceField({
       )}
       {error && (
         <p role="alert">
-          {t(error.key)} <small>({error.code})</small>
+          {t(error.key)}{" "}
+          <small>
+            (speech: {error.code}; {voiceLocale(languageMode).browserTag})
+          </small>
         </p>
+      )}
+      {alternatives.length > 0 && (
+        <details>
+          <summary>{t("speech_alternatives")}</summary>
+          <p>{t("speech_alternatives_help")}</p>
+          {alternatives.map((text, index) => (
+            <p key={index}>{text}</p>
+          ))}
+        </details>
       )}
       <label htmlFor={id}>
         {label}

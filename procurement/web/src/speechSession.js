@@ -7,6 +7,9 @@ export function createSpeechSession({
   onInterim,
   onPhase,
   onError,
+  phraseHints = [],
+  Phrase,
+  onAlternatives = () => {},
   debug = () => {},
   maxRestarts = 2,
   startupTimeoutMs = 12000,
@@ -16,6 +19,7 @@ export function createSpeechSession({
   defer = setTimeout,
   cancelDefer = clearTimeout,
 }) {
+  let useHints = true;
   let lastPublished = initialText;
   const publish = (text) => {
     if (text !== lastPublished) {
@@ -93,6 +97,16 @@ export function createSpeechSession({
       instance.lang = locale;
       instance.continuous = true;
       instance.interimResults = true;
+      instance.maxAlternatives = 5;
+      if (useHints && Phrase && "phrases" in instance) {
+        try {
+          instance.phrases = phraseHints
+            .slice(0, 100)
+            .map((text) => new Phrase(text, 5));
+        } catch {
+          debug("phrase-hints-unavailable", { locale });
+        }
+      }
       instance.onstart = () => {
         if (current !== instance || disposed) return;
         cancelDefer(startupTimer);
@@ -137,6 +151,26 @@ export function createSpeechSession({
           if (result.isFinal) segments.set(i, result[0].transcript.trim());
           else interim.push(result[0].transcript);
         }
+        const alternatives = [];
+        for (let i = 0; i < event.results.length; i++) {
+          const result = event.results[i];
+          if (!result.isFinal) continue;
+          for (let j = 1; j < Math.min(result.length, 5); j++) {
+            const variant = new Map(segments);
+            variant.set(i, result[j].transcript.trim());
+            const spoken = [...variant]
+              .sort((a, b) => a[0] - b[0])
+              .map(([, v]) => v)
+              .filter(Boolean)
+              .join(" ");
+            alternatives.push(
+              accumulated +
+                (!accumulated || /\s$/.test(accumulated) ? "" : " ") +
+                spoken,
+            );
+          }
+        }
+        onAlternatives([...new Set(alternatives)].slice(0, 10));
         debug("result", {
           resultIndex: event.resultIndex,
           finalSegments: segments.size,
@@ -149,6 +183,25 @@ export function createSpeechSession({
       instance.onerror = (event) => {
         if (current !== instance || disposed || terminal) return;
         debug("recognition-error", { code: event.error });
+        if (
+          event.error === "phrases-not-supported" &&
+          useHints &&
+          !stopRequested
+        ) {
+          // Contextual biasing is optional even when the browser exposes the API.
+          // Retry once without hints, preserving text and the exact locale.
+          useHints = false;
+          cancelDefer(startupTimer);
+          cancelDefer(resultTimer);
+          commit();
+          current = null;
+          try {
+            instance.abort();
+          } catch {}
+          phase("processing");
+          restartTimer = defer(begin, restartDelayMs);
+          return;
+        }
         if (event.error === "no-speech") return; // onend retries within a fixed budget.
         if (stopRequested && event.error === "aborted") return;
         fail(event.error || "unknown", event.message);
@@ -179,7 +232,11 @@ export function createSpeechSession({
       instance.start();
     } catch (error) {
       fail(
-        error.name === "NotAllowedError" ? "not-allowed" : "start-failed",
+        error.name === "NotAllowedError"
+          ? "not-allowed"
+          : error.name === "NotSupportedError"
+            ? "language-not-supported"
+            : "start-failed",
         error.name,
       );
     }

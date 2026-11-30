@@ -198,10 +198,7 @@ test("Kannada retailer → Hindi distributor → Kannada shortage: 20 requested,
       .expect(409);
     assert.ok(
       (await c.call("u1", "get", "/notifications")).body.some(
-        (n) =>
-          n.message.includes("ಭಾಗಶಃ") &&
-          n.message.includes("15") &&
-          n.message.includes("5"),
+        (n) => n.message.includes("ಭಾಗಶಃ") && !/\d|INR|Dolo/.test(n.message),
       ),
     );
     order = (
