@@ -9,6 +9,7 @@ Current documentation:
 - [Demo protocol](docs/DEMO.md)
 - [Implementation status and limitations](docs/IMPLEMENTATION_STATUS.md)
 - [Verified commands](docs/SUBMISSION_FACTS.md)
+- [Six-language speech setup and medicine lookup](docs/PHARMA_VOICE.md)
 - [Fluent-speaker review](docs/LANGUAGE_VERIFICATION.md)
 
 Earlier implementation notes describing mandatory packing, barcode scans, separate administrator/packer/receiver interfaces or developer transcription APIs are historical and do not describe the current runtime.

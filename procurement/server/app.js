@@ -1,3 +1,6 @@
+import { speechModes } from "../shared/speech-languages.js";
+import { matchMedicines } from "./pharma-match.js";
+import { registerLocalSpeech } from "./local-speech.js";
 import express from "express";
 import rateLimit from "express-rate-limit";
 import jwt from "jsonwebtoken";
@@ -23,13 +26,15 @@ import { verifyVoiceEvents } from "./voice-receipts.js";
 const key = z.string().min(1).max(100);
 const quantity = z.number().int().min(0).max(1000000);
 const price = z.number().int().min(0).max(100000000);
-const language = z.enum(["en", "hi", "hinglish", "kn", "kanglish"]);
+const language = z.enum(speechModes);
+const interfaceLanguage = z.enum(languageChoices.map(({ id }) => id));
 const transcript = z.string().min(1).max(10000);
 const source = z.enum([
   "typed",
   "pasted",
   "wispr-desktop",
   "browser-mic",
+  "local-mic",
   "sample-phrase",
 ]);
 const item = z
@@ -65,6 +70,7 @@ export function createApp(
     secret,
     io,
     demoMode = process.env.DEMO_MODE === "true",
+    localSpeech,
     demoPassword = process.env.DEMO_PASSWORD || "DealProof-demo-2026!",
   } = {},
 ) {
@@ -190,6 +196,7 @@ export function createApp(
       for (const org of [order.retailer_id, order.wholesaler_id])
         io.to(org).emit("refresh");
   };
+  registerLocalSpeech(app, route, localSpeech);
   app.get(
     "/api/me",
     route((req) => req.actor),
@@ -198,7 +205,7 @@ export function createApp(
     "/api/languages",
     route(() =>
       languageMetadata().filter((p) =>
-        languageChoices.some((l) => l.id === p.id),
+        speechModes.includes(p.id),
       ),
     ),
   );
@@ -206,7 +213,7 @@ export function createApp(
     "/api/me/language",
     route(async (req) => {
       const { language_mode } = z
-        .object({ language_mode: language })
+        .object({ language_mode: interfaceLanguage })
         .strict()
         .parse(req.body);
       await db.run(
@@ -305,6 +312,33 @@ export function createApp(
             S.now(),
           ]);
       });
+    }),
+  );
+  app.post(
+    "/api/pharma/voice/match",
+    route(async (req, res) => {
+      const input = z
+        .object({
+          language,
+          transcript: z.string().min(1).max(2000).refine((text) => Boolean(text.trim())),
+          recognition_confidence: z.number().min(0).max(1).optional(),
+          wholesaler_id: key.optional(),
+        })
+        .strict()
+        .parse(req.body);
+      const wholesaler = req.actor.role === "distributor" ? req.actor.org_id : input.wholesaler_id;
+      if (req.actor.role === "distributor" && input.wholesaler_id)
+        S.ensure(input.wholesaler_id === wholesaler, "Access denied", 403);
+      const started = performance.now();
+      let products = await S.catalog(db);
+      if (wholesaler) {
+        const listed = new Set((await S.inventory(db, wholesaler)).map((row) => row.product_id));
+        products = products.filter((product) => listed.has(product.id));
+      }
+      const loaded = performance.now();
+      const matches = matchMedicines(input.transcript, products, input.recognition_confidence);
+      res.set("Server-Timing", `catalog;dur=${(loaded - started).toFixed(1)}, match;dur=${(performance.now() - loaded).toFixed(1)}`);
+      return matches;
     }),
   );
   app.post(

@@ -1,3 +1,5 @@
+import { deliveryInput } from "./delivery-input.js";
+import { suggestCatalog } from "./catalog-suggestions.js";
 import {
   fallbackExtract,
   clarifyStrength,
@@ -29,6 +31,19 @@ function explicitStrength(text, product) {
   const quantity = parseFloat(product.strength);
   if (!Number.isFinite(quantity)) return false;
   const numeric = String(quantity).replace(".", "\\.");
+  if (
+    [product.name, ...product.aliases].some((name) =>
+      new RegExp(
+        "(?<![\\p{L}\\p{N}])" +
+          name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") +
+          "\\s+" +
+          numeric +
+          "(?![\\d.])",
+        "u",
+      ).test(text),
+    )
+  )
+    return true;
   return new RegExp(
     "(?<![\\w.])" +
       numeric +
@@ -47,12 +62,15 @@ function whyAsked(catalog, ids) {
 }
 
 export function extractLocalized(text, catalog, pack, { previous = [] } = {}) {
+  const delivery = deliveryInput(text);
   const draft = {
     items: previous.map((line) => ({ ...line })),
     issues: [],
     removals: [],
     delivery_preference: null,
-    additional_instructions: [],
+    additional_instructions: delivery.notes,
+    customer_name: delivery.customer_name,
+    delivery_address: delivery.delivery_address,
     requires_review: true,
     mode: "deterministic-fallback",
     raw_transcript: text,
@@ -62,33 +80,42 @@ export function extractLocalized(text, catalog, pack, { previous = [] } = {}) {
     ],
   };
   const issue = (phrase, question) => {
-    const numeric = canonicalVoice(phrase, pack).match(
-      /(?<![\p{L}\p{N}])\d{3,}(?![\p{L}\p{N}])/gu,
+    const hasKnownName = catalog.some((product) =>
+      catalogName(canonicalVoice(phrase, pack), product),
     );
-    const candidates = numeric
-      ? catalog
-          .filter((product) => {
-            const strength = product.strength.match(/\d+/)?.[0];
-            return (
-              strength && numeric.some((token) => token.includes(strength))
-            );
-          })
-          .map(({ id, name, strength, pack_size, unit }) => ({
-            id,
-            name,
-            strength,
-            pack_size,
-            unit,
-          }))
-      : [];
+    const numeric =
+      !hasKnownName &&
+      canonicalVoice(phrase, pack).match(
+        /(?<![\p{L}\p{N}])\d{3,}(?![\p{L}\p{N}])/gu,
+      );
+    const phonetic = suggestCatalog(phrase, catalog);
+    const candidates = phonetic.length
+      ? phonetic
+      : numeric
+        ? catalog
+            .filter((product) => {
+              const strength = product.strength.match(/\d+/)?.[0];
+              return (
+                strength && numeric.some((token) => token.includes(strength))
+              );
+            })
+            .map(({ id, name, strength, pack_size, unit }) => ({
+              id,
+              name,
+              strength,
+              pack_size,
+              unit,
+            }))
+        : [];
     draft.issues.push({
       phrase,
       question,
       ...(candidates.length
         ? {
             candidates,
-            question:
-              "The medicine name may be missing from the transcript. Choose an exact catalog SKU and enter its quantity; this number is not a medicine identification.",
+            question: phonetic.length
+              ? "Possible pronunciation or transcription variant. Confirm the exact medicine, strength and pack, then enter quantity in its catalog sale unit. No product or pack conversion was assumed."
+              : "The medicine name may be missing from the transcript. Choose an exact catalog SKU and enter its quantity; this number is not a medicine identification.",
           }
         : {}),
     });
@@ -97,7 +124,11 @@ export function extractLocalized(text, catalog, pack, { previous = [] } = {}) {
   let correctionTarget;
   const carried = new Set(previous.map((item) => item.product_id));
   const phrases = [];
-  for (const phrase of voicePhrases(text, pack)) {
+  for (const phrase of voicePhrases(delivery.text, pack)) {
+    // In an order, a trailing spoken 'pack' is a unit needing clarification,
+    // not evidence that warehouse packing has happened.
+    if (/(?:^|\s)pack$/i.test(phrase.raw))
+      phrase.canonical = phrase.canonical.replace(/\bpacked$/, "pack");
     const previous = phrases.at(-1);
     if (
       previous &&
@@ -139,7 +170,31 @@ export function extractLocalized(text, catalog, pack, { previous = [] } = {}) {
             new RegExp("(?<![\\w.,-])(\\d+)\\s*" + saleUnit + "\\b", "gu"),
           ),
         ];
-        const count = counts.length === 1 ? counts[0] : null;
+        let count = counts.length === 1 ? counts[0] : null;
+        const leading = base.match(
+          /^(?:(?:i want|i need|please send|send|need|please|mujhe)\s+)?(\d+)\s+(?:of\s+)?/u,
+        );
+        const spokenUnits = [
+          ...base.matchAll(/\b(strip|tablet|bottle|box|unit|pack)\b/gu),
+        ];
+        const strengthInsteadOfCount =
+          count &&
+          named.some(
+            (product) =>
+              Number(count[1]) === parseFloat(product.strength) &&
+              catalogName(base.slice(0, count.index), product),
+          );
+        if (
+          leading &&
+          named.length &&
+          spokenUnits.length === 1 &&
+          (!count || strengthInsteadOfCount)
+        ) {
+          count = Object.assign([leading[0], leading[1], spokenUnits[0][1]], {
+            index: 0,
+            front: true,
+          });
+        }
         const prefix = count ? base.slice(0, count.index).trimEnd() : "";
         const precedingNumber = prefix.match(/(?<![\w.])([0-9]+)$/u);
         const precedingStrength =
@@ -169,7 +224,9 @@ export function extractLocalized(text, catalog, pack, { previous = [] } = {}) {
             ).trim()
           : base;
         const result = fallbackExtract(
-          validCount && named.length ? count[0] + " of " + identity : base,
+          validCount && named.length
+            ? count[1] + " " + count[2] + " of " + identity
+            : base,
           catalog,
         );
         if (result.delivery_preference) draft.delivery_preference = raw;
@@ -188,7 +245,28 @@ export function extractLocalized(text, catalog, pack, { previous = [] } = {}) {
             item.quantity = null;
             item.clarification_required = true;
             item.clarification_question =
-              "Say one order quantity with its sale unit, separately from the strength.";
+              "Specify the missing order quantity with its sale unit; the stated medicine strength is not an order quantity.";
+          }
+          if (count?.front && validCount) {
+            item.quantity = Number(count[1]);
+            item.unit = count[2];
+            const exact = catalog.find((p) => p.id === item.product_id);
+            if (exact && item.unit !== exact.unit) {
+              item.clarification_required = true;
+              item.clarification_question = `You said ${item.quantity} ${item.unit}. Catalog sale unit is ${exact.unit} (${exact.pack_size}). Confirm a quantity in ${exact.unit}; no pack conversion was applied.`;
+            }
+          }
+          const spoken = base.match(
+            /\b(strip|tablet|bottle|box|unit|pack)\b/u,
+          )?.[1];
+          const resolved = catalog.find((p) => p.id === item.product_id);
+          if (!validCount && resolved && explicitStrength(base, resolved)) {
+            item.unit = spoken ?? "";
+            item.clarification_question =
+              "What quantity do you need?" +
+              (item.unit !== resolved.unit
+                ? ` Catalog sale unit is ${resolved.unit} (${resolved.pack_size}); confirm quantity in ${resolved.unit}. No conversion applied.`
+                : "");
           }
           const mentioned = new Set(named.map((product) => product.id));
           const product = catalog.find((entry) => entry.id === item.product_id);

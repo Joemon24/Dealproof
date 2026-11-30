@@ -508,6 +508,66 @@
       "Romanized": [
         "elektraal"
       ]
+    },
+    "Ibuprofen": {
+      "Devanagari": [
+        "आइबुप्रोफेन"
+      ],
+      "Kannada": [
+        "ಐಬುಪ್ರೊಫೆನ್"
+      ],
+      "Tamil": [
+        "ஐபுப்ரோஃபென்"
+      ],
+      "Malayalam": [
+        "ഐബുപ്രോഫെൻ"
+      ],
+      "Telugu": [
+        "ఐబుప్రోఫెన్"
+      ],
+      "Romanized": [
+        "ibuprofin"
+      ]
+    },
+    "Amlodipine": {
+      "Devanagari": [
+        "एम्लोडिपिन"
+      ],
+      "Kannada": [
+        "ಅಮ್ಲೋಡಿಪಿನ್"
+      ],
+      "Tamil": [
+        "அம்லோடிபின்"
+      ],
+      "Malayalam": [
+        "ആംലോഡിപിൻ"
+      ],
+      "Telugu": [
+        "ఆమ్లోడిపిన్"
+      ],
+      "Romanized": [
+        "amlodipin"
+      ]
+    },
+    "Loratadine": {
+      "Devanagari": [
+        "लोराटाडिन"
+      ],
+      "Kannada": [
+        "ಲೋರಾಟಡಿನ್"
+      ],
+      "Tamil": [
+        "லோரடடின்"
+      ],
+      "Malayalam": [
+        "ലോറാറ്റഡിൻ"
+      ],
+      "Telugu": [
+        "లోరాటడిన్"
+      ],
+      "Romanized": [
+        "loratadin"
+      ]
     }
   }
 }

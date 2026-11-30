@@ -52,7 +52,7 @@ An exact initial confirmation can complete the retailer's reviewed original agre
 
 Unavailable Items links exact-SKU shortages to separately reviewed alternative orders and distinguishes pending from accepted coverage. Notifications have persistent per-user read state. Both roles can open the English ledger and download an English confirmed order summary. This is not a GST tax invoice or proof of payment.
 
-Wispr Flow desktop inserts text through the user's configured shortcut. Browser SpeechRecognition is a secondary input; browser SpeechSynthesis provides explicit read-back when an appropriate voice is available. Neither is claimed to be offline. No developer API is invoked. Typed input and clearly labelled authored samples work without speech services.
+Browser SpeechRecognition is the default live dictation option where supported. It may use the browser provider’s speech service and require internet access. Local whisper.cpp processes audio on the configured installation after Stop. The voice flow needs no speech API credentials. Wispr Flow desktop remains an optional keyboard shortcut for users who already have it. Typed input and authored samples work without speech services. Browser SpeechSynthesis provides read-back when an appropriate voice is available. See [Voice medicine lookup](procurement/docs/PHARMA_VOICE.md) for setup and measurement details.
 
 ## Local Node development
 

@@ -572,3 +572,97 @@ test("unsupported phrase hints retry once without hints, retaining Kannada local
   run.stop();
   run.dispose();
 });
+
+test("browser draft appears inside the editable field, updates in place and cannot overwrite edits after cancel", async () => {
+  const dom = new JSDOM('<div id="root"></div>', { url: "http://localhost" });
+  const old = {
+    window: globalThis.window,
+    document: globalThis.document,
+    IS_REACT_ACT_ENVIRONMENT: globalThis.IS_REACT_ACT_ENVIRONMENT,
+  };
+  Object.assign(globalThis, {
+    window: dom.window,
+    document: dom.window.document,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  });
+  Object.defineProperty(window, "isSecureContext", { value: true });
+  let instance;
+  window.webkitSpeechRecognition = class {
+    constructor() {
+      instance = this;
+    }
+    start() {
+      this.onstart();
+    }
+    stop() {}
+    abort() {
+      this.aborted = true;
+    }
+  };
+  const values = [];
+  function Harness() {
+    const [value, setValue] = useState("Start");
+    return React.createElement(VoiceField, {
+      label: "Transcript",
+      value,
+      onChange: (text) => {
+        values.push(text);
+        setValue(text);
+      },
+    });
+  }
+  const { createRoot } = await import("react-dom/client");
+  const root = createRoot(document.getElementById("root"));
+  const result = (entries) =>
+    act(async () =>
+      instance.onresult({
+        resultIndex: 0,
+        results: entries.map(([text, isFinal]) =>
+          Object.assign([{ transcript: text }], { isFinal }),
+        ),
+      }),
+    );
+  try {
+    await act(async () => root.render(React.createElement(Harness)));
+    await act(async () => document.querySelectorAll("button")[1].click());
+    const field = document.querySelector("textarea");
+    assert.equal(field.readOnly, false);
+    assert.equal(instance.interimResults && instance.continuous, true);
+    await result([["Do", false]]);
+    assert.equal(field.value, "Start Do");
+    assert.deepEqual(values, []);
+    await result([["Dolo 650", false]]);
+    assert.equal(field.value, "Start Dolo 650");
+    await result([
+      ["Dolo 650", true],
+      ["two", false],
+    ]);
+    await result([
+      ["Dolo 650", true],
+      ["two strips", false],
+    ]);
+    assert.equal(field.value, "Start Dolo 650 two strips");
+    assert.deepEqual(values, ["Start Dolo 650"]);
+    await act(async () => {
+      field.value = "User corrected the transcript";
+      field.dispatchEvent(
+        new dom.window.InputEvent("input", { bubbles: true }),
+      );
+    });
+    assert.ok(instance.aborted);
+    await result([["old result", true]]);
+    assert.equal(field.value, "User corrected the transcript");
+    await act(async () => document.querySelectorAll("button")[1].click());
+    await result([["another draft", false]]);
+    await act(async () =>
+      [...document.querySelectorAll("button")]
+        .find((b) => b.textContent === "Cancel dictation")
+        .click(),
+    );
+    assert.equal(field.value, "User corrected the transcript");
+  } finally {
+    await act(async () => root.unmount());
+    dom.window.close();
+    Object.assign(globalThis, old);
+  }
+});

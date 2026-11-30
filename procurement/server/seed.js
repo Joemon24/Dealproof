@@ -1,8 +1,13 @@
+import { seedAdditionalCatalog } from "./demo-catalog.js";
 import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { database } from "./db.js";
 export async function seed(db) {
-  if ((await db.all("SELECT id FROM users")).length) return;
+  if ((await db.all("SELECT id FROM users LIMIT 1")).length) {
+    const demo = await db.all("SELECT id FROM users WHERE id=? AND email=?", ["u1", "retailer@dealproof.demo"]);
+    if (demo.length) await seedAdditionalCatalog(db);
+    return;
+  }
   const password = process.env.DEMO_PASSWORD || "DealProof-demo-2026!";
   await db.transaction(async (d) => {
     const orgs = [
@@ -109,6 +114,7 @@ export async function seed(db) {
         ]);
     }
   });
+  await seedAdditionalCatalog(db);
 }
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const db = await database();

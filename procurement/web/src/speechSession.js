@@ -20,6 +20,10 @@ export function createSpeechSession({
   cancelDefer = clearTimeout,
 }) {
   let useHints = true;
+  let startedAt,
+    firstText = false,
+    firstFinal = false;
+  const elapsed = () => Math.round(performance.now() - startedAt);
   let lastPublished = initialText;
   const publish = (text) => {
     if (text !== lastPublished) {
@@ -76,6 +80,7 @@ export function createSpeechSession({
     stopRequested = true;
     clear();
     debug("error", { code, detail });
+    onInterim("");
     onError(code, detail);
     phase(
       ["not-allowed", "service-not-allowed"].includes(code)
@@ -176,8 +181,16 @@ export function createSpeechSession({
           finalSegments: segments.size,
           interimSegments: interim.length,
         });
+        if (!firstText && (interim.length || segments.size)) {
+          firstText = true;
+          debug("first-dictated-text", { ms: elapsed() });
+        }
+        if (!firstFinal && segments.size) {
+          firstFinal = true;
+          debug("first-final-segment", { ms: elapsed() });
+        }
         publish(finalText());
-        onInterim(interim.join(" "));
+        onInterim(interim.join(" ").trim());
         if (!stopRequested) phase(interim.length ? "listening" : "processing");
       };
       instance.onerror = (event) => {
@@ -212,7 +225,7 @@ export function createSpeechSession({
         cancelDefer(stopTimer);
         cancelDefer(resultTimer);
         current = null;
-        debug("end", { stopRequested, restarts });
+        debug("end", { stopRequested, restarts, ms: elapsed() });
         commit();
         if (terminal) return;
         if (!stopRequested && restarts < maxRestarts) {
@@ -244,6 +257,7 @@ export function createSpeechSession({
   return {
     start() {
       if (current || disposed || terminal || stopRequested) return;
+      startedAt = performance.now();
       sessionTimer = defer(() => this.stop(), 60000);
       begin();
     },

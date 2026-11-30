@@ -1,3 +1,4 @@
+import { createLocalRecording } from "./localRecording.js";
 import React, {
   useEffect,
   useId,
@@ -23,7 +24,25 @@ export default function VoiceField({
   placeholder,
   onRecordingChange = noop,
   phraseHints = [],
+  speechApi,
 }) {
+  const localRun = useRef(null);
+  const [localAvailable, setLocalAvailable] = useState(false),
+    [localActive, setLocalActive] = useState(false),
+    [localError, setLocalError] = useState("");
+  useEffect(() => {
+    let alive = true;
+    if (speechApi)
+      speechApi("/speech/status")
+        .then((status) => {
+          if (alive) setLocalAvailable(status.available);
+        })
+        .catch(() => {});
+    return () => {
+      alive = false;
+      localRun.current?.dispose();
+    };
+  }, [speechApi]);
   const initialValue = useRef(value);
   const id = useId(),
     field = useRef(null),
@@ -54,9 +73,25 @@ export default function VoiceField({
     [interim, setInterim] = useState(""),
     [error, setError] = useState(null),
     [alternatives, setAlternatives] = useState([]);
+  useEffect(() => {
+    run.current?.dispose();
+    localRun.current?.dispose();
+    setPhase(supported ? "ready" : "unsupported");
+    setInterim("");
+    setError(null);
+    setLocalError("");
+    setLocalActive(false);
+  }, [languageMode]);
   const t = (key) => translate(interfaceLanguage, key),
     capturing = activeStates.includes(phase);
-  useLayoutEffect(() => input.current.sync(field.current, value), [value]);
+  const browserServiceUnavailable = [
+    "service-not-allowed",
+    "language-not-supported",
+  ].includes(error?.code);
+  useLayoutEffect(() => {
+    if (interim) input.current.preview(field.current, value, interim);
+    else input.current.sync(field.current, value);
+  }, [value, interim]);
   useEffect(() => {
     onRecordingChange(capturing);
     return () => onRecordingChange(false);
@@ -90,6 +125,9 @@ export default function VoiceField({
   function start() {
     if (capturing || !supported) return;
     run.current?.dispose();
+    localRun.current?.dispose();
+    setLocalActive(false);
+    setLocalError("");
     setError(null);
     setInterim("");
     setAlternatives([]);
@@ -108,16 +146,72 @@ export default function VoiceField({
       },
       onInterim: setInterim,
       onPhase: setPhase,
-      onError: (code) => setError({ code, key: messages[code] ?? "mic_error" }),
+      onError: (code) => {
+        setError({ code, key: messages[code] ?? "mic_error" });
+      },
+
       debug,
     });
     run.current.start();
+  }
+  function cancelCapture() {
+    run.current?.dispose();
+    localRun.current?.dispose();
+    setInterim("");
+    setAlternatives([]);
+    setPhase("stopped");
+  }
+
+  function editTranscript(element) {
+    // An edit takes ownership of everything currently visible in the field.
+    if (capturing) cancelCapture();
+    input.current.input(element);
+  }
+
+  function startLocal() {
+    if (capturing) return;
+    run.current?.dispose();
+    localRun.current?.dispose();
+    setError(null);
+    setLocalError("");
+    setLocalActive(true);
+    setAlternatives([]);
+    setInterim("");
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      setLocalError(
+        "This browser cannot record audio here. Use HTTPS or localhost and a recording-capable browser.",
+      );
+      return;
+    }
+    localRun.current = createLocalRecording({
+      mediaDevices: navigator.mediaDevices,
+      MediaRecorder: window.MediaRecorder,
+      languageMode,
+      initialText: field.current.value,
+      upload: (blob, mode, signal) =>
+        speechApi(
+          "/speech/transcribe?language_mode=" + encodeURIComponent(mode),
+          blob,
+          "POST",
+          signal,
+        ),
+      onText: (text, source) => {
+        if (text.length <= maxLength)
+          input.current.replace(field.current, text, source);
+        else setLocalError(t("mic_text_limit"));
+      },
+      onPhase: setPhase,
+      onError: setLocalError,
+      debug,
+    });
+    localRun.current.start();
   }
   return (
     <div className="voice-field">
       <div className="voice-controls actions">
         <button
           type="button"
+          className="secondary"
           disabled={disabled || capturing}
           onPointerDown={(event) => event.preventDefault()}
           onClick={() => {
@@ -129,19 +223,74 @@ export default function VoiceField({
         </button>
         <button
           type="button"
-          className="secondary"
-          disabled={disabled || !supported}
-          onClick={capturing ? () => run.current?.stop() : start}
+          className={browserServiceUnavailable ? "secondary" : undefined}
+          disabled={disabled || !supported || (localActive && capturing)}
+          onClick={
+            capturing
+              ? () =>
+                  localActive ? localRun.current?.stop() : run.current?.stop()
+              : start
+          }
         >
-          {capturing ? t("stop_listening") : t("start_listening")}
+          {capturing && !localActive
+            ? t("stop_listening")
+            : speechApi
+              ? "Start live dictation"
+              : t("start_listening")}
         </button>
+        {speechApi && (
+          <button
+            type="button"
+            className={
+              supported && !browserServiceUnavailable ? "secondary" : undefined
+            }
+            disabled={
+              disabled ||
+              !localAvailable ||
+              (capturing && !localActive) ||
+              (localActive && phase === "processing")
+            }
+            onClick={
+              localActive && capturing
+                ? () => localRun.current?.stop()
+                : startLocal
+            }
+          >
+            {localActive && capturing
+              ? phase === "processing"
+                ? "Transcribing on local model…"
+                : "Stop local recording"
+              : "Record with local speech engine"}
+          </button>
+        )}
+        {capturing && (
+          <button type="button" className="secondary" onClick={cancelCapture}>
+            Cancel dictation
+          </button>
+        )}
       </div>
+      {supported && (
+        <p>
+          Live browser dictation may use your browser provider’s speech service
+          and require internet access.
+        </p>
+      )}
+      {speechApi && (
+        <p>
+          {localAvailable
+            ? "Local Whisper.cpp: English, Hindi, Malayalam, Kannada, Tamil and Telugu transcription; audio stays on this installation. Stop recording to transcribe. Review the result."
+            : "Local speech engine unavailable. Start the speech Compose overlay, then reopen this page."}
+        </p>
+      )}
+      {localError && <p role="alert">{localError}</p>}
       <p id={`${id}-help`} className="voice-help">
         {t("voice_help")}
       </p>
       <p className={`microphone-status microphone-${phase}`} role="status">
-        {t(`mic_state_${phase}`)}
-        {interim && <span> · {interim}</span>}
+        {browserServiceUnavailable
+          ? "Browser speech unavailable"
+          : t(`mic_state_${phase}`)}
+        {interim && <span> · Draft words are still being recognized</span>}
       </p>
       {!supported && (
         <p role="note">
@@ -150,7 +299,9 @@ export default function VoiceField({
       )}
       {error && (
         <p role="alert">
-          {t(error.key)}{" "}
+          {browserServiceUnavailable && localAvailable
+            ? "The browser speech service rejected this language or session. Use Record with local speech engine to capture audio without that service."
+            : t(error.key)}{" "}
           <small>
             (speech: {error.code}; {voiceLocale(languageMode).browserTag})
           </small>
@@ -174,12 +325,15 @@ export default function VoiceField({
           maxLength={maxLength}
           defaultValue={initialValue.current}
           placeholder={placeholder}
-          readOnly={disabled || capturing}
+          readOnly={disabled}
           aria-describedby={`${id}-help`}
           onPaste={() => input.current.paste()}
-          onInput={(event) => input.current.input(event.currentTarget)}
-          onChange={(event) => input.current.input(event.currentTarget)}
-          onCompositionStart={() => input.current.compositionStart()}
+          onInput={(event) => editTranscript(event.currentTarget)}
+          onChange={(event) => editTranscript(event.currentTarget)}
+          onCompositionStart={() => {
+            input.current.compositionStart();
+            if (capturing) cancelCapture();
+          }}
           onCompositionEnd={(event) =>
             input.current.compositionEnd(event.currentTarget)
           }

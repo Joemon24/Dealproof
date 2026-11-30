@@ -1,3 +1,6 @@
+import { speechChoices } from "../../shared/speech-languages.js";
+import MedicineLookup from "./MedicineLookup.jsx";
+import { demoOrders } from "../../shared/demo-orders.js";
 import PurchaseOrderLedger, {
   orderReference,
   istDate,
@@ -34,12 +37,12 @@ const storage = {
     } catch {}
   },
 };
-function LanguageSelect({ value, onChange, label }) {
+function LanguageSelect({ value, onChange, label, choices = languageChoices }) {
   return (
     <label>
       {label}
       <select value={value} onChange={(e) => onChange(e.target.value)}>
-        {languageChoices.map((l) => (
+        {choices.map((l) => (
           <option key={l.id} value={l.id}>
             {l.label}
           </option>
@@ -162,14 +165,25 @@ function App() {
     setView("overview");
   }, []);
   const api = useCallback(
-    async (path, body, method) => {
+    async (path, body, method, signal) => {
       const res = await fetch(`/api${path}`, {
+        signal,
         method: method || (body === undefined ? "GET" : "POST"),
         headers: {
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
-          ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+          ...(body === undefined
+            ? {}
+            : {
+                "Content-Type":
+                  body instanceof Blob ? body.type : "application/json",
+              }),
         },
-        body: body === undefined ? undefined : JSON.stringify(body),
+        body:
+          body === undefined
+            ? undefined
+            : body instanceof Blob
+              ? body
+              : JSON.stringify(body),
       });
       const data = await res.json();
       if (
@@ -984,14 +998,20 @@ function NewOrder({
           ))}
         </select>
       </label>
-      <LanguageSelect value={mode} onChange={setMode} label={t("language")} />
+      <LanguageSelect
+        choices={speechChoices}
+        value={mode}
+        onChange={setMode}
+        label={t("language")}
+      />
       <p>
         {packs.find((p) => p.id === mode)?.readiness ?? "Experimental"} ·
         Authored grammar, not measured speech accuracy.
       </p>
       <VoiceField
         label={t("transcript")}
-        phraseHints={catalog.map((p) => `${p.name} ${p.strength}`)}
+        speechApi={api}
+        phraseHints={listings.map((p) => `${p.name} ${p.strength}`)}
         value={text}
         languageMode={mode}
         interfaceLanguage={language}
@@ -1003,13 +1023,43 @@ function NewOrder({
           setReviewed(false);
         }}
       />
+      <MedicineLookup
+        api={api}
+        text={text}
+        language={mode}
+        wholesalerId={supplier || undefined}
+        recording={recording}
+        onUseSku={(id, evidence) => {
+          const product = catalog.find((p) => p.id === id);
+          if (!product) return;
+          setDraft((current) => current ?? { issues: [] });
+          setRows((current) =>
+            current.some((row) => row.product_id === id)
+              ? current
+              : [
+                  ...current,
+                  {
+                    ...product,
+                    product_id: id,
+                    product_name: product.name,
+                    quantity: null,
+                    evidence: [evidence],
+                  },
+                ],
+          );
+          setReviewed(false);
+          key.current = requestKey();
+        }}
+      />
       <details>
         <summary>Clearly labelled sample transcript</summary>
         <button
           className="secondary"
           onClick={() => {
             setText(
-              packs.find((p) => p.id === mode)?.exampleTranscript ??
+              demoOrders.find((example) => example.language === mode)
+                ?.transcript ??
+                packs.find((p) => p.id === mode)?.exampleTranscript ??
                 "Dolo 650, twenty strips",
             );
             setSource("sample-phrase");
@@ -1033,6 +1083,19 @@ function NewOrder({
               wholesaler_id: supplier,
               ...(base ? { base_order_id: base } : {}),
             });
+            if (data.delivery_address)
+              setAddress((current) => current || data.delivery_address);
+            if (data.customer_name || data.additional_instructions?.length)
+              setNotes(
+                (current) =>
+                  current ||
+                  [
+                    data.customer_name ? "Customer: " + data.customer_name : "",
+                    ...data.additional_instructions,
+                  ]
+                    .filter(Boolean)
+                    .join("\n"),
+              );
             setDraft(data);
             setRows(
               data.items.filter(
@@ -1159,6 +1222,35 @@ function NewOrder({
               <p>
                 {row.unit} · {row.strength} · {row.pack_size}
               </p>
+              {row.product_id &&
+                row.unit !==
+                  catalog.find((p) => p.id === row.product_id)?.unit && (
+                  <label>
+                    Confirm catalog sale unit (no conversion)
+                    <select
+                      value={row.unit}
+                      onChange={(event) =>
+                        change(index, {
+                          unit: event.target.value,
+                          quantity: null,
+                        })
+                      }
+                    >
+                      <option value={row.unit}>
+                        {row.unit || "Unspecified"} (spoken)
+                      </option>
+                      <option
+                        value={
+                          catalog.find((p) => p.id === row.product_id).unit
+                        }
+                      >
+                        {catalog.find((p) => p.id === row.product_id).unit} ·{" "}
+                        {row.pack_size}
+                      </option>
+                    </select>
+                  </label>
+                )}
+
               <p>
                 {t("available")}: {listing(row.product_id)?.available ?? 0} ·{" "}
                 {money(listing(row.product_id)?.price_paise ?? 0)} / {row.unit}
@@ -1430,12 +1522,14 @@ function OrderDetail({
           <section className="panel compact-adjustment">
             <h2>{t("voice_adjustment")}</h2>
             <LanguageSelect
+              choices={speechChoices}
               value={mode}
               onChange={setMode}
               label={t("language")}
             />
             <VoiceField
               label={t("adjustment_transcript")}
+              speechApi={api}
               phraseHints={order.items.map((p) => `${p.name} ${p.strength}`)}
               value={text}
               onChange={(value, origin) => {
